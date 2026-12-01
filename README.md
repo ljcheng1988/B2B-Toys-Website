@@ -94,8 +94,7 @@ If your Cloudflare deployment URL ends in `workers.dev`, your project is a Worke
 {
   "name": "b2b-toys-website",
   "assets": {
-    "directory": "./site",
-    "binding": "ASSETS"
+    "directory": "./site"
   }
 }
 ```
