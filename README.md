@@ -72,6 +72,26 @@ npm start
 
 ## Deployment
 
+### Recommended for Cloudflare Pages (static, no framework build)
+
+A plain static version is available in `site/`. It is intentionally kept separate from the Next.js source so Cloudflare Pages can deploy it with **no framework preset / no build command**.
+
+Use these Cloudflare Pages settings:
+
+- **Framework preset**: `None`
+- **Build command**: leave blank
+- **Build output directory**: `site`
+- **Root directory**: leave blank
+- **Production branch**: `main`
+
+This avoids Cloudflare running the Next.js/OpenNext build. After deployment, bind `thrivingelephant.xyz` to this Pages project.
+
+### Next.js source
+
+The Next.js App Router source remains in `src/app/` for future development. If you later want full Next.js features on Cloudflare, use a Cloudflare-supported Next.js setup such as Workers/Vinext rather than the static Pages build.
+
+### Other hosts
+
 Deploy to Vercel, Netlify, or any Node-compatible host:
 
 - **Vercel**: import the `thrivingelephant-site` directory, set framework to Next.js, deploy.
