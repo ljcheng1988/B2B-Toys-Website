@@ -102,8 +102,10 @@ If your Cloudflare deployment URL ends in `workers.dev`, your project is a Worke
 
 For Workers Builds, use:
 
-- **Build command**: leave blank
+- **Build command**: `npm run build` (now a no-op; it no longer runs Next.js)
 - **Deploy command**: `npx wrangler deploy`
+
+The Next.js build is still available as `npm run build:next` for future development.
 
 ### Next.js source
 
