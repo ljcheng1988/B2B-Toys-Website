@@ -86,6 +86,25 @@ Use these Cloudflare Pages settings:
 
 This avoids Cloudflare running the Next.js/OpenNext build. After deployment, bind `thrivingelephant.xyz` to this Pages project.
 
+### Cloudflare Workers static assets
+
+If your Cloudflare deployment URL ends in `workers.dev`, your project is a Worker, not a Pages site. `wrangler.jsonc` is configured to serve the static `site/` directory as Worker assets:
+
+```jsonc
+{
+  "name": "b2b-toys-website",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS"
+  }
+}
+```
+
+For Workers Builds, use:
+
+- **Build command**: leave blank
+- **Deploy command**: `npx wrangler deploy`
+
 ### Next.js source
 
 The Next.js App Router source remains in `src/app/` for future development. If you later want full Next.js features on Cloudflare, use a Cloudflare-supported Next.js setup such as Workers/Vinext rather than the static Pages build.
