@@ -75,7 +75,7 @@ p { margin-top: 0; }
 .field { display: flex; flex-direction: column; gap: .45rem; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-weight: 600; font-size: .92rem; }
-.field input, .field textarea { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+.field input, .field select, .field textarea { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
 .field textarea { min-height: 140px; resize: vertical; }
 .form-note { color: var(--muted); font-size: .9rem; margin: .5rem 0 0; }
 

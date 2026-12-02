@@ -25,6 +25,7 @@ form.addEventListener("submit", (event) => {
   const body = [
     `Full Name: ${data.name || ""}`,
     `Company: ${data.company || ""}`,
+    `Buyer Type: ${data.buyerType || ""}`,
     `Business Email: ${data.email || ""}`,
     `Phone / WhatsApp: ${data.phone || ""}`,
     `Country / Region: ${data.country || ""}`,
