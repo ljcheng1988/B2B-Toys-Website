@@ -5,20 +5,20 @@ import { QuoteForm } from "@/components/QuoteForm";
 
 const features = [
   {
-    title: "OEM / ODM Ready",
-    text: "From concept to packaged product, we support private label, custom designs, and branded packaging.",
+    title: "Direct Factory Products",
+    text: "Access quality toys and gifts from vetted Chinese manufacturers without building a local sourcing team.",
   },
   {
-    title: "Quality & Compliance",
-    text: "Production follows strict QC processes with support for major toy safety standards and testing documentation.",
+    title: "1 Carton MOQ",
+    text: "Every product starts at one carton, making it practical to test a wider range of SKUs.",
   },
   {
-    title: "Reliable B2B Supply",
-    text: "Clear MOQs, dependable lead times, and export-ready logistics for retailers, distributors, and importers.",
+    title: "Small-Batch, Multi-SKU",
+    text: "Mix products and categories in smaller quantities to refresh your catalog with lower inventory risk.",
   },
   {
-    title: "Responsive Partnership",
-    text: "Fast communication, practical sampling, and a team that understands wholesale buying cycles.",
+    title: "OEM / ODM Services",
+    text: "Develop custom products, private-label packaging, and branded lines with our manufacturing partners.",
   },
 ];
 
@@ -30,21 +30,22 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="eyebrow">B2B Toy Manufacturing & Wholesale</span>
-            <h1>Playful products. Professional partnership.</h1>
+            <span className="eyebrow">B2B Toys &amp; Gifts Sourcing Partner</span>
+            <h1>Source quality toys &amp; gifts directly from China.</h1>
             <p>
-              Thriving Elephant helps retailers, distributors, and brands source quality toys with
-              confidence. From educational and wooden toys to custom OEM/ODM programs, we make
-              wholesale procurement simple, reliable, and scalable.
+              Thriving Elephant serves US toy &amp; gift wholesalers, European importers, and
+              independent gift shops. Customers can source directly from China factories with a
+              1-carton minimum per item, small-batch, and multi-SKU purchasing. We also provide
+              professional supply chain and OEM/ODM services.
             </p>
             <div className="hero-actions">
               <Link href="/products" className="btn btn-primary">Explore Products</Link>
               <Link href="/contact#quote" className="btn btn-secondary">Request a Quote</Link>
             </div>
             <div className="hero-stats">
-              <div className="stat"><strong>500+</strong><span>MOQ-friendly programs</span></div>
+              <div className="stat"><strong>1 Carton</strong><span>Minimum order per item</span></div>
+              <div className="stat"><strong>Multi-SKU</strong><span>Small-batch sourcing</span></div>
               <div className="stat"><strong>OEM/ODM</strong><span>Custom manufacturing support</span></div>
-              <div className="stat"><strong>Global</strong><span>Export-ready fulfillment</span></div>
             </div>
           </div>
           <aside className="card hero-panel">
@@ -57,10 +58,10 @@ export default function HomePage() {
               sourcing experience designed for B2B teams.
             </p>
             <ul>
-              <li>Product catalogs tailored for retail and distribution</li>
-              <li>Private label and custom packaging options</li>
-              <li>Compliance support for international markets</li>
-              <li>Dedicated support from inquiry to delivery</li>
+              <li>Direct access to China factory products</li>
+              <li>1-carton minimum per item</li>
+              <li>Small-batch, multi-SKU purchasing</li>
+              <li>Supply chain and OEM/ODM support</li>
             </ul>
           </aside>
         </div>
