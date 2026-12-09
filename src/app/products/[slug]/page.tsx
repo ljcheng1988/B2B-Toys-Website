@@ -44,6 +44,7 @@ export default function ProductDetailPage({ params }: Props) {
             <p style={{ color: "var(--muted)" }}>{product.description}</p>
             <ul className="spec-list">
               <li><strong>MOQ:</strong> {product.moq}</li>
+              <li><strong>Scale:</strong> {product.scale}</li>
               <li><strong>Lead Time:</strong> {product.leadTime}</li>
               <li><strong>Age Range:</strong> {product.ageRange}</li>
               <li>

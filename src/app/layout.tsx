@@ -5,11 +5,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: {
-    default: "Thriving Elephant | B2B Toy Manufacturing & Wholesale",
+    default: "Thriving Elephant | Diecast & Alloy Toy Models - B2B Factory Direct",
     template: "%s | Thriving Elephant",
   },
   description:
-    "Thriving Elephant is a B2B toy partner for retailers, distributors, and brands seeking quality toys, OEM/ODM customization, and reliable global supply.",
+    "Thriving Elephant supplies diecast and alloy toy models directly from China factories. 40 model categories, 6 scales, 1-carton MOQ, and OEM/ODM support for wholesalers, importers, and independent retailers.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

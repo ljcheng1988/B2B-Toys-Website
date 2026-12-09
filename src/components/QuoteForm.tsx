@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { products } from "@/data/products";
+import { categories, products, scales } from "@/data/products";
 
 type QuoteFormProps = {
   initialProduct?: string;
@@ -54,6 +54,32 @@ export function QuoteForm({ initialProduct = "", compact = false }: QuoteFormPro
         <div className="field">
           <label htmlFor="country">Country / Region *</label>
           <input id="country" name="country" required placeholder="United States" />
+        </div>
+        <div className="field">
+          <label htmlFor="category">Model Category</label>
+          <select id="category" name="category" defaultValue="">
+            <option value="">Select category</option>
+            {categories.filter((c) => c !== "All").map((category) => (
+              <option key={category} value={category}>
+                {category}
+              </option>
+            ))}
+            <option value="Mixed / Multi-category">Mixed / Multi-category</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="scale">Scale</label>
+          <select id="scale" name="scale" defaultValue="">
+            <option value="">Select scale</option>
+            {scales.map((scale) => (
+              <option key={scale} value={scale}>
+                {scale}
+              </option>
+            ))}
+            <option value="Multiple scales">Multiple scales</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
         </div>
         <div className="field">
           <label htmlFor="product">Product of Interest</label>

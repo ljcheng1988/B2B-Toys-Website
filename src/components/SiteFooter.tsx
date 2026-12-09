@@ -7,8 +7,9 @@ export function SiteFooter() {
         <div>
           <h3>Thriving Elephant</h3>
           <p>
-            Your B2B partner for quality toys, private-label programs, and reliable wholesale
-            supply. We help retailers, distributors, and brands bring playful products to market.
+            Your B2B partner for diecast and alloy toy models, private-label programs, and reliable
+            wholesale supply. 40 categories, 6 scales, and 1-carton MOQ for wholesalers, importers,
+            and independent retailers.
           </p>
         </div>
         <div>
@@ -23,10 +24,10 @@ export function SiteFooter() {
         <div>
           <h4>Capabilities</h4>
           <ul className="footer-list">
-            <li>OEM / ODM Manufacturing</li>
-            <li>Private Label Packaging</li>
-            <li>Quality & Compliance</li>
-            <li>Global Export Support</li>
+            <li>Diecast &amp; Alloy Models</li>
+            <li>40 Categories / 6 Scales</li>
+            <li>1-Carton MOQ, Multi-SKU</li>
+            <li>OEM / ODM &amp; Private Label</li>
           </ul>
         </div>
         <div>

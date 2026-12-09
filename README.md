@@ -1,118 +1,63 @@
-# Thriving Elephant — B2B Toy Website
+# Thriving Elephant - Diecast & Alloy Toy Website
 
-A Next.js B2B toy website for `thrivingelephant.xyz`, designed for wholesale buyers, distributors, retailers, and OEM/ODM partners.
+A B2B website for `thrivingelephant.xyz`, focused on diecast and alloy toy models for US toy & gift wholesalers, European importers, and independent retailers.
 
-## What's included
+## Live deployment
 
-- **Home page** — B2B value proposition, capabilities, featured products, and quick quote CTA
-- **Product catalog** — filterable product grid with B2B details (MOQ, lead time, certifications)
-- **Product detail pages** — per-product specs and inquiry form
-- **About page** — company overview, values, quality/compliance, OEM/ODM capabilities
-- **Contact / quote page** — contact details and B2B inquiry form
-- **Responsive styling** — clean, mobile-friendly layout with custom CSS
+The live site is the static build in `site/`, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`, `assets.directory: "./site"`).
 
-## Tech stack
+- Worker URL: `https://b2b-toys-website.ljforever1314.workers.dev`
+- Custom domain: `thrivingelephant.xyz`
 
-- Next.js 14 (App Router)
-- React 18
-- TypeScript
-
-## Project structure
-
-```text
-thrivingelephant-site/
-  public/
-    images/           # Product placeholder SVGs
-  src/
-    app/
-      about/
-      contact/
-      products/
-        [slug]/
-      globals.css
-      layout.tsx
-      page.tsx
-    components/
-      ProductCard.tsx
-      ProductsCatalog.tsx
-      QuoteForm.tsx
-      SiteFooter.tsx
-      SiteHeader.tsx
-    data/
-      products.ts     # Product catalog data
-```
-
-## Local development
-
-> This environment did not have Node.js/npm available during generation. Install Node.js 18+ first.
+Deploy with:
 
 ```bash
-cd thrivingelephant-site
-npm install
-npm run dev
+npx wrangler deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+`npm run build` is a no-op so Cloudflare never runs a Next.js/OpenNext build. The Next.js source in `src/` is kept for future development (`npm run build:next`).
 
-## Production build
+## Catalog structure
 
-```bash
-npm run build
-npm start
-```
+- **40 model categories**: Aircraft, Ambulance, ATV, Bicycle, Bus, Car, Cold Planer, Combine, Concrete Mixer, Dozer, Excavator, Fire Department, Forklift, Funny Car & Dragster, Grader, Grain Cart, Helicopter, Limousine, Loader, Military, Mobile Crane, Motorcycle, Muscle & Hot Rod, Pace & Safety Cars, Police Department, Road Roller, RV, Scooter, Scraper, Ships & Boats, Spacecraft, Submarine, Tanks And AFV's, Taxi, Tractor, Trailer, Truck, UTV & SUV, Van, Wagon
+- **6 scales**: 1:6, 1:12, 1:16, 1:18, 1:24, 1:32
+- **Order model**: 1-carton minimum per item, small-batch and multi-SKU purchasing
+- **Services**: factory-direct supply, supply chain coordination, OEM/ODM and private label
 
-## Customize before launch
+## Site features
 
-1. **Company/contact details** — configured in `site/index.html`, `src/components/SiteFooter.tsx`, and `src/app/contact/page.tsx` for `thrivingelephant@gmail.com`, US phone `+1 (650) 695-1997`, and the Chenghai, Shantou address.
-2. **Products** — edit `src/data/products.ts` with real products, images, MOQs, certifications, and descriptions. Replace placeholder SVGs in `public/images/`.
-3. **Quote form delivery** — `src/components/QuoteForm.tsx` currently logs submissions and shows a success message. Connect it to an API route, email service, CRM, or form backend.
-4. **Branding** — update colors/fonts in `src/app/globals.css`, and add real logo/favicon assets.
-5. **SEO/domain** — add Open Graph metadata, favicon, sitemap, robots, and configure `thrivingelephant.xyz` in your hosting provider.
-6. **Legal/compliance** — add privacy policy, terms, and any required compliance statements for target markets.
+- Hero and positioning for the diecast B2B offer
+- Searchable grid of all 40 categories; clicking a category pre-fills the inquiry form
+- Scale section (1:6 to 1:32); clicking a scale pre-fills the inquiry form
+- Featured model cards with scale, category, and 1-carton MOQ
+- Capabilities, buyer segments, about/quality, contact details
+- Quote form that opens a pre-filled email to `thrivingelephant@gmail.com` (no backend required)
 
-## Deployment
+## Static site files
 
-### Recommended for Cloudflare Pages (static, no framework build)
+- `site/index.html` - all page content (sections, 40 category cards, scales, products, form)
+- `site/styles.css` - layout and component styles
+- `site/script.js` - category search, category/scale prefill, quote form mailto
+- `site/favicon.svg` - site icon
 
-A plain static version is available in `site/`. It is intentionally kept separate from the Next.js source so Cloudflare Pages can deploy it with **no framework preset / no build command**.
+## Contact details
 
-Use these Cloudflare Pages settings:
+- Email: `thrivingelephant@gmail.com`
+- US phone: `+1 (650) 695-1997`
+- Address: Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800
+- Hours: Mon-Fri, 9:00-18:00 (GMT+8)
 
-- **Framework preset**: `None`
-- **Build command**: leave blank
-- **Build output directory**: `site`
-- **Root directory**: leave blank
-- **Production branch**: `main`
+## Next.js source (not currently deployed)
 
-This avoids Cloudflare running the Next.js/OpenNext build. After deployment, bind `thrivingelephant.xyz` to this Pages project.
+- `src/app/page.tsx` - home page
+- `src/app/products/` and `src/components/ProductsCatalog.tsx` - catalog and filters
+- `src/data/products.ts` - product data, 40 categories, 6 scales
+- `src/app/about/page.tsx`, `src/app/contact/page.tsx` - company and contact pages
+- `src/components/QuoteForm.tsx` - inquiry form (logs submissions; connect to an API/CRM for production use)
 
-### Cloudflare Workers static assets
+## Customization checklist
 
-If your Cloudflare deployment URL ends in `workers.dev`, your project is a Worker, not a Pages site. `wrangler.jsonc` is configured to serve the static `site/` directory as Worker assets:
-
-```jsonc
-{
-  "name": "b2b-toys-website",
-  "assets": {
-    "directory": "./site"
-  }
-}
-```
-
-For Workers Builds, use:
-
-- **Build command**: `npm run build` (now a no-op; it no longer runs Next.js)
-- **Deploy command**: `npx wrangler deploy`
-
-The Next.js build is still available as `npm run build:next` for future development.
-
-### Next.js source
-
-The Next.js App Router source remains in `src/app/` for future development. If you later want full Next.js features on Cloudflare, use a Cloudflare-supported Next.js setup such as Workers/Vinext rather than the static Pages build.
-
-### Other hosts
-
-Deploy to Vercel, Netlify, or any Node-compatible host:
-
-- **Vercel**: import the `thrivingelephant-site` directory, set framework to Next.js, deploy.
-- **Domain**: point `thrivingelephant.xyz` DNS to your host and configure HTTPS.
+1. Replace placeholder product images in `public/images/` with real product photography.
+2. Adjust the featured model cards and product data with real SKUs, MOQs, and lead times.
+3. Connect the quote form to an API route, form backend, or CRM if email-only inquiries are not enough.
+4. Add privacy policy and terms pages for target markets.

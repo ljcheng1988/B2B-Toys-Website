@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Thriving Elephant, our B2B toy manufacturing capabilities, quality standards, and partnership approach.",
+  description: "Learn about Thriving Elephant, our diecast and alloy model sourcing capabilities, quality standards, and partnership approach.",
 };
 
 const values = [
@@ -19,10 +19,11 @@ export default function AboutPage() {
       <section className="page-hero">
         <div className="container">
           <span className="eyebrow">About Thriving Elephant</span>
-          <h1 className="section-title">A B2B toy partner built for long-term growth</h1>
+          <h1 className="section-title">A diecast sourcing partner built for long-term growth</h1>
           <p>
-            Thriving Elephant supports retailers, distributors, importers, and brand owners with
-            quality toys, flexible customization, and a professional wholesale sourcing experience.
+            Thriving Elephant supports wholesalers, importers, retailers, and brand owners with
+            diecast and alloy toy models, flexible customization, and a professional wholesale
+            sourcing experience.
           </p>
         </div>
       </section>
@@ -33,22 +34,25 @@ export default function AboutPage() {
             <span className="eyebrow">Who We Are</span>
             <h2 className="section-title">From product idea to delivered order</h2>
             <p style={{ color: "var(--muted)" }}>
-              Based in the Shantou/Chenghai toy manufacturing ecosystem, Thriving Elephant brings
-              together product development, manufacturing coordination, and export service. We help
-              B2B buyers source toys that are commercially viable, compliant, and ready for market.
+              Based in the Shantou/Chenghai manufacturing ecosystem, Thriving Elephant brings
+              together diecast production, product development, and export service. We help B2B
+              buyers source models that are commercially viable, compliant, and ready for market.
             </p>
             <p style={{ color: "var(--muted)" }}>
-              Whether you need wholesale-ready catalog products or a custom OEM/ODM program, our
-              team supports you with practical recommendations, transparent communication, and
-              dependable follow-through.
+              Our catalog covers 40 model categories in six scales, from 1:6 to 1:32. Whether you
+              need wholesale-ready catalog models or a custom OEM/ODM program, our team supports you
+              with practical recommendations, transparent communication, and dependable
+              follow-through.
             </p>
           </div>
           <div className="card value-card">
             <h3 style={{ marginTop: 0 }}>At a Glance</h3>
             <ul className="spec-list">
-              <li><strong>Business:</strong> B2B toy manufacturing & wholesale</li>
-              <li><strong>Services:</strong> OEM/ODM, private label, bulk supply</li>
-              <li><strong>Customers:</strong> Retailers, distributors, importers, brands</li>
+              <li><strong>Business:</strong> B2B diecast &amp; alloy toy models</li>
+              <li><strong>Catalog:</strong> 40 categories / 6 scales</li>
+              <li><strong>Order model:</strong> 1-carton minimum per item</li>
+              <li><strong>Services:</strong> OEM/ODM, private label, supply chain</li>
+              <li><strong>Customers:</strong> Wholesalers, importers, retailers, brands</li>
               <li><strong>Location:</strong> Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800</li>
             </ul>
           </div>

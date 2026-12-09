@@ -7,7 +7,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-image">
         <img src={product.image} alt={product.name} />
       </div>
-      <span className="badge">{product.category}</span>
+      <span className="badge">{product.scale} &middot; {product.category}</span>
       <h3>{product.name}</h3>
       <p>{product.shortDescription}</p>
       <div className="product-meta">

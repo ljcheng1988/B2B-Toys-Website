@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { ProductsCatalog } from "@/components/ProductsCatalog";
 
 export const metadata: Metadata = {
-  title: "Products",
-  description: "Browse Thriving Elephant's B2B toy catalog for wholesale, private label, and OEM/ODM programs.",
+  title: "Product Catalog",
+  description:
+    "Browse diecast and alloy toy models across 40 categories and 6 scales for wholesale, private label, and OEM/ODM programs.",
 };
 
 export default function ProductsPage() {
@@ -12,10 +13,11 @@ export default function ProductsPage() {
       <section className="page-hero">
         <div className="container">
           <span className="eyebrow">Product Catalog</span>
-          <h1 className="section-title">Wholesale toys built for your market</h1>
+          <h1 className="section-title">Diecast &amp; alloy models for your market</h1>
           <p>
-            Browse our core product lines for retailers, distributors, and brand owners. All
-            products support B2B ordering, with customization options available for qualified
+            40 model categories in six scales, from 1:6 to 1:32. Browse the core catalog for
+            retailers, distributors, and brand owners. All products support B2B ordering with a
+            1-carton minimum per item, and customization options are available for qualified
             programs.
           </p>
         </div>
