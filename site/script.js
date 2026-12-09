@@ -27,7 +27,7 @@ form.addEventListener("submit", (event) => {
     `Company: ${data.company || ""}`,
     `Buyer Type: ${data.buyerType || ""}`,
     `Business Email: ${data.email || ""}`,
-    `Phone / WhatsApp: ${data.phone || ""}`,
+    `Phone: ${data.phone || ""}`,
     `Country / Region: ${data.country || ""}`,
     `Product of Interest: ${data.product || ""}`,
     `Estimated Quantity: ${data.quantity || ""}`,
@@ -38,5 +38,5 @@ form.addEventListener("submit", (event) => {
   ].join("\n");
 
   status.textContent = "Your email app should open now. Please send the pre-filled inquiry to complete your request.";
-  window.location.href = `mailto:sales@thrivingelephant.xyz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:thrivingelephant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });

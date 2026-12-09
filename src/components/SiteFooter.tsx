@@ -32,9 +32,9 @@ export function SiteFooter() {
         <div>
           <h4>Contact</h4>
           <ul className="footer-list">
-            <li>Email: sales@thrivingelephant.xyz</li>
-            <li>WhatsApp: +1 (555) 000-0000</li>
-            <li>Chenghai, Shantou, Guangdong, China</li>
+            <li>Email: thrivingelephant@gmail.com</li>
+            <li>US Phone: +1 (650) 695-1997</li>
+            <li>Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800</li>
             <li>Mon–Fri, 9:00–18:00 (GMT+8)</li>
           </ul>
         </div>

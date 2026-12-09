@@ -26,9 +26,9 @@ export default function ContactPage() {
             <div className="card contact-card" style={{ marginBottom: "1.5rem" }}>
               <h2 style={{ marginTop: 0 }}>Contact Information</h2>
               <ul className="spec-list">
-                <li><strong>Email:</strong> <a href="mailto:sales@thrivingelephant.xyz">sales@thrivingelephant.xyz</a></li>
-                <li><strong>WhatsApp:</strong> <a href="https://wa.me/15550000000">+1 (555) 000-0000</a></li>
-                <li><strong>Address:</strong> Chenghai, Shantou, Guangdong, China</li>
+                <li><strong>Email:</strong> <a href="mailto:thrivingelephant@gmail.com">thrivingelephant@gmail.com</a></li>
+                <li><strong>US Phone:</strong> <a href="tel:+16506951997">+1 (650) 695-1997</a></li>
+                <li><strong>Address:</strong> Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800</li>
                 <li><strong>Hours:</strong> Mon–Fri, 9:00–18:00 (GMT+8)</li>
               </ul>
             </div>

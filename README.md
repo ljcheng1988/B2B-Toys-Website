@@ -63,7 +63,7 @@ npm start
 
 ## Customize before launch
 
-1. **Company/contact details** — update `src/components/SiteFooter.tsx` and `src/app/contact/page.tsx` with real email, WhatsApp, address, and business hours.
+1. **Company/contact details** — configured in `site/index.html`, `src/components/SiteFooter.tsx`, and `src/app/contact/page.tsx` for `thrivingelephant@gmail.com`, US phone `+1 (650) 695-1997`, and the Chenghai, Shantou address.
 2. **Products** — edit `src/data/products.ts` with real products, images, MOQs, certifications, and descriptions. Replace placeholder SVGs in `public/images/`.
 3. **Quote form delivery** — `src/components/QuoteForm.tsx` currently logs submissions and shows a success message. Connect it to an API route, email service, CRM, or form backend.
 4. **Branding** — update colors/fonts in `src/app/globals.css`, and add real logo/favicon assets.

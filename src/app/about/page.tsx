@@ -49,7 +49,7 @@ export default function AboutPage() {
               <li><strong>Business:</strong> B2B toy manufacturing & wholesale</li>
               <li><strong>Services:</strong> OEM/ODM, private label, bulk supply</li>
               <li><strong>Customers:</strong> Retailers, distributors, importers, brands</li>
-              <li><strong>Location:</strong> Chenghai, Shantou, Guangdong, China</li>
+              <li><strong>Location:</strong> Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800</li>
             </ul>
           </div>
         </div>

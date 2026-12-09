@@ -48,7 +48,7 @@ export function QuoteForm({ initialProduct = "", compact = false }: QuoteFormPro
           <input id="email" name="email" type="email" required placeholder="you@company.com" />
         </div>
         <div className="field">
-          <label htmlFor="phone">Phone / WhatsApp</label>
+          <label htmlFor="phone">Phone</label>
           <input id="phone" name="phone" placeholder="+1..." />
         </div>
         <div className="field">
