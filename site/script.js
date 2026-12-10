@@ -41,54 +41,185 @@ const prefillFromParams = () => {
   }
 };
 
-// Category search (categories page)
-const searchInput = document.getElementById("category-search");
-const categoryCards = Array.from(document.querySelectorAll(".cat-card"));
-const categoryCount = document.getElementById("category-count");
-const categoryEmpty = document.getElementById("category-empty");
-const categoryGroups = Array.from(document.querySelectorAll(".category-group"));
+// Category catalog (categories page): left category list + right product grid
+const categoryGroupsData = [
+  { name: "Cars, Racing & Road Vehicles", items: ["Car", "Muscle & Hot Rod", "Funny Car & Dragster", "Pace & Safety Cars", "Limousine", "Taxi", "UTV & SUV", "RV", "Van", "Wagon", "Motorcycle", "Scooter", "Bicycle"] },
+  { name: "Construction & Farm Equipment", items: ["Excavator", "Loader", "Dozer", "Grader", "Scraper", "Road Roller", "Cold Planer", "Concrete Mixer", "Mobile Crane"] },
+  { name: "Emergency, Military & Public Service", items: ["Fire Department", "Police Department", "Ambulance", "Military"] },
+  { name: "Trucks, Farm & Utility Vehicles", items: ["Truck", "Bus", "Trailer", "Forklift", "Tractor", "Combine", "Grain Cart", "ATV"] },
+  { name: "Aircraft, Marine & Space", items: ["Aircraft", "Helicopter", "Spacecraft", "Ships & Boats", "Submarine", "Tanks And AFV's"] },
+];
 
-const filterCategories = () => {
-  const term = (searchInput?.value || "").trim().toLowerCase();
-  let visible = 0;
+const catalogProducts = [
+  { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors." },
+  { name: "Diecast Alloy Sedan", category: "Car", scale: "1:18", image: "/images/hero-diecast.svg", note: "Opening doors and hood, rubber tires, display-base options." },
+  { name: "Diecast Excavator", category: "Excavator", scale: "1:24", image: "/images/construction-series.svg", note: "Working boom and bucket, rotating cab, detailed tracks." },
+  { name: "Diecast Fire Truck", category: "Fire Department", scale: "1:64", image: "/images/emergency-fleet.svg", note: "Detailed ladder, rolling wheels, custom department livery." },
+  { name: "Diecast Alloy Tractor", category: "Tractor", scale: "1:16", image: "/images/sample-tractor.svg", note: "Detailed cab, hitch, big rear tires, implement add-ons." },
+  { name: "Diecast Alloy Motorcycle", category: "Motorcycle", scale: "1:16", image: "/images/sample-motorcycle.svg", note: "Diecast frame, detailed fork and engine, custom paint." },
+  { name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
+];
 
-  categoryCards.forEach((card) => {
-    const name = (card.dataset.category || "").toLowerCase();
-    const show = !term || name.includes(term);
-    card.classList.toggle("hidden", !show);
-    if (show) visible += 1;
-  });
+const categoryListEl = document.getElementById("category-list");
+const productGridEl = document.getElementById("product-grid");
+const productsTitleEl = document.getElementById("products-title");
+const productsEmptyEl = document.getElementById("products-empty");
+const catalogCountEl = document.getElementById("category-count");
+const catalogSearchEl = document.getElementById("category-search");
 
-  categoryGroups.forEach((group) => {
-    const groupVisible = group.querySelectorAll(".cat-card:not(.hidden)").length;
-    group.classList.toggle("hidden", groupVisible === 0);
-  });
+let activeCategory = "All";
 
-  if (categoryCount) categoryCount.textContent = `${visible} of ${categoryCards.length} model types`;
-  if (categoryEmpty) categoryEmpty.classList.toggle("hidden", visible > 0);
+const countFor = (name) => catalogProducts.filter((p) => p.category === name).length;
+
+const productCard = (p) => {
+  const article = document.createElement("article");
+  article.className = "card product";
+
+  const visual = document.createElement("a");
+  visual.className = "product-visual product-visual-photo";
+  visual.href = p.href || "/#quote";
+  visual.setAttribute("aria-label", p.name);
+
+  const tag = document.createElement("span");
+  tag.className = "scale-tag";
+  tag.textContent = p.scale;
+  visual.appendChild(tag);
+
+  const img = document.createElement("img");
+  img.src = p.image;
+  img.alt = p.name;
+  img.loading = "lazy";
+  visual.appendChild(img);
+  article.appendChild(visual);
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = p.category;
+  article.appendChild(badge);
+
+  const h3 = document.createElement("h3");
+  if (p.href) {
+    const a = document.createElement("a");
+    a.className = "product-title-link";
+    a.href = p.href;
+    a.textContent = p.name;
+    h3.appendChild(a);
+  } else {
+    h3.textContent = p.name;
+  }
+  article.appendChild(h3);
+
+  const desc = document.createElement("p");
+  desc.textContent = p.note || "";
+  article.appendChild(desc);
+
+  const meta = document.createElement("div");
+  meta.className = "product-meta";
+  const moq = document.createElement("span");
+  moq.textContent = "MOQ: 1 carton";
+  const link = document.createElement("a");
+  link.href = "/?product=" + encodeURIComponent(p.name + " (" + p.scale + ")") + "&category=" + encodeURIComponent(p.category) + "&scale=" + encodeURIComponent(p.scale) + "#quote";
+  link.textContent = p.href ? "Get pricing" : "Request quote";
+  meta.appendChild(moq);
+  meta.appendChild(link);
+  article.appendChild(meta);
+
+  return article;
 };
 
-if (searchInput) {
-  searchInput.addEventListener("input", filterCategories);
-  filterCategories();
-}
+const buildCategoryList = () => {
+  if (!categoryListEl) return;
+  const term = (catalogSearchEl?.value || "").trim().toLowerCase();
+  categoryListEl.innerHTML = "";
 
-// Category card click
-categoryCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    const category = card.dataset.category || "";
-    if (!category) return;
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "category-all" + (activeCategory === "All" ? " active" : "");
+  const allLabel = document.createElement("span");
+  allLabel.textContent = "All Products";
+  const allCount = document.createElement("span");
+  allCount.className = "cat-count";
+  allCount.textContent = catalogProducts.length;
+  allBtn.appendChild(allLabel);
+  allBtn.appendChild(allCount);
+  allBtn.addEventListener("click", () => selectCategory("All"));
+  if (!term || "all products".includes(term)) categoryListEl.appendChild(allBtn);
 
-    // On homepage (form exists) just prefill. On categories page, go to homepage quote.
-    if (form && categorySelect) {
-      setCategory(category);
-      scrollToQuote();
-      history.replaceState(null, "", `/?category=${encodeURIComponent(category)}#quote`);
-    } else {
-      window.location.href = `/?category=${encodeURIComponent(category)}#quote`;
-    }
+  categoryGroupsData.forEach((group) => {
+    const items = group.items.filter((name) => !term || name.toLowerCase().includes(term));
+    if (!items.length) return;
+
+    const block = document.createElement("div");
+    block.className = "category-list-group";
+    const heading = document.createElement("h3");
+    heading.textContent = group.name;
+    block.appendChild(heading);
+
+    const ul = document.createElement("ul");
+    items.forEach((name) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "category-link" + (activeCategory === name ? " active" : "");
+      const label = document.createElement("span");
+      label.textContent = name;
+      const count = document.createElement("span");
+      count.className = "cat-count";
+      count.textContent = countFor(name);
+      btn.appendChild(label);
+      btn.appendChild(count);
+      btn.addEventListener("click", () => selectCategory(name));
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    block.appendChild(ul);
+    categoryListEl.appendChild(block);
   });
-});
+
+  if (!categoryListEl.children.length) {
+    const empty = document.createElement("p");
+    empty.className = "form-note";
+    empty.textContent = "No model types match that search.";
+    categoryListEl.appendChild(empty);
+  }
+};
+
+const renderProducts = () => {
+  if (!productGridEl) return;
+  const list = activeCategory === "All"
+    ? catalogProducts
+    : catalogProducts.filter((p) => p.category === activeCategory);
+
+  productGridEl.innerHTML = "";
+  list.forEach((p) => productGridEl.appendChild(productCard(p)));
+
+  if (productsTitleEl) productsTitleEl.textContent = activeCategory === "All" ? "All Products" : activeCategory;
+  if (catalogCountEl) catalogCountEl.textContent = list.length + (list.length === 1 ? " product" : " products");
+
+  if (productsEmptyEl) {
+    const empty = list.length === 0;
+    productsEmptyEl.classList.toggle("hidden", !empty);
+    if (empty) {
+      const note = productsEmptyEl.querySelector("p");
+      if (note) note.textContent = "No listed products in " + activeCategory + " yet. We can still source this model type - send us your target scale, quantity, and packaging requirements.";
+    }
+  }
+};
+
+const selectCategory = (name) => {
+  activeCategory = name;
+  buildCategoryList();
+  renderProducts();
+  if (window.innerWidth < 900 && productGridEl) {
+    productGridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
+
+if (categoryListEl) {
+  buildCategoryList();
+  renderProducts();
+  catalogSearchEl?.addEventListener("input", buildCategoryList);
+}
 
 // Scale card click -> prefill inquiry
 document.querySelectorAll(".scale-card").forEach((card) => {
@@ -170,86 +301,35 @@ thumbs.forEach((btn) => {
   });
 });
 
-// Hidden left category sidebar (categories page)
-const sidebar = document.getElementById('category-sidebar');
-const sidebarGroupsHost = document.getElementById('sidebar-groups');
-const sidebarOverlay = document.getElementById('sidebar-overlay');
-const menuToggle = document.getElementById('category-menu-toggle');
-const sidebarClose = document.getElementById('sidebar-close');
-const sidebarReset = document.getElementById('sidebar-reset');
-
-const buildSidebar = () => {
-  if (!sidebarGroupsHost) return;
-  sidebarGroupsHost.innerHTML = '';
-
-  categoryGroups.forEach((group, index) => {
-    const title = group.querySelector('.group-head h2')?.textContent.trim() || `Group ${index + 1}`;
-    const wrapper = document.createElement('div');
-    wrapper.className = 'sidebar-group';
-
-    const heading = document.createElement('h3');
-    heading.textContent = title;
-    wrapper.appendChild(heading);
-
-    const list = document.createElement('ul');
-    list.className = 'sidebar-list';
-
-    group.querySelectorAll('.cat-card').forEach((card) => {
-      const name = (card.dataset.category || '').trim();
-      if (!name) return;
-      const item = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = name;
-      btn.addEventListener('click', () => {
-        if (searchInput) {
-          searchInput.value = name;
-          searchInput.dispatchEvent(new Event('input'));
+// Typewriter slogan (homepage)
+const typeTarget = document.querySelector('.slogan-text');
+if (typeTarget) {
+  const host = typeTarget.closest('.slogan-motion');
+  const phrase = (host && host.dataset && host.dataset.words) || 'move your shelves';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    typeTarget.textContent = phrase;
+  } else {
+    let index = 0;
+    let deleting = false;
+    const tick = () => {
+      if (!deleting) {
+        index += 1;
+        typeTarget.textContent = phrase.slice(0, index);
+        if (index >= phrase.length) {
+          deleting = true;
+          return setTimeout(tick, 1600);
         }
-        closeSidebar();
-        document.getElementById('category-groups')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      item.appendChild(btn);
-      list.appendChild(item);
-    });
-
-    wrapper.appendChild(list);
-    sidebarGroupsHost.appendChild(wrapper);
-  });
-};
-
-const openSidebar = () => {
-  if (!sidebar) return;
-  sidebar.classList.add('open');
-  sidebar.setAttribute('aria-hidden', 'false');
-  sidebarOverlay?.classList.add('open');
-  menuToggle?.setAttribute('aria-expanded', 'true');
-  document.body.classList.add('sidebar-locked');
-  sidebarClose?.focus();
-};
-
-const closeSidebar = () => {
-  if (!sidebar) return;
-  sidebar.classList.remove('open');
-  sidebar.setAttribute('aria-hidden', 'true');
-  sidebarOverlay?.classList.remove('open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('sidebar-locked');
-};
-
-buildSidebar();
-
-menuToggle?.addEventListener('click', openSidebar);
-sidebarClose?.addEventListener('click', closeSidebar);
-sidebarOverlay?.addEventListener('click', closeSidebar);
-sidebarReset?.addEventListener('click', () => {
-  if (searchInput) {
-    searchInput.value = '';
-    searchInput.dispatchEvent(new Event('input'));
+        return setTimeout(tick, 85);
+      }
+      index -= 1;
+      typeTarget.textContent = phrase.slice(0, Math.max(index, 0));
+      if (index <= 0) {
+        deleting = false;
+        return setTimeout(tick, 420);
+      }
+      return setTimeout(tick, 45);
+    };
+    setTimeout(tick, 600);
   }
-  closeSidebar();
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && sidebar?.classList.contains('open')) closeSidebar();
-});
+}

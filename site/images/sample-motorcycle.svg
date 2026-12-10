@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Diecast alloy motorcycle model">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef5f2"/>
+      <stop offset="100%" stop-color="#d7e7df"/>
+    </linearGradient>
+    <linearGradient id="mpaint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f8a78"/>
+      <stop offset="100%" stop-color="#174f44"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#mbg)"/>
+  <ellipse cx="600" cy="610" rx="440" ry="58" fill="#b8c9c3" opacity=".7"/>
+  <g transform="translate(150 190)">
+    <!-- wheels -->
+    <circle cx="230" cy="360" r="128" fill="#2b2f33"/>
+    <circle cx="230" cy="360" r="72" fill="#8f989d"/>
+    <circle cx="230" cy="360" r="24" fill="#d7dde0"/>
+    <circle cx="740" cy="360" r="128" fill="#2b2f33"/>
+    <circle cx="740" cy="360" r="72" fill="#8f989d"/>
+    <circle cx="740" cy="360" r="24" fill="#d7dde0"/>
+    <!-- frame -->
+    <path d="M230 360 L360 230 L520 230 L640 300 L740 360 L640 300 L520 340 L360 350 Z" fill="url(#mpaint)" stroke="#123f37" stroke-width="4"/>
+    <!-- tank -->
+    <path d="M400 190 Q500 150 610 185 L640 250 Q520 285 405 255 Z" fill="url(#mpaint)" stroke="#123f37" stroke-width="4"/>
+    <!-- seat -->
+    <path d="M580 200 L760 195 L780 235 L600 245 Z" fill="#2b2f33"/>
+    <!-- fork + handlebar -->
+    <line x1="740" y1="360" x2="800" y2="150" stroke="#8f989d" stroke-width="16" stroke-linecap="round"/>
+    <line x1="740" y1="360" x2="860" y2="230" stroke="#8f989d" stroke-width="12" stroke-linecap="round"/>
+    <line x1="770" y1="130" x2="880" y2="110" stroke="#2b2f33" stroke-width="12" stroke-linecap="round"/>
+    <!-- engine -->
+    <rect x="450" y="280" width="180" height="80" rx="14" fill="#5d6b73"/>
+    <!-- headlight -->
+    <circle cx="820" cy="185" r="34" fill="#f2d37a" stroke="#123f37" stroke-width="3"/>
+  </g>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#1f6a5b">Diecast Alloy Motorcycle</text>
+</svg>

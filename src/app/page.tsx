@@ -2,6 +2,7 @@ import Link from "next/link";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { QuoteForm } from "@/components/QuoteForm";
+import { Typewriter } from "@/components/Typewriter";
 
 const features = [
   {
@@ -60,10 +61,7 @@ export default function HomePage() {
             <span className="eyebrow">Diecast &amp; Alloy Toy Models - B2B Factory Direct</span>
             <h1>
               Factory-direct diecast models that{' '}
-              <span className="slogan-motion">
-                <span>move</span> <span>your</span> <span>shelves</span>
-              </span>
-              .
+              <Typewriter words="move your shelves" />.
             </h1>
             <p>
               Thriving Elephant supplies diecast and alloy toy models across 40 model types and 6

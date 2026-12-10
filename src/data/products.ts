@@ -211,10 +211,10 @@ export const products: Product[] = [
     slug: "diecast-alloy-motorcycle-1-12",
     name: "Diecast Alloy Motorcycle",
     category: "Motorcycle",
-    scale: "1:12",
+    scale: "1:16",
     shortDescription: "Oversized display motorcycle with diecast frame, fork, and custom paint options.",
     description:
-      "A 1:12 diecast alloy motorcycle with a diecast frame, detailed fork and engine, and custom paint options. Designed as a display piece for collector shops and specialty gift retail.",
+      "A 1:16 diecast alloy motorcycle with a diecast frame, detailed fork and engine, and custom paint options. Designed as a display piece for collector shops and specialty gift retail.",
     moq: "1 carton",
     leadTime: "30-40 days",
     materials: ["Diecast alloy", "ABS plastic", "Rubber tires"],

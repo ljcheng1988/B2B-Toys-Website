@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Diecast alloy tractor model">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef5f2"/>
+      <stop offset="100%" stop-color="#d7e7df"/>
+    </linearGradient>
+    <linearGradient id="tpaint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f8a78"/>
+      <stop offset="100%" stop-color="#174f44"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#tbg)"/>
+  <ellipse cx="600" cy="600" rx="440" ry="64" fill="#b8c9c3" opacity=".7"/>
+  <g transform="translate(180 250)">
+    <!-- rear big wheel -->
+    <circle cx="620" cy="250" r="170" fill="#2b2f33"/>
+    <circle cx="620" cy="250" r="96" fill="#8f989d"/>
+    <circle cx="620" cy="250" r="34" fill="#d7dde0"/>
+    <!-- front small wheel -->
+    <circle cx="150" cy="300" r="96" fill="#2b2f33"/>
+    <circle cx="150" cy="300" r="54" fill="#8f989d"/>
+    <circle cx="150" cy="300" r="18" fill="#d7dde0"/>
+    <!-- body -->
+    <path d="M120 200 L300 170 L360 90 L560 90 L600 180 L820 190 L820 280 L120 280 Z" fill="url(#tpaint)" stroke="#123f37" stroke-width="4"/>
+    <!-- cab window -->
+    <path d="M380 120 L540 120 L570 185 L380 185 Z" fill="#cfe3ee" stroke="#5e7f8d" stroke-width="3"/>
+    <!-- hood stripe -->
+    <rect x="150" y="205" width="150" height="20" rx="8" fill="#e7b75f"/>
+    <line x1="120" y1="255" x2="820" y2="255" stroke="#123f37" stroke-width="3"/>
+    <!-- exhaust -->
+    <rect x="300" y="60" width="18" height="70" rx="8" fill="#2b2f33"/>
+  </g>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#1f6a5b">Diecast Alloy Tractor</text>
+</svg>

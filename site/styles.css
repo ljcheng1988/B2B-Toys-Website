@@ -211,28 +211,30 @@ p { margin-top: 0; }
 .hero-home .hero-card { background: rgba(255, 255, 255, 0.97); color: var(--text); }
 .hero-home .hero-card .eyebrow { color: var(--primary); }
 
-.slogan-motion { display: inline; white-space: nowrap; }
-.slogan-motion span {
-  display: inline-block;
-  background: linear-gradient(100deg, #ffd479 0%, #f6a35c 22%, #8fe0c9 50%, #ffd479 78%, #f6a35c 100%);
-  background-size: 240% 100%;
+.slogan-motion { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.slogan-text {
+  background: linear-gradient(100deg, #ffd479 0%, #f6a35c 30%, #8fe0c9 65%, #ffd479 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sloganShine 5.5s linear infinite, sloganFloat 3.6s ease-in-out infinite;
 }
-.slogan-motion span:nth-child(2) { animation-delay: 0.35s, 0.18s; }
-.slogan-motion span:nth-child(3) { animation-delay: 0.7s, 0.36s; }
-@keyframes sloganShine {
-  from { background-position: 0% 50%; }
-  to { background-position: -240% 50%; }
+.slogan-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.92em;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: #8fe0c9;
+  transform: translateY(0.06em);
+  animation: caretBlink 1s steps(1) infinite;
 }
-@keyframes sloganFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slogan-motion span { animation: none; background: none; color: #ffd479; -webkit-text-fill-color: #ffd479; }
+  .slogan-caret { animation: none; display: none; }
+  .slogan-text { background: none; color: #ffd479; -webkit-text-fill-color: #ffd479; }
 }
 
 /* ---- Hidden left sidebar for categories ---- */
@@ -332,4 +334,62 @@ body.sidebar-locked { overflow: hidden; }
   .hero-home { padding: 4.5rem 0 3.5rem; }
   .hero-home h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
   .slogan-motion { white-space: normal; }
+}
+
+/* ---- Top utility banner ---- */
+.topbar { background: linear-gradient(90deg, #123f36 0%, #174f44 45%, #1f6a5b 100%); color: rgba(255, 255, 255, .9); font-size: .86rem; }
+.topbar-inner { display: flex; align-items: center; gap: 1.5rem; padding: .5rem 0; }
+.topbar-brand { display: inline-flex; align-items: center; gap: .6rem; background: #fff; color: var(--text); padding: .28rem .7rem .28rem .35rem; border-radius: 12px; font-weight: 800; font-size: .98rem; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+.topbar-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; overflow: hidden; background: #fff; }
+.topbar-logo img { width: 100%; height: 100%; object-fit: cover; }
+.topbar-name { white-space: nowrap; }
+.topbar-info { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.topbar-item { display: inline-flex; align-items: center; gap: .35rem; color: rgba(255, 255, 255, .86); }
+.topbar-item strong { color: #fff; font-weight: 700; }
+.topbar-item:hover { color: #fff; }
+.topbar-support { color: #fff; }
+.topbar-support strong { color: var(--accent); }
+.topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd0a8; box-shadow: 0 0 0 3px rgba(95, 208, 168, .25); }
+.topbar-cta { margin-left: auto; background: var(--accent); color: #17332c; font-weight: 800; padding: .5rem 1.1rem; border-radius: 999px; white-space: nowrap; transition: .2s ease; }
+.topbar-cta:hover { background: #f0c877; }
+@media (max-width: 980px) {
+  .topbar-name { display: none; }
+  .topbar-inner { gap: 1rem; }
+}
+@media (max-width: 860px) {
+  .topbar-info { display: none; }
+  .topbar-inner { justify-content: space-between; }
+}
+
+/* ---- Categories page: fixed left panel + product grid ---- */
+.section-catalog { padding-top: 2.5rem; }
+.category-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.category-panel { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 1.25rem; }
+.category-panel-head { margin-bottom: .85rem; }
+.category-panel-head h2 { font-size: 1.25rem; margin: 0; }
+.category-panel .search-field { display: block; margin-bottom: 1rem; }
+.category-panel .search-field input { width: 100%; padding: .7rem .85rem; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+.category-list { display: grid; gap: 1rem; }
+.category-all { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: .6rem .7rem; border-radius: 10px; border: 1px solid var(--primary); background: #eef5f2; color: var(--primary); font-weight: 700; cursor: pointer; }
+.category-list-group h3 { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); margin: 0 0 .4rem; }
+.category-list-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.category-link { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .45rem .6rem; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; text-align: left; }
+.category-link:hover { background: #eef5f2; color: var(--primary); }
+.category-link.active { background: var(--primary); color: #fff; }
+.category-link.active .cat-count { background: rgba(255, 255, 255, .22); color: #fff; }
+.cat-count { font-size: .72rem; min-width: 1.4rem; text-align: center; padding: .05rem .4rem; border-radius: 999px; background: #eef5f2; color: var(--primary); }
+.category-all .cat-count { background: #fff; }
+.products-panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.products-panel-head h2 { margin: 0; }
+.category-count { color: var(--muted); font-size: .9rem; }
+.products-empty { padding: 3rem 1.5rem; text-align: center; border: 1px dashed var(--border); border-radius: var(--radius); background: #fff; }
+.products-empty p { max-width: 520px; margin: 0 auto 1.25rem; color: var(--muted); }
+.product-visual-photo img[src$=".svg"] { object-fit: contain; background: #f3f7f5; }
+@media (max-width: 900px) {
+  .category-layout { grid-template-columns: 1fr; }
+  .category-panel { position: static; max-height: none; overflow: visible; }
+  .category-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+}
+@media (max-width: 560px) {
+  .category-list { grid-template-columns: 1fr; }
 }
