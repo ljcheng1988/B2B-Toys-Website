@@ -37,6 +37,13 @@ export default function ProductDetailPage({ params }: Props) {
         <div className="container detail-grid">
           <div className="card detail-image">
             <img src={product.image} alt={product.name} />
+            {product.images && product.images.length > 1 && (
+              <div className="detail-thumbs">
+                {product.images.map((src) => (
+                  <img key={src} src={src} alt={`${product.name} view`} loading="lazy" />
+                ))}
+              </div>
+            )}
           </div>
           <div>
             <span className="eyebrow">Product Details</span>
@@ -53,6 +60,9 @@ export default function ProductDetailPage({ params }: Props) {
                   {product.materials.map((m) => <span key={m} className="tag">{m}</span>)}
                 </div>
               </li>
+              {product.specs?.map((spec) => (
+                <li key={spec.label}><strong>{spec.label}:</strong> {spec.value}</li>
+              ))}
               <li>
                 <strong>Certifications:</strong>
                 <div className="tag-list" style={{ marginTop: "0.5rem" }}>

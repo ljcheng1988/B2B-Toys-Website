@@ -12,6 +12,8 @@ export type Product = {
   customization: string[];
   ageRange: string;
   image: string;
+  images?: string[];
+  specs?: { label: string; value: string }[];
 };
 
 export const categories = [
@@ -108,6 +110,39 @@ export const categoryGroups = [
 ] as const;
 
 export const products: Product[] = [
+  {
+    slug: "gulf-toyota-pickup-1-32-pullback",
+    name: "1:32 Gulf Toyota Pickup Alloy Pullback Car",
+    category: "Truck",
+    scale: "1:32",
+    shortDescription:
+      "Gulf-livery Toyota pickup diecast model with pullback action, lights and music, and opening doors.",
+    description:
+      "A 1:32 Gulf Toyota pickup diecast alloy model made for wholesale, gift, and souvenir programs. It features a metal body with ABS plastic details, pullback motor, lights and music, and opening doors for interactive play and shelf appeal. Supplied in a window box, ready for retail display.",
+    moq: "1 carton (168 pcs, 2 inner boxes)",
+    leadTime: "15-30 days",
+    materials: ["Alloy", "ABS plastic"],
+    certifications: ["EN71", "ASTM F963", "CPSIA"],
+    customization: ["Custom livery and decals", "Private-label packaging", "Logo printing"],
+    ageRange: "3+",
+    image: "/images/products/gulf-toyota-pickup-1.jpg",
+    images: [
+      "/images/products/gulf-toyota-pickup-1.jpg",
+      "/images/products/gulf-toyota-pickup-2.jpg",
+      "/images/products/gulf-toyota-pickup-3.jpg",
+    ],
+    specs: [
+      { label: "Function", value: "Pullback action, lights & music, opening doors" },
+      { label: "Product Size", value: "12.5 x 5 x 4.5 cm" },
+      { label: "Product Weight", value: "111.4 g" },
+      { label: "Packaging", value: "Window box" },
+      { label: "Package Size", value: "16.5 x 7 x 8 cm" },
+      { label: "Package Weight", value: "170.6 g" },
+      { label: "Carton Qty", value: "168 pcs (2 inner boxes)" },
+      { label: "Outer Carton Size", value: "52.5 x 52.5 x 72 cm" },
+      { label: "Gross / Net Weight", value: "30 kg / 28 kg" },
+    ],
+  },
   {
     slug: "diecast-alloy-sedan-1-18",
     name: "Diecast Alloy Sedan",

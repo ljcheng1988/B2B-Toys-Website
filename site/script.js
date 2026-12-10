@@ -154,3 +154,18 @@ form?.addEventListener("submit", (event) => {
   }
   window.location.href = `mailto:thrivingelephant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
+
+// Product detail gallery
+const mainImage = document.getElementById('main-image');
+const thumbs = Array.from(document.querySelectorAll('.thumb[data-src]'));
+thumbs.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const src = btn.dataset.src;
+    const alt = btn.dataset.alt || '';
+    if (mainImage && src) {
+      mainImage.src = src;
+      mainImage.alt = alt;
+    }
+    thumbs.forEach((b) => b.classList.toggle('active', b === btn));
+  });
+});
