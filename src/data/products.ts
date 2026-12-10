@@ -58,7 +58,54 @@ export const categories = [
   "Wagon",
 ] as const;
 
-export const scales = ["1:6", "1:12", "1:16", "1:18", "1:24", "1:32"] as const;
+export const scales = ["1:64", "1:43", "1:24", "1:18", "1:16", "1:12"] as const;
+
+export const categoryGroups = [
+  {
+    name: "Cars, Racing & Road Vehicles",
+    categories: [
+      "Car",
+      "Muscle & Hot Rod",
+      "Funny Car & Dragster",
+      "Pace & Safety Cars",
+      "Limousine",
+      "Taxi",
+      "UTV & SUV",
+      "RV",
+      "Van",
+      "Wagon",
+      "Motorcycle",
+      "Scooter",
+      "Bicycle",
+    ],
+  },
+  {
+    name: "Construction & Farm Equipment",
+    categories: [
+      "Excavator",
+      "Loader",
+      "Dozer",
+      "Grader",
+      "Scraper",
+      "Road Roller",
+      "Cold Planer",
+      "Concrete Mixer",
+      "Mobile Crane",
+    ],
+  },
+  {
+    name: "Emergency, Military & Public Service",
+    categories: ["Fire Department", "Police Department", "Ambulance", "Military"],
+  },
+  {
+    name: "Trucks, Farm & Utility Vehicles",
+    categories: ["Truck", "Bus", "Trailer", "Forklift", "Tractor", "Combine", "Grain Cart", "ATV"],
+  },
+  {
+    name: "Aircraft, Marine & Space",
+    categories: ["Aircraft", "Helicopter", "Spacecraft", "Ships & Boats", "Submarine", "Tanks And AFV's"],
+  },
+] as const;
 
 export const products: Product[] = [
   {
@@ -94,13 +141,13 @@ export const products: Product[] = [
     image: "/images/product-stem.svg",
   },
   {
-    slug: "diecast-fire-truck-1-32",
+    slug: "diecast-fire-truck-1-64",
     name: "Diecast Fire Truck",
     category: "Fire Department",
-    scale: "1:32",
+    scale: "1:64",
     shortDescription: "Compact ladder truck with rolling wheels and department-style livery options.",
     description:
-      "A 1:32 diecast fire truck with a detailed ladder, rolling wheels, and room for custom department-style livery. A reliable counter and shelf item for gift, toy, and souvenir retailers.",
+      "A 1:64 diecast fire truck with a detailed ladder, rolling wheels, and room for custom department-style livery. A reliable counter and shelf item for gift, toy, and souvenir retailers.",
     moq: "1 carton",
     leadTime: "30-40 days",
     materials: ["Diecast alloy", "ABS plastic", "Rubber tires"],

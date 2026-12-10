@@ -23,12 +23,30 @@ const features = [
 ];
 
 const scales = [
-  { value: "1:6", label: "Statement display" },
-  { value: "1:12", label: "Large collector" },
-  { value: "1:16", label: "Mid-large" },
-  { value: "1:18", label: "Collector standard" },
-  { value: "1:24", label: "Display favorite" },
-  { value: "1:32", label: "Compact" },
+  { value: "1:64", label: "Pocket / Collectible" },
+  { value: "1:43", label: "Classic Collector" },
+  { value: "1:24", label: "Display Favorite" },
+  { value: "1:18", label: "Premium Collector" },
+  { value: "1:16", label: "Large Format" },
+  { value: "1:12", label: "Statement Display" },
+];
+
+const showcase = [
+  {
+    image: "/images/hero-diecast.svg",
+    title: "Alloy Car Models",
+    text: "Collector-grade paint, rubber tires, and display-ready packaging.",
+  },
+  {
+    image: "/images/construction-series.svg",
+    title: "Construction Series",
+    text: "Excavators, loaders, dozers, and more for equipment assortments.",
+  },
+  {
+    image: "/images/emergency-fleet.svg",
+    title: "Emergency & City Fleet",
+    text: "Fire, police, ambulance, bus, and taxi models with custom livery options.",
+  },
 ];
 
 export default function HomePage() {
@@ -43,17 +61,17 @@ export default function HomePage() {
             <h1>Diecast and alloy models, sourced directly from China factories.</h1>
             <p>
               Thriving Elephant supplies diecast and alloy toy models in 40 model categories and 6
-              scales - 1:6, 1:12, 1:16, 1:18, 1:24, and 1:32. Buy from 1 carton per item, mix
+              scales - 1:64, 1:43, 1:24, 1:18, 1:16, and 1:12. Buy from 1 carton per item, mix
               multiple SKUs, and use our supply chain and OEM/ODM services to build your
               assortment.
             </p>
             <div className="hero-actions">
-              <Link href="/products" className="btn btn-primary">Browse 40 Categories</Link>
+              <Link href="/products" className="btn btn-primary">Browse 40 Model Types</Link>
               <Link href="/contact#quote" className="btn btn-secondary">Request a Quote</Link>
             </div>
             <div className="hero-stats">
-              <div className="stat"><strong>40</strong><span>Model categories</span></div>
-              <div className="stat"><strong>6</strong><span>Scales, 1:6 to 1:32</span></div>
+              <div className="stat"><strong>40</strong><span>Model types</span></div>
+              <div className="stat"><strong>6</strong><span>Scales, 1:64 to 1:12</span></div>
               <div className="stat"><strong>1 Carton</strong><span>Minimum per item</span></div>
             </div>
           </div>
@@ -67,8 +85,8 @@ export default function HomePage() {
               coordination for B2B buyers of diecast and alloy models.
             </p>
             <ul>
-              <li>40 categories, from cars and trucks to excavators and aircraft</li>
-              <li>Six collector scales: 1:6, 1:12, 1:16, 1:18, 1:24, 1:32</li>
+              <li>40 model types, from cars and trucks to excavators and aircraft</li>
+              <li>Six popular scales: 1:64, 1:43, 1:24, 1:18, 1:16, 1:12</li>
               <li>1-carton minimum per item and multi-SKU purchasing</li>
               <li>OEM/ODM, private label, and custom packaging support</li>
             </ul>
@@ -78,12 +96,39 @@ export default function HomePage() {
 
       <section className="section section-alt">
         <div className="container">
-          <span className="eyebrow">Scales</span>
-          <h2 className="section-title">Six scales, from 1:6 to 1:32</h2>
+          <span className="eyebrow">Product Showcase</span>
+          <h2 className="section-title">Diecast &amp; alloy models for every collection</h2>
           <p className="section-subtitle">
-            Each category can be produced in a range of scales to suit display, collector, and
-            retail needs. Scale availability varies by model - tell us the category and scale you
-            need and we will confirm options.
+            A look at the kinds of diecast and alloy models we source and produce. From street
+            vehicles to construction machinery and emergency fleets, we can match your market with
+            the right models, scales, and packaging.
+          </p>
+          <div className="grid grid-3">
+            {showcase.map((item) => (
+              <figure key={item.title} className="card gallery-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt={`${item.title} illustration`} loading="lazy" />
+                <figcaption>
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div style={{ marginTop: "2rem" }}>
+            <Link href="/products" className="btn btn-secondary">View All 40 Model Types</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <span className="eyebrow">Scales</span>
+          <h2 className="section-title">Six popular scales, from 1:64 to 1:12</h2>
+          <p className="section-subtitle">
+            We focus on the most in-demand diecast scales for retail and wholesale. Scale
+            availability varies by model - tell us the model type and scale you need and we will
+            confirm options.
           </p>
           <div className="grid grid-3">
             {scales.map((s) => (
@@ -131,7 +176,7 @@ export default function HomePage() {
             ))}
           </div>
           <div style={{ marginTop: "2rem" }}>
-            <Link href="/products" className="btn btn-secondary">Browse All 40 Categories</Link>
+            <Link href="/products" className="btn btn-secondary">View All 40 Model Types</Link>
           </div>
         </div>
       </section>

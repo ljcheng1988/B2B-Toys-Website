@@ -1,0 +1,31 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Diecast emergency and commercial models">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="100%" stop-color="#d7dde6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="620" cy="600" rx="460" ry="70" fill="#bfc8d2" opacity=".7"/>
+  <g transform="translate(90 230)" stroke="#6a2a2a" stroke-width="4">
+    <!-- fire truck body -->
+    <path d="M80 220 L80 120 L320 120 L420 60 L700 60 L700 220 Z" fill="#d95a4a"/>
+    <rect x="430" y="80" width="120" height="70" rx="6" fill="#cfe3ee" stroke="#6f8a96"/>
+    <rect x="560" y="80" width="120" height="70" rx="6" fill="#cfe3ee" stroke="#6f8a96"/>
+    <!-- ladder -->
+    <rect x="120" y="30" width="520" height="26" rx="6" fill="#d7dde0" stroke="#7a8086" transform="rotate(-6 380 43)"/>
+    <line x1="170" y1="35" x2="170" y2="55" stroke="#7a8086"/><line x1="250" y1="27" x2="250" y2="47" stroke="#7a8086"/>
+    <line x1="330" y1="19" x2="330" y2="39" stroke="#7a8086"/><line x1="410" y1="11" x2="410" y2="31" stroke="#7a8086"/>
+    <line x1="490" y1="3" x2="490" y2="23" stroke="#7a8086"/><line x1="570" y1="-5" x2="570" y2="15" stroke="#7a8086"/>
+    <!-- details -->
+    <rect x="95" y="150" width="70" height="30" rx="8" fill="#f2d37a"/>
+    <rect x="700" y="150" width="45" height="30" rx="8" fill="#f2a3a3"/>
+    <rect x="340" y="150" width="220" height="50" rx="6" fill="#edf1f5" stroke="#9aa5af"/>
+    <text x="372" y="184" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#d95a4a" stroke="none">FIRE</text>
+    <!-- wheels -->
+    <circle cx="220" cy="230" r="70" fill="#2b2f33"/><circle cx="220" cy="230" r="40" fill="#8f989d"/><circle cx="220" cy="230" r="16" fill="#d7dde0"/>
+    <circle cx="600" cy="230" r="70" fill="#2b2f33"/><circle cx="600" cy="230" r="40" fill="#8f989d"/><circle cx="600" cy="230" r="16" fill="#d7dde0"/>
+  </g>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#b44a3f">Emergency &amp; City Fleet</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="24" fill="#5d6b73">Fire • Police • Ambulance • Bus • Taxi</text>
+</svg>

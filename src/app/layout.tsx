@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | Thriving Elephant",
   },
   description:
-    "Thriving Elephant supplies diecast and alloy toy models directly from China factories. 40 model categories, 6 scales, 1-carton MOQ, and OEM/ODM support for wholesalers, importers, and independent retailers.",
+    "Thriving Elephant supplies diecast and alloy toy models directly from China factories. 40 model types, 6 scales, 1-carton MOQ, and OEM/ODM support for wholesalers, importers, and independent retailers.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Diecast construction excavator model">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f3e8"/>
+      <stop offset="100%" stop-color="#e8dfbf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="620" cy="600" rx="420" ry="70" fill="#cfc7ab" opacity=".75"/>
+  <g transform="translate(150 170)" stroke="#4a3d16" stroke-width="4">
+    <!-- tracks -->
+    <rect x="120" y="290" width="520" height="110" rx="55" fill="#4b4f55"/>
+    <circle cx="175" cy="345" r="28" fill="#8a9096"/><circle cx="255" cy="345" r="28" fill="#8a9096"/>
+    <circle cx="335" cy="345" r="28" fill="#8a9096"/><circle cx="415" cy="345" r="28" fill="#8a9096"/>
+    <circle cx="495" cy="345" r="28" fill="#8a9096"/><circle cx="575" cy="345" r="28" fill="#8a9096"/>
+    <!-- body -->
+    <path d="M260 120 L470 120 L520 190 L520 290 L200 290 L200 190 Z" fill="#f0c84a"/>
+    <rect x="290" y="60" width="150" height="80" rx="8" fill="#cfe3ee" stroke="#6f8a96"/>
+    <rect x="200" y="240" width="360" height="50" rx="8" fill="#e3b83a"/>
+    <!-- arm -->
+    <path d="M470 170 L700 40 L760 60 L560 210 Z" fill="#f0c84a"/>
+    <path d="M700 40 L860 190 L820 230 L640 90 Z" fill="#f0c84a"/>
+    <path d="M820 230 L900 260 L860 340 L780 300 Z" fill="#7a7f86"/>
+    <!-- hydraulics -->
+    <line x1="520" y1="170" x2="660" y2="120" stroke="#7a5a10" stroke-width="8"/>
+  </g>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#8a6a12">Construction Series</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="24" fill="#6a6453">Excavators • Loaders • Dozers • Mixers</text>
+</svg>

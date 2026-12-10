@@ -10,28 +10,40 @@ type QuoteFormProps = {
 
 export function QuoteForm({ initialProduct = "", compact = false }: QuoteFormProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setLoading(true);
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    // Placeholder submission: replace with API/email/CRM integration.
-    console.log("Quote request", data);
-    await new Promise((r) => setTimeout(r, 500));
+    const subject = `Diecast & Alloy Model Inquiry - ${data.company || "New inquiry"}`;
+    const body = [
+      `Full Name: ${data.name || ""}`,
+      `Company: ${data.company || ""}`,
+      `Business Email: ${data.email || ""}`,
+      `Phone: ${data.phone || ""}`,
+      `Country / Region: ${data.country || ""}`,
+      `Model Type: ${data.category || ""}`,
+      `Scale: ${data.scale || ""}`,
+      `Product of Interest: ${data.product || ""}`,
+      `Estimated Quantity: ${data.quantity || ""}`,
+      `Target Timeline: ${data.timeline || ""}`,
+      "",
+      "Project Details:",
+      data.message || "",
+    ].join("\n");
 
-    setLoading(false);
     setSubmitted(true);
-    form.reset();
+    window.location.href = `mailto:thrivingelephant@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   }
 
   return (
     <div className={compact ? "" : "card form-card"}>
       {submitted && (
         <div className="success" role="status">
-          Thank you for your inquiry. Our sales team will respond within 1-2 business days.
+          Your email app should open now. Send the pre-filled inquiry to complete your request.
         </div>
       )}
       <form onSubmit={onSubmit} className="form-grid">
@@ -111,10 +123,10 @@ export function QuoteForm({ initialProduct = "", compact = false }: QuoteFormPro
           />
         </div>
         <div className="field full" style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
-          <button type="submit" className="btn btn-primary" disabled={loading}>
-            {loading ? "Sending..." : "Send Inquiry"}
+          <button type="submit" className="btn btn-primary">
+            Prepare Inquiry Email
           </button>
-          <span className="form-note">We typically respond within 1-2 business days.</span>
+          <span className="form-note">No backend is configured; this form opens your email client.</span>
         </div>
       </form>
     </div>

@@ -8,14 +8,14 @@ export function SiteFooter() {
           <h3>Thriving Elephant</h3>
           <p>
             Your B2B partner for diecast and alloy toy models, private-label programs, and reliable
-            wholesale supply. 40 categories, 6 scales, and 1-carton MOQ for wholesalers, importers,
+            wholesale supply. 40 model types, 6 scales, and 1-carton MOQ for wholesalers, importers,
             and independent retailers.
           </p>
         </div>
         <div>
           <h4>Explore</h4>
           <ul className="footer-list">
-            <li><Link href="/products">Product Catalog</Link></li>
+            <li><Link href="/products">Model Categories</Link></li>
             <li><Link href="/about">About Us</Link></li>
             <li><Link href="/contact">Contact</Link></li>
             <li><Link href="/contact#quote">Request a Quote</Link></li>
@@ -25,7 +25,7 @@ export function SiteFooter() {
           <h4>Capabilities</h4>
           <ul className="footer-list">
             <li>Diecast &amp; Alloy Models</li>
-            <li>40 Categories / 6 Scales</li>
+            <li>40 Model Types / 6 Scales</li>
             <li>1-Carton MOQ, Multi-SKU</li>
             <li>OEM / ODM &amp; Private Label</li>
           </ul>

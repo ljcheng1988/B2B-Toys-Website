@@ -39,7 +39,7 @@ export default function AboutPage() {
               buyers source models that are commercially viable, compliant, and ready for market.
             </p>
             <p style={{ color: "var(--muted)" }}>
-              Our catalog covers 40 model categories in six scales, from 1:6 to 1:32. Whether you
+              Our catalog covers 40 model types in six scales, from 1:64 to 1:12. Whether you
               need wholesale-ready catalog models or a custom OEM/ODM program, our team supports you
               with practical recommendations, transparent communication, and dependable
               follow-through.
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <h3 style={{ marginTop: 0 }}>At a Glance</h3>
             <ul className="spec-list">
               <li><strong>Business:</strong> B2B diecast &amp; alloy toy models</li>
-              <li><strong>Catalog:</strong> 40 categories / 6 scales</li>
+              <li><strong>Catalog:</strong> 40 model types / 6 scales</li>
               <li><strong>Order model:</strong> 1-carton minimum per item</li>
               <li><strong>Services:</strong> OEM/ODM, private label, supply chain</li>
               <li><strong>Customers:</strong> Wholesalers, importers, retailers, brands</li>

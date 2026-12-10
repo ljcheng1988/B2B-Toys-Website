@@ -1,0 +1,38 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Diecast alloy car model">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef5f2"/>
+      <stop offset="100%" stop-color="#d7e7df"/>
+    </linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f8a78"/>
+      <stop offset="100%" stop-color="#174f44"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe3ee"/>
+      <stop offset="100%" stop-color="#7fa2b3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="600" cy="560" rx="430" ry="70" fill="#b8c9c3" opacity=".7"/>
+  <g transform="translate(120 210)">
+    <!-- body -->
+    <path d="M120 250 L170 170 L360 140 L560 80 L760 95 L860 170 L930 185 L930 260 L120 260 Z" fill="url(#paint)" stroke="#123f37" stroke-width="4"/>
+    <path d="M170 170 L360 140 L560 80 L760 95 L860 170 Z" fill="#1f6a5b" opacity=".18"/>
+    <!-- windows -->
+    <path d="M365 150 L545 95 L730 110 L800 170 L365 170 Z" fill="url(#glass)" stroke="#5e7f8d" stroke-width="3"/>
+    <line x1="560" y1="100" x2="560" y2="170" stroke="#5e7f8d" stroke-width="3"/>
+    <!-- details -->
+    <rect x="140" y="200" width="120" height="28" rx="10" fill="#f2d37a"/>
+    <rect x="860" y="200" width="55" height="28" rx="10" fill="#e58a7a"/>
+    <line x1="120" y1="235" x2="930" y2="235" stroke="#123f37" stroke-width="3"/>
+    <circle cx="250" cy="270" r="78" fill="#2b2f33"/>
+    <circle cx="250" cy="270" r="48" fill="#8f989d"/>
+    <circle cx="250" cy="270" r="18" fill="#d7dde0"/>
+    <circle cx="760" cy="270" r="78" fill="#2b2f33"/>
+    <circle cx="760" cy="270" r="48" fill="#8f989d"/>
+    <circle cx="760" cy="270" r="18" fill="#d7dde0"/>
+  </g>
+  <text x="70" y="95" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#1f6a5b">Diecast Alloy Models</text>
+  <text x="70" y="140" font-family="Arial, sans-serif" font-size="24" fill="#5d6b73">Precision casting  •  Custom livery  •  1 carton MOQ</text>
+</svg>
