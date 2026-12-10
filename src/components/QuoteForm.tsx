@@ -89,6 +89,7 @@ export function QuoteForm({ initialProduct = "", compact = false }: QuoteFormPro
                 {scale}
               </option>
             ))}
+            <option value="1:32">1:32</option>
             <option value="Multiple scales">Multiple scales</option>
             <option value="Not sure yet">Not sure yet</option>
           </select>
