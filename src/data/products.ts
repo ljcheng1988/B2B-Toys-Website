@@ -60,7 +60,7 @@ export const categories = [
   "Wagon",
 ] as const;
 
-export const scales = ["1:64", "1:43", "1:24", "1:18", "1:16", "1:12"] as const;
+export const scales = ["1:64", "1:43", "1:32", "1:24", "1:18", "1:16"] as const;
 
 export const categoryGroups = [
   {

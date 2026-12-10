@@ -169,3 +169,87 @@ thumbs.forEach((btn) => {
     thumbs.forEach((b) => b.classList.toggle('active', b === btn));
   });
 });
+
+// Hidden left category sidebar (categories page)
+const sidebar = document.getElementById('category-sidebar');
+const sidebarGroupsHost = document.getElementById('sidebar-groups');
+const sidebarOverlay = document.getElementById('sidebar-overlay');
+const menuToggle = document.getElementById('category-menu-toggle');
+const sidebarClose = document.getElementById('sidebar-close');
+const sidebarReset = document.getElementById('sidebar-reset');
+
+const buildSidebar = () => {
+  if (!sidebarGroupsHost) return;
+  sidebarGroupsHost.innerHTML = '';
+
+  categoryGroups.forEach((group, index) => {
+    const title = group.querySelector('.group-head h2')?.textContent.trim() || `Group ${index + 1}`;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'sidebar-group';
+
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    wrapper.appendChild(heading);
+
+    const list = document.createElement('ul');
+    list.className = 'sidebar-list';
+
+    group.querySelectorAll('.cat-card').forEach((card) => {
+      const name = (card.dataset.category || '').trim();
+      if (!name) return;
+      const item = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = name;
+      btn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = name;
+          searchInput.dispatchEvent(new Event('input'));
+        }
+        closeSidebar();
+        document.getElementById('category-groups')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      item.appendChild(btn);
+      list.appendChild(item);
+    });
+
+    wrapper.appendChild(list);
+    sidebarGroupsHost.appendChild(wrapper);
+  });
+};
+
+const openSidebar = () => {
+  if (!sidebar) return;
+  sidebar.classList.add('open');
+  sidebar.setAttribute('aria-hidden', 'false');
+  sidebarOverlay?.classList.add('open');
+  menuToggle?.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('sidebar-locked');
+  sidebarClose?.focus();
+};
+
+const closeSidebar = () => {
+  if (!sidebar) return;
+  sidebar.classList.remove('open');
+  sidebar.setAttribute('aria-hidden', 'true');
+  sidebarOverlay?.classList.remove('open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('sidebar-locked');
+};
+
+buildSidebar();
+
+menuToggle?.addEventListener('click', openSidebar);
+sidebarClose?.addEventListener('click', closeSidebar);
+sidebarOverlay?.addEventListener('click', closeSidebar);
+sidebarReset?.addEventListener('click', () => {
+  if (searchInput) {
+    searchInput.value = '';
+    searchInput.dispatchEvent(new Event('input'));
+  }
+  closeSidebar();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sidebar?.classList.contains('open')) closeSidebar();
+});

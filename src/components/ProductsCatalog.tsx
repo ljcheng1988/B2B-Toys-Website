@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { categoryGroups, products } from "@/data/products";
 import { ProductCard } from "./ProductCard";
 
@@ -16,6 +16,7 @@ const availableCategories = ["All", ...categoryGroups.flatMap((group) => group.c
 export function ProductsCatalog() {
   const [active, setActive] = useState<string>("All");
   const [query, setQuery] = useState("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -30,9 +31,37 @@ export function ProductsCatalog() {
     });
   }, [active, query]);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    document.body.classList.add("sidebar-locked");
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.classList.remove("sidebar-locked");
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [sidebarOpen]);
+
+  const showCategory = (category: string) => {
+    setActive(category);
+    setQuery("");
+    setSidebarOpen(false);
+  };
+
   return (
     <>
       <div className="catalog-toolbar">
+        <button
+          type="button"
+          className="category-menu-toggle"
+          aria-expanded={sidebarOpen}
+          aria-controls="category-sidebar"
+          onClick={() => setSidebarOpen(true)}
+        >
+          <span className="bars" aria-hidden="true">&#9776;</span> Browse categories
+        </button>
         <input
           type="search"
           value={query}
@@ -44,6 +73,58 @@ export function ProductsCatalog() {
           {filtered.length} of {products.length} sample models
         </span>
       </div>
+
+      <aside
+        className={`category-sidebar ${sidebarOpen ? "open" : ""}`}
+        id="category-sidebar"
+        aria-label="Model category menu"
+        aria-hidden={!sidebarOpen}
+      >
+        <div className="sidebar-head">
+          <h2>All Model Types</h2>
+          <button
+            className="sidebar-close"
+            type="button"
+            aria-label="Close category menu"
+            onClick={() => setSidebarOpen(false)}
+          >
+            &times;
+          </button>
+        </div>
+        <button
+          className="sidebar-reset"
+          type="button"
+          onClick={() => {
+            setActive("All");
+            setQuery("");
+            setSidebarOpen(false);
+          }}
+        >
+          Show all model types
+        </button>
+        <div>
+          {groups.map((group) => (
+            <div key={group.name} className="sidebar-group">
+              <h3>{group.name}</h3>
+              <ul className="sidebar-list">
+                {group.categories.map((category) => (
+                  <li key={category}>
+                    <button type="button" onClick={() => showCategory(category)}>
+                      {category}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </aside>
+      <div
+        className={`sidebar-overlay ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
       <div className="filters" role="tablist" aria-label="Model category groups">
         {availableCategories.map((category) => (
           <button
@@ -100,7 +181,7 @@ export function ProductsCatalog() {
 
       <p style={{ color: "var(--muted)", marginTop: "2rem" }}>
         The full catalog covers 40 model types across five category groups and six scales (1:64,
-        1:43, 1:24, 1:18, 1:16, 1:12). Tell us the model types and scales you need and we will send
+        1:43, 1:32, 1:24, 1:18, 1:16). Tell us the model types and scales you need and we will send
         matching options and pricing.
       </p>
     </>

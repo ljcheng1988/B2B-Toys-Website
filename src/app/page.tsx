@@ -25,10 +25,10 @@ const features = [
 const scales = [
   { value: "1:64", label: "Pocket / Collectible" },
   { value: "1:43", label: "Classic Collector" },
+  { value: "1:32", label: "Mid-Size Favorite" },
   { value: "1:24", label: "Display Favorite" },
   { value: "1:18", label: "Premium Collector" },
   { value: "1:16", label: "Large Format" },
-  { value: "1:12", label: "Statement Display" },
 ];
 
 const showcase = [
@@ -54,15 +54,21 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-home">
         <div className="container hero-grid">
-          <div>
+          <div className="hero-copy">
             <span className="eyebrow">Diecast &amp; Alloy Toy Models - B2B Factory Direct</span>
-            <h1>Diecast and alloy models, sourced directly from China factories.</h1>
+            <h1>
+              Factory-direct diecast models that{' '}
+              <span className="slogan-motion">
+                <span>move</span> <span>your</span> <span>shelves</span>
+              </span>
+              .
+            </h1>
             <p>
-              Thriving Elephant supplies diecast and alloy toy models in 40 model categories and 6
-              scales - 1:64, 1:43, 1:24, 1:18, 1:16, and 1:12. Buy from 1 carton per item, mix
-              multiple SKUs, and use our supply chain and OEM/ODM services to build your
+              Thriving Elephant supplies diecast and alloy toy models across 40 model types and 6
+              popular scales - 1:64, 1:43, 1:32, 1:24, 1:18, and 1:16. Buy from 1 carton per item,
+              mix multiple SKUs, and use our supply chain and OEM/ODM services to build your
               assortment.
             </p>
             <div className="hero-actions">
@@ -71,7 +77,7 @@ export default function HomePage() {
             </div>
             <div className="hero-stats">
               <div className="stat"><strong>40</strong><span>Model types</span></div>
-              <div className="stat"><strong>6</strong><span>Scales, 1:64 to 1:12</span></div>
+              <div className="stat"><strong>6</strong><span>Scales, 1:64 to 1:16</span></div>
               <div className="stat"><strong>1 Carton</strong><span>Minimum per item</span></div>
             </div>
           </div>
@@ -86,7 +92,7 @@ export default function HomePage() {
             </p>
             <ul>
               <li>40 model types, from cars and trucks to excavators and aircraft</li>
-              <li>Six popular scales: 1:64, 1:43, 1:24, 1:18, 1:16, 1:12</li>
+              <li>Six popular scales: 1:64, 1:43, 1:32, 1:24, 1:18, 1:16</li>
               <li>1-carton minimum per item and multi-SKU purchasing</li>
               <li>OEM/ODM, private label, and custom packaging support</li>
             </ul>
@@ -94,7 +100,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt" id="models">
+        <div className="container">
+          <span className="eyebrow">Featured Models</span>
+          <h2 className="section-title">Sample models across categories and scales</h2>
+          <p className="section-subtitle">
+            A snapshot of what we supply. Every item starts at 1 carton, and each model type can be
+            quoted in multiple scales. Need something custom? We also develop OEM/ODM models around
+            your market needs.
+          </p>
+          <div className="grid grid-3">
+            {featured.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
+          <div style={{ marginTop: "2rem" }}>
+            <Link href="/products" className="btn btn-secondary">View All 40 Model Types</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="showcase">
         <div className="container">
           <span className="eyebrow">Product Showcase</span>
           <h2 className="section-title">Diecast &amp; alloy models for every collection</h2>
@@ -121,10 +147,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-alt">
         <div className="container">
           <span className="eyebrow">Scales</span>
-          <h2 className="section-title">Six popular scales, from 1:64 to 1:12</h2>
+          <h2 className="section-title">Six popular scales, from 1:64 to 1:16</h2>
           <p className="section-subtitle">
             We focus on the most in-demand diecast scales for retail and wholesale. Scale
             availability varies by model - tell us the model type and scale you need and we will
@@ -157,26 +183,6 @@ export default function HomePage() {
                 <p style={{ color: "var(--muted)", marginBottom: 0 }}>{f.text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-alt">
-        <div className="container">
-          <span className="eyebrow">Featured Models</span>
-          <h2 className="section-title">Sample models across categories and scales</h2>
-          <p className="section-subtitle">
-            A snapshot of what we supply. Every item starts at 1 carton, and each category can be
-            quoted in multiple scales. Need something custom? We also develop OEM/ODM models around
-            your market needs.
-          </p>
-          <div className="grid grid-3">
-            {featured.map((product) => (
-              <ProductCard key={product.slug} product={product} />
-            ))}
-          </div>
-          <div style={{ marginTop: "2rem" }}>
-            <Link href="/products" className="btn btn-secondary">View All 40 Model Types</Link>
           </div>
         </div>
       </section>

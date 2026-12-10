@@ -39,7 +39,7 @@ export default function AboutPage() {
               buyers source models that are commercially viable, compliant, and ready for market.
             </p>
             <p style={{ color: "var(--muted)" }}>
-              Our catalog covers 40 model types in six scales, from 1:64 to 1:12. Whether you
+              Our catalog covers 40 model types in six scales, from 1:64 to 1:16. Whether you
               need wholesale-ready catalog models or a custom OEM/ODM program, our team supports you
               with practical recommendations, transparent communication, and dependable
               follow-through.

@@ -32,12 +32,22 @@
     </div>
   </header>
 
+  <aside class="category-sidebar" id="category-sidebar" aria-label="Model category menu" aria-hidden="true">
+    <div class="sidebar-head">
+      <h2>All Model Types</h2>
+      <button class="sidebar-close" type="button" id="sidebar-close" aria-label="Close category menu">&times;</button>
+    </div>
+    <button class="sidebar-reset" type="button" id="sidebar-reset">Show all model types</button>
+    <div id="sidebar-groups"></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
   <main>
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Diecast &amp; Alloy Catalog</span>
         <h1>40 model types, organized by category</h1>
-        <p>Browse our diecast and alloy model range by group. We supply six popular scales - 1:64, 1:43, 1:24, 1:18, 1:16, and 1:12 - with a 1-carton minimum per item. Click any model type to start an inquiry.</p>
+        <p>Browse our diecast and alloy model range by group. We supply six popular scales - 1:64, 1:43, 1:32, 1:24, 1:18, and 1:16 - with a 1-carton minimum per item. Click any model type to start an inquiry.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/#quote">Request a Quote</a>
           <a class="btn btn-secondary" href="/">Back to Home</a>
@@ -48,6 +58,9 @@
     <section class="section">
       <div class="container">
         <div class="category-toolbar">
+          <button class="category-menu-toggle" type="button" id="category-menu-toggle" aria-expanded="false" aria-controls="category-sidebar">
+            <span class="bars" aria-hidden="true">&#9776;</span> Browse categories
+          </button>
           <label class="search-field" for="category-search">
             <span class="visually-hidden">Search model types</span>
             <input id="category-search" type="search" placeholder="Search model types, e.g. excavator, truck, aircraft" autocomplete="off" />
@@ -56,7 +69,7 @@
         </div>
 
         <div class="category-groups" id="category-groups">
-          <section class="card category-group">
+          <section class="card category-group" id="group-1">
             <div class="group-head">
               <div>
                 <span class="eyebrow">Group 01</span>
@@ -81,7 +94,7 @@
             </div>
           </section>
 
-          <section class="card category-group">
+          <section class="card category-group" id="group-2">
             <div class="group-head">
               <div>
                 <span class="eyebrow">Group 02</span>
@@ -102,7 +115,7 @@
             </div>
           </section>
 
-          <section class="card category-group">
+          <section class="card category-group" id="group-3">
             <div class="group-head">
               <div>
                 <span class="eyebrow">Group 03</span>
@@ -118,7 +131,7 @@
             </div>
           </section>
 
-          <section class="card category-group">
+          <section class="card category-group" id="group-4">
             <div class="group-head">
               <div>
                 <span class="eyebrow">Group 04</span>
@@ -138,7 +151,7 @@
             </div>
           </section>
 
-          <section class="card category-group">
+          <section class="card category-group" id="group-5">
             <div class="group-head">
               <div>
                 <span class="eyebrow">Group 05</span>
