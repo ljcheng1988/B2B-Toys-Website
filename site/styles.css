@@ -197,7 +197,7 @@ p { margin-top: 0; }
     url("/images/products/gulf-toyota-pickup-2.jpg") 74% 50% / cover no-repeat;
 }
 .hero-home .eyebrow { color: #8fe0c9; }
-.hero-home h1 { color: #fff; max-width: 16ch; }
+.hero-home h1 { color: #fff; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.4rem); }
 .hero-home p { color: rgba(241, 247, 245, 0.86); }
 .hero-home .stat {
   background: rgba(255, 255, 255, 0.08);
@@ -211,7 +211,10 @@ p { margin-top: 0; }
 .hero-home .hero-card { background: rgba(255, 255, 255, 0.97); color: var(--text); }
 .hero-home .hero-card .eyebrow { color: var(--primary); }
 
-.slogan-motion { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.slogan-motion { display: inline-grid; white-space: nowrap; vertical-align: baseline; }
+.slogan-motion > * { grid-area: 1 / 1; }
+.slogan-ghost { visibility: hidden; }
+.slogan-live { display: inline-flex; align-items: baseline; justify-self: start; }
 .slogan-text {
   background: linear-gradient(100deg, #ffd479 0%, #f6a35c 30%, #8fe0c9 65%, #ffd479 100%);
   -webkit-background-clip: text;

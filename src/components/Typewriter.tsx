@@ -45,9 +45,15 @@ export function Typewriter({ words }: { words: string }) {
   }, [words]);
 
   return (
-    <span className="slogan-motion" data-words={words}>
-      <span className="slogan-text" ref={ref} />
-      <span className="slogan-caret" aria-hidden="true" />
+    <span className="slogan-motion">
+      <span className="visually-hidden">{words}</span>
+      <span className="slogan-ghost" aria-hidden="true">
+        {words}
+      </span>
+      <span className="slogan-live" aria-hidden="true">
+        <span className="slogan-text" ref={ref} />
+        <span className="slogan-caret" />
+      </span>
     </span>
   );
 }

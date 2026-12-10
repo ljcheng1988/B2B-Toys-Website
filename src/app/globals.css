@@ -216,7 +216,7 @@ button, input, select, textarea { font: inherit; }
     url("/images/products/gulf-toyota-pickup-2.jpg") 74% 50% / cover no-repeat;
 }
 .hero-home .eyebrow { color: #8fe0c9; }
-.hero-home h1 { color: #fff; max-width: 16ch; }
+.hero-home h1 { color: #fff; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.4rem); }
 .hero-home p { color: rgba(241, 247, 245, 0.86); }
 .hero-home .stat {
   background: rgba(255, 255, 255, 0.08);
@@ -230,7 +230,11 @@ button, input, select, textarea { font: inherit; }
 .hero-home .hero-panel { background: rgba(255, 255, 255, 0.97); color: var(--text); }
 .hero-home .hero-panel .eyebrow { color: var(--primary); }
 
-.slogan-motion { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.slogan-motion { display: inline-grid; white-space: nowrap; vertical-align: baseline; }
+.slogan-motion > * { grid-area: 1 / 1; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.slogan-ghost { visibility: hidden; }
+.slogan-live { display: inline-flex; align-items: baseline; justify-self: start; }
 .slogan-text {
   background: linear-gradient(100deg, #ffd479 0%, #f6a35c 30%, #8fe0c9 65%, #ffd479 100%);
   -webkit-background-clip: text;
