@@ -1,0 +1,10 @@
+# Apache fallback. BT panels usually run Nginx, which ignores this file.
+Options -Indexes
+
+<FilesMatch "^config(\.local)?\.php$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|md|log)$">
+  Require all denied
+</FilesMatch>

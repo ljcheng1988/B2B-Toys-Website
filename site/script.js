@@ -51,13 +51,13 @@ const categoryGroupsData = [
 ];
 
 const catalogProducts = [
-  { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors." },
-  { name: "Diecast Alloy Sedan", category: "Car", scale: "1:18", image: "/images/hero-diecast.svg", note: "Opening doors and hood, rubber tires, display-base options." },
-  { name: "Diecast Excavator", category: "Excavator", scale: "1:24", image: "/images/construction-series.svg", note: "Working boom and bucket, rotating cab, detailed tracks." },
-  { name: "Diecast Fire Truck", category: "Fire Department", scale: "1:64", image: "/images/emergency-fleet.svg", note: "Detailed ladder, rolling wheels, custom department livery." },
-  { name: "Diecast Alloy Tractor", category: "Tractor", scale: "1:16", image: "/images/sample-tractor.svg", note: "Detailed cab, hitch, big rear tires, implement add-ons." },
-  { name: "Diecast Alloy Motorcycle", category: "Motorcycle", scale: "1:16", image: "/images/sample-motorcycle.svg", note: "Diecast frame, detailed fork and engine, custom paint." },
-  { name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
+  { slug: "gulf-toyota-pickup", name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors." },
+  { slug: "diecast-alloy-sedan", name: "Diecast Alloy Sedan", category: "Car", scale: "1:18", image: "/images/hero-diecast.svg", note: "Opening doors and hood, rubber tires, display-base options." },
+  { slug: "diecast-excavator", name: "Diecast Excavator", category: "Excavator", scale: "1:24", image: "/images/construction-series.svg", note: "Working boom and bucket, rotating cab, detailed tracks." },
+  { slug: "diecast-fire-truck", name: "Diecast Fire Truck", category: "Fire Department", scale: "1:64", image: "/images/emergency-fleet.svg", note: "Detailed ladder, rolling wheels, custom department livery." },
+  { slug: "diecast-alloy-tractor", name: "Diecast Alloy Tractor", category: "Tractor", scale: "1:16", image: "/images/sample-tractor.svg", note: "Detailed cab, hitch, big rear tires, implement add-ons." },
+  { slug: "diecast-alloy-motorcycle", name: "Diecast Alloy Motorcycle", category: "Motorcycle", scale: "1:18", image: "/images/sample-motorcycle.svg", note: "Diecast frame, detailed fork and engine, custom paint." },
+  { slug: "diecast-fighter-aircraft", name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
 ];
 
 const categoryListEl = document.getElementById("category-list");
@@ -123,6 +123,20 @@ const productCard = (p) => {
   meta.appendChild(moq);
   meta.appendChild(link);
   article.appendChild(meta);
+
+  if (p.slug) {
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn-add";
+    addBtn.dataset.addToCart = "";
+    addBtn.dataset.slug = p.slug;
+    addBtn.dataset.name = p.name;
+    addBtn.dataset.image = p.image;
+    addBtn.dataset.scale = p.scale;
+    addBtn.dataset.category = p.category;
+    addBtn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add to cart';
+    article.appendChild(addBtn);
+  }
 
   return article;
 };
