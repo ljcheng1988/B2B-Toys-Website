@@ -17,9 +17,6 @@ export function SiteHeader() {
     <>
       <div className="topbar">
         <div className="container topbar-inner">
-          <Link href="/" className="topbar-brand" aria-label="Thriving Elephant home">
-            <img className="topbar-logo" src="/images/logo-mark.png" alt="Thriving Elephant logo" />
-          </Link>
           <div className="topbar-info">
             <span className="topbar-item topbar-support">
               <span className="topbar-dot" aria-hidden="true" />
@@ -38,7 +35,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container nav">
           <Link href="/" className="brand" aria-label="Thriving Elephant home">
-            <span className="brand-mark">TE</span>
+            <img className="brand-logo" src="/images/logo-mark.png" alt="" />
             <span>Thriving Elephant</span>
           </Link>
           <nav className="nav-links" aria-label="Primary">

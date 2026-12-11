@@ -84,25 +84,22 @@ button, input, select, textarea { font: inherit; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
 .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.2rem; }
-.brand-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+.brand-logo { height: 44px; width: auto; }
 
 /* ---- Slim contact bar above the main nav (Next parity) ---- */
-.topbar { background: #eef4f0; border-bottom: 1px solid rgba(31, 106, 91, .14); }
-.topbar-inner { display: flex; align-items: center; gap: 1rem; padding: 0.3rem 0; min-height: 56px; }
-.topbar-brand { display: inline-flex; align-items: center; flex: none; }
-.topbar-logo { height: 50px; width: auto; }
-.topbar-info { margin-left: auto; display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); }
-.topbar-item { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
-.topbar-item strong { color: var(--text); font-weight: 700; }
-.topbar-item:hover { color: var(--primary); }
-.topbar-support { color: var(--primary-dark); }
-.topbar-support strong { color: var(--primary); }
-.topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9d78; box-shadow: 0 0 0 3px rgba(47, 157, 120, .18); }
+.topbar { background: linear-gradient(90deg, #123f36 0%, #174f44 55%, #1f6a5b 100%); color: #fff; }
+.topbar-inner { display: flex; align-items: center; padding: 0.35rem 0; min-height: 48px; }
+.topbar-info { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 1.35rem; flex-wrap: wrap; font-size: 0.84rem; }
+.topbar-item { display: inline-flex; align-items: center; gap: 0.35rem; color: rgba(255, 255, 255, 0.88); }
+.topbar-item strong { color: #fff; font-weight: 700; }
+.topbar-item:hover { color: #fff; }
+.topbar-support { color: #fff; }
+.topbar-support strong { color: #fff; }
+.topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd0a8; box-shadow: 0 0 0 3px rgba(95, 208, 168, 0.22); }
 @media (max-width: 900px) {
   .topbar-info { gap: 0.9rem; font-size: 0.8rem; }
 }
 @media (max-width: 760px) {
-  .topbar-logo { height: 40px; }
   .topbar-email { display: none; }
 }
 @media (max-width: 480px) {
