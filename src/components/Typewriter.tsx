@@ -18,6 +18,8 @@ export function Typewriter({ words }: { words: string }) {
     let deleting = false;
     let timer: ReturnType<typeof setTimeout>;
 
+    el.textContent = "";
+
     const tick = () => {
       if (!deleting) {
         index += 1;
@@ -45,13 +47,11 @@ export function Typewriter({ words }: { words: string }) {
   }, [words]);
 
   return (
-    <span className="slogan-motion">
-      <span className="visually-hidden">{words}</span>
-      <span className="slogan-ghost" aria-hidden="true">
-        {words}
-      </span>
+    <span className="slogan-motion" role="img" aria-label={words} data-words={words}>
       <span className="slogan-live" aria-hidden="true">
-        <span className="slogan-text" ref={ref} />
+        <span className="slogan-text" ref={ref}>
+          {words}
+        </span>
         <span className="slogan-caret" />
       </span>
     </span>

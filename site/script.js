@@ -310,6 +310,7 @@ if (typeTarget) {
   if (reduce) {
     typeTarget.textContent = phrase;
   } else {
+    typeTarget.textContent = "";
     let index = 0;
     let deleting = false;
     const tick = () => {

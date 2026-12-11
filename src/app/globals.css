@@ -84,10 +84,7 @@ button, input, select, textarea { font: inherit; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
 .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.2rem; }
-.brand-mark {
-  width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff;
-  display: grid; place-items: center; font-size: 1.2rem;
-}
+.brand-logo { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; mix-blend-mode: multiply; }
 .nav-links { display: flex; gap: 1.25rem; align-items: center; color: var(--muted); font-weight: 500; }
 .nav-links a:hover, .nav-links a.active { color: var(--primary); }
 .nav-cta { display: flex; gap: 0.75rem; align-items: center; }
@@ -189,8 +186,14 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 960px) {
   .hero-grid, .detail-grid, .footer-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .nav { flex-wrap: wrap; }
-  .nav-links { order: 3; width: 100%; flex-wrap: wrap; }
+  .nav { flex-wrap: wrap; column-gap: 0.75rem; }
+  .brand { font-size: 1.02rem; gap: 0.55rem; }
+  .brand-logo { width: 34px; height: 34px; border-radius: 9px; }
+  .nav .btn { padding: 0.5rem 0.75rem; font-size: 0.86rem; }
+  .nav-links { order: 3; width: 100%; flex-wrap: wrap; gap: 0.4rem 0.9rem; font-size: 0.92rem; }
+}
+@media (max-width: 360px) {
+  .brand span { display: none; }
 }
 @media (max-width: 640px) {
   .section { padding: 3.5rem 0; }
@@ -231,9 +234,9 @@ button, input, select, textarea { font: inherit; }
 .hero-home .hero-panel .eyebrow { color: var(--primary); }
 
 .slogan-motion { display: inline-grid; white-space: nowrap; vertical-align: baseline; }
+.slogan-motion::before { content: attr(data-words); visibility: hidden; grid-area: 1 / 1; }
 .slogan-motion > * { grid-area: 1 / 1; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.slogan-ghost { visibility: hidden; }
 .slogan-live { display: inline-flex; align-items: baseline; justify-self: start; }
 .slogan-text {
   background: linear-gradient(100deg, #ffd479 0%, #f6a35c 30%, #8fe0c9 65%, #ffd479 100%);
@@ -355,31 +358,6 @@ body.sidebar-locked { overflow: hidden; }
   .hero-home { padding: 4.5rem 0 3.5rem; }
   .hero-home h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
   .slogan-motion { white-space: normal; }
-}
-
-/* ---- Top utility banner (Next parity) ---- */
-.topbar { background: linear-gradient(90deg, #123f36 0%, #174f44 45%, #1f6a5b 100%); color: rgba(255, 255, 255, .9); font-size: 0.86rem; }
-.topbar-inner { display: flex; align-items: center; gap: 1.5rem; padding: 0.5rem 0; }
-.topbar-brand { display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: var(--text); padding: 0.28rem 0.7rem 0.28rem 0.35rem; border-radius: 12px; font-weight: 800; font-size: 0.98rem; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
-.topbar-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; overflow: hidden; background: #fff; }
-.topbar-logo img { width: 100%; height: 100%; object-fit: cover; }
-.topbar-name { white-space: nowrap; }
-.topbar-info { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
-.topbar-item { display: inline-flex; align-items: center; gap: 0.35rem; color: rgba(255, 255, 255, .86); }
-.topbar-item strong { color: #fff; font-weight: 700; }
-.topbar-item:hover { color: #fff; }
-.topbar-support { color: #fff; }
-.topbar-support strong { color: var(--accent); }
-.topbar-dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd0a8; box-shadow: 0 0 0 3px rgba(95, 208, 168, .25); }
-.topbar-cta { margin-left: auto; background: var(--accent); color: #17332c; font-weight: 800; padding: 0.5rem 1.1rem; border-radius: 999px; white-space: nowrap; transition: 0.2s ease; }
-.topbar-cta:hover { background: #f0c877; }
-@media (max-width: 980px) {
-  .topbar-name { display: none; }
-  .topbar-inner { gap: 1rem; }
-}
-@media (max-width: 860px) {
-  .topbar-info { display: none; }
-  .topbar-inner { justify-content: space-between; }
 }
 
 /* ---- Categories page: fixed left panel + product grid (Next parity) ---- */
