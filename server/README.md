@@ -37,17 +37,41 @@ It runs on the Hong Kong VPS behind 宝塔面板 and serves the static site at
 7. **Verify**: `https://api.thrivingelephant.xyz/health.php` should return
    `{"ok":true,...}`.
 
-## Nginx hardening (BT → site → Config)
+## Nginx hardening
 
-Add inside the `server {}` block, before the PHP location:
+Use **exact-match** locations. A regex location is evaluated after the PHP
+regex location that BT's `enable-php-74.conf` includes, so the PHP handler
+wins and the file still executes:
 
 ```nginx
-location ~* ^/(config(\.local)?\.php|schema\.sql|.*\.md)$ {
-    deny all;
-}
+location = /config.local.php { return 404; }
+location = /config.sample.php { return 404; }
+location = /schema.sql       { return 404; }
+location = /README.md        { return 404; }
 ```
 
 Also deny directory listing (`autoindex off;`, on by default in BT).
+
+## Live deployment (current)
+
+| Item | Value |
+| --- | --- |
+| Site root | `/www/wwwroot/api.thrivingelephant.xyz` |
+| PHP | 7.4.30 (`/www/server/php/74/bin/php`) |
+| MySQL | 5.6.50 — user names are limited to **16 chars** |
+| Database | `thriving_elephant` (utf8mb4_unicode_ci) |
+| DB user | `te_api` (credentials only in `config.local.php`) |
+| Nginx vhost | `/www/server/panel/vhost/nginx/api.thrivingelephant.xyz.conf` |
+| Certificates | `/www/server/panel/vhost/cert/api.thrivingelephant.xyz/` |
+| ACME client | `acme.sh` in `/root/.acme.sh` (installed with `email=thrivingelephant@gmail.com`) |
+
+The vhost has two `server {}` blocks: port 80 only keeps the
+`/.well-known/acme-challenge/` location and a `location / { return 301 ... }`
+to HTTPS; port 443 runs PHP and serves the API. The certificate is renewed by
+acme.sh's own cron entry and reloads Nginx through `--install-cert`.
+
+Note: saving the site in 宝塔「网站设置」can regenerate the vhost and drop these
+hand edits — re-apply the exact-match 404s if that happens.
 
 ## Notes
 
