@@ -128,7 +128,7 @@ function cookie_domain(): string
 {
     $host = request_host();
 
-    if (str_ends_with($host, 'thrivingelephant.xyz')) {
+    if (preg_match('/(^|\.)thrivingelephant\.xyz$/', $host)) {
         return COOKIE_DOMAIN;
     }
 
