@@ -40,7 +40,7 @@ It runs on the Hong Kong VPS behind 宝塔面板 and serves the static site at
 ## Nginx hardening
 
 Use **exact-match** locations. A regex location is evaluated after the PHP
-regex location that BT's `enable-php-74.conf` includes, so the PHP handler
+regex location that BT's `enable-php-82.conf` includes, so the PHP handler
 wins and the file still executes:
 
 ```nginx
@@ -57,7 +57,7 @@ Also deny directory listing (`autoindex off;`, on by default in BT).
 | Item | Value |
 | --- | --- |
 | Site root | `/www/wwwroot/api.thrivingelephant.xyz` |
-| PHP | 7.4.30 (`/www/server/php/74/bin/php`) |
+| PHP | 8.2.36 (`/www/server/php/82/bin/php`), migrated from 7.4.30 |
 | MySQL | 5.6.50 — user names are limited to **16 chars** |
 | Database | `thriving_elephant` (utf8mb4_unicode_ci) |
 | DB user | `te_api` (credentials only in `config.local.php`) |
@@ -71,7 +71,32 @@ to HTTPS; port 443 runs PHP and serves the API. The certificate is renewed by
 acme.sh's own cron entry and reloads Nginx through `--install-cert`.
 
 Note: saving the site in 宝塔「网站设置」can regenerate the vhost and drop these
-hand edits — re-apply the exact-match 404s if that happens.
+hand edits — re-apply the exact-match 404s if that happens. The PHP version is
+switched by editing the `include enable-php-82.conf;` line in the vhost (a
+backup of the 7.4 config is kept next to it as `.bak-php74`); re-check the line
+after any change made through the panel.
+
+## Server maintenance
+
+- **CentOS 7 is EOL**, so the stock yum mirrors return 404. The box now uses
+  the Aliyun CentOS vault (`/etc/yum.repos.d/CentOS-Base.repo`) plus the
+  archived EPEL 7 repository. Originals are backed up in `/root/yum-backup/`.
+  Without this, BT cannot install PHP extensions or compile new versions.
+- **Log rotation**: `/etc/logrotate.d/api-thrivingelephant` rotates
+  `/www/wwwlogs/api.thrivingelephant.xyz*.log` daily, keeps 14 compressed
+  copies, and reloads Nginx with `kill -USR1`; `/www/server/cron/*.log` is
+  rotated weekly keeping 4. Run `logrotate -f <file>` to rotate on demand.
+- **Old site removed**: `www.waxsam.com` (WordPress, 3.5 GB) and its database
+  `www_waxsam_com` were deleted after confirming the 2026-12-03 BT backups in
+  `/www/backup/site/` and `/www/backup/database/`. A fresh SQL dump is in
+  `/www/backup/final/`.
+- **MySQL autostart**: `chkconfig mysqld on`. If MySQL fails to start after a
+  crash, look for a stale `mysqld` holding `ibdata1`:
+  `pkill -9 -f mysqld && rm -f /www/server/data/*.pid && /etc/init.d/mysqld start`.
+- **PHP 8.2**: compiled from the BT package with `pdo_mysql`, `mysqli`,
+  `mbstring`, `openssl`, `curl`, `zip`, `intl`, `sodium`, `gd`. FPM runs as
+  `php-fpm-82` on `/tmp/php-cgi-82.sock`; start with
+  `/etc/init.d/php-fpm-82 start`.
 
 ## Notes
 
