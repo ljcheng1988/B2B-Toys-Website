@@ -18,7 +18,7 @@
     "diecast-excavator": { name: "Diecast Excavator", image: "/images/construction-series.svg", scale: "1:24", category: "Excavator" },
     "diecast-fire-truck": { name: "Diecast Fire Truck", image: "/images/emergency-fleet.svg", scale: "1:64", category: "Fire Department" },
     "diecast-alloy-tractor": { name: "Diecast Alloy Tractor", image: "/images/sample-tractor.svg", scale: "1:16", category: "Tractor" },
-    "diecast-alloy-motorcycle": { name: "Diecast Alloy Motorcycle", image: "/images/sample-motorcycle.svg", scale: "1:18", category: "Motorcycle" },
+    "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle" },
     "diecast-fighter-aircraft": { name: "Diecast Fighter Aircraft", image: "/images/sample-aircraft.svg", scale: "1:18", category: "Aircraft" },
     "diecast-police-cruiser": { name: "Diecast Police Cruiser", image: "/images/emergency-fleet.svg", scale: "1:43", category: "Police Department" }
   };

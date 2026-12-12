@@ -56,7 +56,7 @@ const catalogProducts = [
   { slug: "diecast-excavator", name: "Diecast Excavator", category: "Excavator", scale: "1:24", image: "/images/construction-series.svg", note: "Working boom and bucket, rotating cab, detailed tracks." },
   { slug: "diecast-fire-truck", name: "Diecast Fire Truck", category: "Fire Department", scale: "1:64", image: "/images/emergency-fleet.svg", note: "Detailed ladder, rolling wheels, custom department livery." },
   { slug: "diecast-alloy-tractor", name: "Diecast Alloy Tractor", category: "Tractor", scale: "1:16", image: "/images/sample-tractor.svg", note: "Detailed cab, hitch, big rear tires, implement add-ons." },
-  { slug: "diecast-alloy-motorcycle", name: "Diecast Alloy Motorcycle", category: "Motorcycle", scale: "1:18", image: "/images/sample-motorcycle.svg", note: "Diecast frame, detailed fork and engine, custom paint." },
+  { slug: "kawasaki-inertia-motorcycle", name: "1:16 Kawasaki Inertia Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", href: "/products/kawasaki-inertia-motorcycle.html", note: "Alloy + ABS, inertia forward drive, LED lights, 3 colours mixed per carton." },
   { slug: "diecast-fighter-aircraft", name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
 ];
 
