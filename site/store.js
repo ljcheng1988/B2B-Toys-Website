@@ -16,7 +16,7 @@
   // Shipping estimate: US UPS专线-6000 海运快船 (DDP, tax included). Rates RMB/kg.
   var SHIPPING = {
     currency: "USD",
-    rmbPerUsd: 7.2, // adjust as needed
+    rmbPerUsd: 6.55, // adjust as needed
     profitRate: 0.30, // applied to freight only
     volumetricDivisor: 5000, // cm
     remoteFeeRmb: 130, // per shipment
