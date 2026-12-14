@@ -288,6 +288,8 @@
     });
 
     document.querySelectorAll("[data-auth-open]").forEach(function (el) {
+      var tag = (el.tagName || "").toLowerCase();
+      if (tag === "a") el.setAttribute("href", "/account.html" + (state.user ? "" : "?tab=login"));
       el.setAttribute("aria-label", state.user ? "My account" : "Sign in or create an account");
     });
 
@@ -524,6 +526,7 @@
       renderTopbar();
       renderCart();
       closeAuth();
+      renderAccountPage();
       toast("You have been signed out.");
     });
   }
@@ -539,7 +542,6 @@
       '      <button class="te-close" type="button" data-cart-close aria-label="Close cart">&times;</button>' +
       '    </div>' +
       '    <div class="te-drawer-body" data-cart-body></div>' +
-      '    <div class="te-drawer-foot" data-cart-foot></div>' +
       '  </aside>' +
       '</div>';
   }
@@ -709,7 +711,6 @@
     if (!cartEl) return;
 
     var body = cartEl.querySelector("[data-cart-body]");
-    var foot = cartEl.querySelector("[data-cart-foot]");
     var total = sumQty(state.cart);
     var countEl = cartEl.querySelector("[data-drawer-count]");
     if (countEl) countEl.textContent = total ? "(" + total + ")" : "";
@@ -724,44 +725,47 @@
         '  <p>Browse the model catalog and add the diecast &amp; alloy models you want quoted.</p>' +
         '  <button class="btn btn-primary" type="button" data-cart-continue>Browse models</button>' +
         '</div>';
-      foot.innerHTML = "";
       return;
     }
-
-    body.innerHTML = '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' carton' + (total === 1 ? '' : 's') + '</span></div>' + state.cart.map(function (item) {
-      var media = item.image
-        ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
-        : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
-
-      return '' +
-        '<article class="te-cart-item">' +
-        '  <div class="te-cart-media">' + media + '</div>' +
-        '  <div class="te-cart-info">' +
-        '    <strong>' + esc(item.name) + '</strong>' +
-        '    <span class="te-cart-meta">' + esc([item.scale, item.category].filter(Boolean).join(" · ")) + '</span>' +
-        '    <div class="te-qty" aria-label="Quantity">' +
-        '      <button type="button" data-cart-dec="' + esc(item.slug) + '" aria-label="Decrease quantity of ' + esc(item.name) + '">&minus;</button>' +
-        '      <span aria-live="polite">' + item.qty + '</span>' +
-        '      <button type="button" data-cart-inc="' + esc(item.slug) + '" aria-label="Increase quantity of ' + esc(item.name) + '">+</button>' +
-        '    </div>' +
-        '  </div>' +
-        '  <div class="te-cart-side">' +
-        '    <span class="te-cart-qty-label">' + item.qty + ' ctn</span>' +
-        '    <button class="te-remove" type="button" data-cart-remove="' + esc(item.slug) + '" aria-label="Remove ' + esc(item.name) + '">Remove</button>' +
-        '  </div>' +
-        '</article>';
-    }).join("");
 
     var offerHtml = state.user
       ? '<div class="te-cart-offer"><strong>New buyer sample gift</strong><p>As a registered buyer, you can choose any <strong>6 free sample pieces</strong> on your first request. Samples are free — you only pay shipping. Mention "6 free samples" in your quote request.</p></div>'
       : '<div class="te-cart-offer"><strong>New buyer gift: 6 free samples</strong><p>Register a wholesale account and choose any <strong>6 free sample pieces</strong>. Samples are free — you only pay shipping.</p><button class="btn btn-primary" type="button" data-cart-register>Register to Claim Free Samples</button></div>';
 
-    foot.innerHTML = '' +
+    body.innerHTML = '' +
+      '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' carton' + (total === 1 ? '' : 's') + '</span></div>' +
+      '<div class="te-cart-items">' +
+      state.cart.map(function (item) {
+        var media = item.image
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
+          : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
+
+        return '' +
+          '<article class="te-cart-item">' +
+          '  <div class="te-cart-media">' + media + '</div>' +
+          '  <div class="te-cart-info">' +
+          '    <strong>' + esc(item.name) + '</strong>' +
+          '    <span class="te-cart-meta">' + esc([item.scale, item.category].filter(Boolean).join(" · ")) + '</span>' +
+          '    <div class="te-qty" aria-label="Quantity">' +
+          '      <button type="button" data-cart-dec="' + esc(item.slug) + '" aria-label="Decrease quantity of ' + esc(item.name) + '">&minus;</button>' +
+          '      <span aria-live="polite">' + item.qty + '</span>' +
+          '      <button type="button" data-cart-inc="' + esc(item.slug) + '" aria-label="Increase quantity of ' + esc(item.name) + '">+</button>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="te-cart-side">' +
+          '    <span class="te-cart-qty-label">' + item.qty + ' ctn</span>' +
+          '    <button class="te-remove" type="button" data-cart-remove="' + esc(item.slug) + '" aria-label="Remove ' + esc(item.name) + '">Remove</button>' +
+          '  </div>' +
+          '</article>';
+      }).join("") +
+      '</div>' +
       offerHtml +
       '<div data-ship-box></div>' +
       '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item; final pricing is quoted per order.</p>' +
-      '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote for These Items' : 'Register & Request Quote') + '</button>' +
-      (state.user ? '' : '<button class="btn btn-secondary" type="button" data-cart-auth>Already have an account? Sign in</button>');
+      '<div class="te-cart-actions">' +
+      '  <button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote for These Items' : 'Register & Request Quote') + '</button>' +
+      (state.user ? '' : '  <button class="btn btn-secondary" type="button" data-cart-auth>Already have an account? Sign in</button>') +
+      '</div>';
     renderShipping();
   }
 
@@ -979,14 +983,154 @@
     }
   }
 
+  /* ------------------------------------------------------------- account page */
+
+  function renderAccountPage() {
+    var page = document.querySelector("[data-account-page]");
+    if (!page) return;
+    var guest = page.querySelector("[data-account-guest]");
+    var dash = page.querySelector("[data-account-dashboard]");
+    var params = new URLSearchParams(window.location.search || "");
+    var tab = params.get("tab") === "register" ? "register" : "login";
+
+    if (state.user) {
+      if (guest) guest.hidden = true;
+      if (dash) dash.hidden = false;
+      var initial = String(state.user.name || state.user.email || "?").trim().charAt(0).toUpperCase();
+      page.querySelectorAll("[data-account-initial]").forEach(function (el) { el.textContent = initial; });
+      page.querySelectorAll("[data-account-name]").forEach(function (el) { el.textContent = state.user.name || ""; });
+      page.querySelectorAll("[data-account-company]").forEach(function (el) { el.textContent = state.user.company || "Wholesale buyer"; });
+      page.querySelectorAll("[data-account-email]").forEach(function (el) { el.textContent = state.user.email || ""; });
+      var total = sumQty(state.cart);
+      var cartCount = page.querySelector("[data-account-cart-count]");
+      if (cartCount) cartCount.textContent = String(total);
+      var cartCountLabel = page.querySelector("[data-account-cart-count-label]");
+      if (cartCountLabel) cartCountLabel.textContent = total ? (total + " carton" + (total===1?"":"s")) : "Empty";
+      var offerClaim = page.querySelector("[data-account-offer-claim]");
+      if (offerClaim) offerClaim.href = mailtoSampleRequest();
+      var preview = page.querySelector("[data-account-cart-preview]");
+      if (preview) {
+        if (!state.cart.length) {
+          preview.innerHTML = '<p class="form-note">Your cart is empty. Add products to request a quote and estimate US shipping.</p>';
+        } else {
+          preview.innerHTML = state.cart.slice(0,5).map(function(item){
+            return '<div class="account-cart-row"><span>' + esc(item.name) + '</span><strong>' + item.qty + ' ctn</strong></div>';
+          }).join('') + (state.cart.length > 5 ? '<p class="form-note">+' + (state.cart.length - 5) + ' more item(s) in cart.</p>' : '');
+        }
+      }
+      return;
+    }
+
+    if (dash) dash.hidden = true;
+    if (guest) guest.hidden = false;
+    setAccountPageTab(tab);
+  }
+
+  function setAccountPageTab(tab) {
+    var page = document.querySelector("[data-account-page]");
+    if (!page) return;
+    page.querySelectorAll("[data-account-tab]").forEach(function (btn) {
+      var active = btn.getAttribute("data-account-tab") === tab;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    var login = page.querySelector('[data-account-form="login"]');
+    var reg = page.querySelector('[data-account-form="register"]');
+    var offer = page.querySelector("[data-account-offer]");
+    if (login) login.hidden = tab !== "login";
+    if (reg) reg.hidden = tab !== "register";
+    if (offer) offer.hidden = tab !== "register";
+    var title = page.querySelector("[data-account-page-title]");
+    if (title) title.textContent = tab === "register" ? "Create your wholesale account" : "Sign in to your account";
+  }
+
+  function mailtoSampleRequest() {
+    var subject = "6 free sample request - new wholesale buyer";
+    var body = [];
+    if (state.user) {
+      body.push("Name: " + (state.user.name || ""));
+      body.push("Company: " + (state.user.company || ""));
+      body.push("Account email: " + (state.user.email || ""));
+      body.push("");
+    }
+    body.push("I would like to claim the new buyer offer: 6 free sample pieces (samples free, I only pay shipping).");
+    body.push("");
+    body.push("Preferred sample models (list up to 6):");
+    body.push("1. ");
+    body.push("2. ");
+    body.push("3. ");
+    body.push("4. ");
+    body.push("5. ");
+    body.push("6. ");
+    body.push("");
+    body.push("Delivery ZIP code: ");
+    body.push("Shipping address: ");
+    return "mailto:thrivingelephant@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
+  }
+
+  function handleAccountPageSubmit(form) {
+    var view = form.getAttribute("data-account-form");
+    var submit = form.querySelector("[type='submit']");
+    var email = (form.querySelector('[name="email"]').value || "").trim();
+    var password = form.querySelector('[name="password"]').value || "";
+    var errorEl = form.querySelector("[data-account-error]");
+    if (errorEl) errorEl.textContent = "";
+    if (!email || !password) { if (errorEl) errorEl.textContent = "Please enter your email and password."; return; }
+    var payload = { email: email, password: password };
+    if (view === "register") {
+      var name = (form.querySelector('[name="name"]').value || "").trim();
+      var company = (form.querySelector('[name="company"]').value || "").trim();
+      if (!name) { if (errorEl) errorEl.textContent = "Please enter your name."; return; }
+      if (password.length < 8) { if (errorEl) errorEl.textContent = "Password must be at least 8 characters long."; return; }
+      payload.name = name; payload.company = company;
+    }
+    var original = submit.textContent;
+    submit.disabled = true; submit.textContent = view === "register" ? "Creating account..." : "Signing in...";
+    api(view === "register" ? "/register.php" : "/login.php", { method: "POST", body: JSON.stringify(payload) })
+      .then(function (data) {
+        state.user = data.user;
+        form.reset();
+        renderTopbar();
+        var welcome = view === "register" ? "Account created! You can claim 6 free sample pieces (samples free, shipping only)." : "Welcome back, " + (state.user.name || "buyer") + "!";
+        toast(welcome);
+        return mergeGuestCart().then(loadServerCart).then(function () {
+          renderAccountPage();
+          if (state.pendingQuote) { state.pendingQuote = false; emailCart(); }
+        });
+      })
+      .catch(function (error) { if (errorEl) errorEl.textContent = error.message || "Something went wrong."; })
+      .then(function () { submit.disabled = false; submit.textContent = original; });
+  }
+
   /* -------------------------------------------------------------------- init */
 
   function init() {
     document.addEventListener("click", function (event) {
+      var pageTab = event.target.closest("[data-account-tab]");
+      if (pageTab && event.target.closest("[data-account-page]")) {
+        event.preventDefault();
+        setAccountPageTab(pageTab.getAttribute("data-account-tab"));
+        return;
+      }
+      var pageLogout = event.target.closest("[data-account-logout]");
+      if (pageLogout) {
+        event.preventDefault();
+        handleLogout();
+        return;
+      }
       var authTrigger = event.target.closest("[data-auth-open]");
       if (authTrigger) {
+        var tag = (authTrigger.tagName || "").toLowerCase();
+        var tab = authTrigger.getAttribute("data-auth-tab") || "login";
+        // Topbar account icon/link goes to dedicated account page.
+        if (tag === "a" || authTrigger.classList.contains("topbar-icon")) {
+          if (tag === "a") return;
+          event.preventDefault();
+          window.location.href = "/account.html" + (state.user ? "" : "?tab=" + encodeURIComponent(tab));
+          return;
+        }
         event.preventDefault();
-        openAuth(authTrigger.getAttribute("data-auth-tab") || "login");
+        openAuth(tab);
         return;
       }
 
@@ -1021,7 +1165,11 @@
       state.user = data.user;
       renderTopbar();
       return mergeGuestCart().then(loadServerCart);
-    }).catch(function () { /* stay in guest mode */ });
+    }).catch(function () { /* stay in guest mode */ }).then(function () {
+      renderAccountPage();
+      renderTopbar();
+      renderCart();
+    });
   }
 
   if (document.readyState === "loading") {
