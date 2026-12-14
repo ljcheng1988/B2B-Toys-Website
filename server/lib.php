@@ -277,3 +277,112 @@ function clean_slug(string $slug): string
 
     return $slug;
 }
+
+function send_mail(string $to, string $subject, string $message): bool
+{
+    $from = defined('MAIL_FROM') ? MAIL_FROM : 'no-reply@thrivingelephant.xyz';
+    $fromName = defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'Thriving Elephant';
+    $transport = defined('MAIL_TRANSPORT') ? strtolower((string)MAIL_TRANSPORT) : 'mail';
+
+    if ($transport === 'smtp' && defined('SMTP_HOST') && SMTP_HOST !== '') {
+        return smtp_send($to, $subject, $message, $from, $fromName);
+    }
+
+    $headers = [];
+    $headers[] = 'From: ' . $fromName . ' <' . $from . '>';
+    $headers[] = 'Reply-To: ' . $from;
+    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+    $headers[] = 'X-Mailer: PHP/' . phpversion();
+    return @mail($to, $subject, $message, implode("\r\n", $headers));
+}
+
+function smtp_read($fp): string
+{
+    $data = '';
+    while (!feof($fp)) {
+        $line = fgets($fp, 515);
+        if ($line === false) break;
+        $data .= $line;
+        if (isset($line[3]) && $line[3] === ' ') break; // final reply line
+    }
+    return $data;
+}
+
+function smtp_cmd($fp, string $cmd, array $expect = [250]): void
+{
+    if ($cmd !== '') {
+        fwrite($fp, $cmd . "\r\n");
+    }
+    $resp = smtp_read($fp);
+    $code = (int)substr($resp, 0, 3);
+    if (!in_array($code, $expect, true)) {
+        throw new RuntimeException('SMTP error: ' . trim($resp));
+    }
+}
+
+function smtp_send(string $to, string $subject, string $message, string $from, string $fromName): bool
+{
+    $host = SMTP_HOST;
+    $port = defined('SMTP_PORT') ? (int)SMTP_PORT : 587;
+    $user = defined('SMTP_USER') ? (string)SMTP_USER : '';
+    $pass = defined('SMTP_PASS') ? (string)SMTP_PASS : '';
+    $secure = defined('SMTP_SECURE') ? strtolower((string)SMTP_SECURE) : 'tls';
+
+    $remote = ($secure === 'ssl' ? 'ssl://' : '') . $host . ':' . $port;
+    $fp = @stream_socket_client($remote, $errno, $errstr, 15, STREAM_CLIENT_CONNECT);
+    if (!$fp) {
+        error_log('TE SMTP connect failed: ' . $errstr);
+        return false;
+    }
+    stream_set_timeout($fp, 15);
+
+    try {
+        smtp_cmd($fp, '', [220]);
+        $hostName = request_host() ?: 'localhost';
+        smtp_cmd($fp, 'EHLO ' . $hostName, [250]);
+
+        if ($secure === 'tls') {
+            smtp_cmd($fp, 'STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                throw new RuntimeException('SMTP TLS negotiation failed.');
+            }
+            smtp_cmd($fp, 'EHLO ' . $hostName, [250]);
+        }
+
+        if ($user !== '') {
+            smtp_cmd($fp, 'AUTH LOGIN', [334]);
+            smtp_cmd($fp, base64_encode($user), [334]);
+            smtp_cmd($fp, base64_encode($pass), [235]);
+        }
+
+        smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', [250]);
+        smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]);
+        smtp_cmd($fp, 'DATA', [354]);
+
+        $headers = [];
+        $headers[] = 'From: ' . $fromName . ' <' . $from . '>';
+        $headers[] = 'To: <' . $to . '>';
+        $headers[] = 'Reply-To: ' . $from;
+        $headers[] = 'Subject: ' . $subject;
+        $headers[] = 'Date: ' . gmdate('D, d M Y H:i:s') . ' +0000';
+        $headers[] = 'MIME-Version: 1.0';
+        $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+        $headers[] = 'Content-Transfer-Encoding: 8bit';
+        $body = str_replace(["\r\n", "\r"], "\n", $message);
+        $body = str_replace("\n", "\r\n", $body);
+        // dot-stuffing
+        $body = preg_replace('/^\./m', '..', $body);
+        fwrite($fp, implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.\r\n");
+        $resp = smtp_read($fp);
+        $code = (int)substr($resp, 0, 3);
+        if ($code !== 250) throw new RuntimeException('SMTP DATA failed: ' . trim($resp));
+        smtp_cmd($fp, 'QUIT', [221, 250]);
+        fclose($fp);
+        return true;
+    } catch (Throwable $e) {
+        error_log('TE SMTP send failed: ' . $e->getMessage());
+        try { fwrite($fp, "QUIT\r\n"); } catch (Throwable $ignored) {}
+        fclose($fp);
+        return false;
+    }
+}

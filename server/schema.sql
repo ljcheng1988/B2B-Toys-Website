@@ -45,3 +45,17 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   KEY idx_attempts_email (email, created_at),
   KEY idx_attempts_ip (ip, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE IF NOT EXISTS verification_codes (
+  id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email      VARCHAR(190) NOT NULL,
+  code_hash  CHAR(64) NOT NULL,
+  purpose    VARCHAR(32) NOT NULL DEFAULT 'register',
+  expires_at DATETIME NOT NULL,
+  used_at    DATETIME NULL DEFAULT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_vc_email_purpose (email, purpose, created_at),
+  KEY idx_vc_expires (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -46,7 +46,8 @@ p { margin-top: 0; }
 /* ---- Slim contact bar above the main nav ---- */
 .topbar { background: linear-gradient(90deg, #123f36 0%, #174f44 55%, #1f6a5b 100%); color: #fff; }
 .topbar-inner { display: flex; align-items: center; gap: 1rem; padding: .35rem 0; min-height: 48px; }
-.topbar-info { flex: 1 1 auto; display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; font-size: .84rem; }
+.topbar-info, .topbar-left { flex: 1 1 auto; display: flex; align-items: center; gap: 2.25rem; flex-wrap: wrap; font-size: .84rem; }
+.topbar-info .topbar-item, .topbar-left .topbar-item { gap: .55rem; }
 .topbar-item { display: inline-flex; align-items: center; gap: .35rem; color: rgba(255, 255, 255, .88); }
 .topbar-item strong { color: #fff; font-weight: 700; }
 .topbar-item:hover { color: #fff; }
@@ -555,3 +556,16 @@ body.te-lock { overflow: hidden; }
 .account-cart-row { display:flex; justify-content:space-between; gap:1rem; padding:.75rem .9rem; border:1px solid var(--border); border-radius:12px; background:#fafcfb; font-size:.9rem; }
 .account-cart-row span { color:var(--text); }
 .account-cart-row strong { color:var(--primary); white-space:nowrap; }
+
+/* verification code + checkout */
+.te-code-row { display:flex; gap:.65rem; align-items:stretch; }
+.te-code-row input { flex:1; }
+.te-send-code { white-space:nowrap; padding-inline:1rem; }
+.te-code-note { min-height:1.2em; margin:.45rem 0 0; }
+.te-cart-summary { border:1px solid var(--border); border-radius:14px; padding:1rem; background:#fff; display:flex; flex-direction:column; gap:.55rem; }
+.te-sum-line { display:flex; justify-content:space-between; gap:1rem; font-size:.88rem; color:var(--muted); }
+.te-sum-line strong { color:var(--text); }
+.te-sum-line.total { border-top:1px dashed #cfe0d9; padding-top:.65rem; margin-top:.1rem; font-size:1rem; color:var(--text); font-weight:700; }
+.te-sum-line.total strong { color:var(--primary); font-size:1.1rem; }
+.te-pay-note { margin:0; font-size:.76rem; color:var(--muted); line-height:1.55; }
+.te-cart-price { font-size:.8rem; color:var(--primary); font-weight:700; margin-top:.15rem; }

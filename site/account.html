@@ -78,6 +78,7 @@
             <div class="field"><label for="acc-reg-name">Full name</label><input id="acc-reg-name" name="name" type="text" autocomplete="name" required /></div>
             <div class="field"><label for="acc-reg-company">Company</label><input id="acc-reg-company" name="company" type="text" autocomplete="organization" /></div>
             <div class="field"><label for="acc-reg-email">Business email</label><input id="acc-reg-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="acc-reg-code">Email verification code</label><div class="te-code-row"><input id="acc-reg-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required /><button class="btn btn-secondary te-send-code" type="button" data-send-code="register">Send code</button></div><p class="form-note te-code-note" data-code-note></p></div>
             <div class="field"><label for="acc-reg-password">Password (min. 8 characters)</label><input id="acc-reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></div>
             <p class="te-error" data-account-error role="alert"></p>
             <button class="btn btn-primary te-submit" type="submit">Create account</button>

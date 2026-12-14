@@ -31,3 +31,15 @@ if (!defined('SITE_ORIGINS')) {
 if (!defined('SESSION_COOKIE')) define('SESSION_COOKIE', 'te_session');
 if (!defined('SESSION_DAYS')) define('SESSION_DAYS', 30);
 if (!defined('COOKIE_DOMAIN')) define('COOKIE_DOMAIN', '.thrivingelephant.xyz');
+
+if (!defined('STRIPE_SECRET_KEY')) define('STRIPE_SECRET_KEY', getenv('STRIPE_SECRET_KEY') ?: '');
+if (!defined('STRIPE_PAYMENT_LINK')) define('STRIPE_PAYMENT_LINK', getenv('STRIPE_PAYMENT_LINK') ?: '');
+if (!defined('STRIPE_CURRENCY')) define('STRIPE_CURRENCY', getenv('STRIPE_CURRENCY') ?: 'usd');
+if (!defined('MAIL_FROM')) define('MAIL_FROM', getenv('MAIL_FROM') ?: 'thrivingelephant@gmail.com');
+if (!defined('MAIL_FROM_NAME')) define('MAIL_FROM_NAME', getenv('MAIL_FROM_NAME') ?: 'Thriving Elephant');
+if (!defined('MAIL_TRANSPORT')) define('MAIL_TRANSPORT', getenv('MAIL_TRANSPORT') ?: 'mail'); // mail|smtp
+if (!defined('SMTP_HOST')) define('SMTP_HOST', getenv('SMTP_HOST') ?: '');
+if (!defined('SMTP_PORT')) define('SMTP_PORT', (int)(getenv('SMTP_PORT') ?: 587));
+if (!defined('SMTP_USER')) define('SMTP_USER', getenv('SMTP_USER') ?: '');
+if (!defined('SMTP_PASS')) define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
+if (!defined('SMTP_SECURE')) define('SMTP_SECURE', getenv('SMTP_SECURE') ?: 'tls'); // tls|ssl|''

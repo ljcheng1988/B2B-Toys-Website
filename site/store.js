@@ -32,13 +32,13 @@
   };
 
   var CATALOG = {
-    "gulf-toyota-pickup": { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup", shipping: { pcsPerCarton: 144, grossKg: 20.2, boxCm: [69.5, 48, 46.5] } },
+    "gulf-toyota-pickup": { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup", unitUsd: 2.33, cartonUsd: 391.44, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 20.2, boxCm: [69.5, 48, 46.5] } },
     "diecast-alloy-sedan": { name: "Diecast Alloy Sedan", image: "/images/hero-diecast.svg", scale: "1:18", category: "Car" },
     "diecast-excavator": { name: "Diecast Excavator", image: "/images/construction-series.svg", scale: "1:24", category: "Excavator" },
-    "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle", shipping: { pcsPerCarton: 120, grossKg: 30.0, boxCm: [72, 44, 70.5] } },
+    "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle", unitUsd: 2.54, cartonUsd: 304.80, pcsPerCarton: 120, shipping: { pcsPerCarton: 120, grossKg: 30.0, boxCm: [72, 44, 70.5] } },
     "diecast-alloy-tractor": { name: "Diecast Alloy Tractor", image: "/images/sample-tractor.svg", scale: "1:16", category: "Tractor" },
-    "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", shipping: { pcsPerCarton: 168, grossKg: 22.7, boxCm: [72, 48.5, 56] } },
-    "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", shipping: { pcsPerCarton: 168, grossKg: 23.0, boxCm: [72, 48.5, 56] } },
+    "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", unitUsd: 1.50, cartonUsd: 252.00, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 22.7, boxCm: [72, 48.5, 56] } },
+    "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", unitUsd: 1.50, cartonUsd: 252.00, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 23.0, boxCm: [72, 48.5, 56] } },
     "diecast-fighter-aircraft": { name: "Diecast Fighter Aircraft", image: "/images/sample-aircraft.svg", scale: "1:18", category: "Aircraft" }
   };
 
@@ -181,6 +181,18 @@
       if (k >= t.minKg && k <= t.maxKg) return t;
     }
     return SHIPPING.tiers[SHIPPING.tiers.length - 1];
+  }
+
+  function calcProductTotal(items) {
+    var total = 0;
+    var missing = [];
+    (items || []).forEach(function (item) {
+      var meta = CATALOG[item.slug] || {};
+      var c = Math.max(1, parseInt(item.qty, 10) || 1);
+      if (typeof meta.cartonUsd === "number") total += meta.cartonUsd * c;
+      else missing.push(item.name || item.slug);
+    });
+    return { totalUsd: total, missing: missing };
   }
 
   function calcShipping(items, zip, remote) {
@@ -332,6 +344,7 @@
       '      <div class="field"><label for="te-reg-name">Full name</label><input id="te-reg-name" name="name" type="text" autocomplete="name" required /></div>' +
       '      <div class="field"><label for="te-reg-company">Company</label><input id="te-reg-company" name="company" type="text" autocomplete="organization" /></div>' +
       '      <div class="field"><label for="te-reg-email">Business email</label><input id="te-reg-email" name="email" type="email" autocomplete="email" required /></div>' +
+      '      <div class="field"><label for="te-reg-code">Email verification code</label><div class="te-code-row"><input id="te-reg-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required /><button class="btn btn-secondary te-send-code" type="button" data-send-code="register">Send code</button></div><p class="form-note te-code-note" data-code-note></p></div>' +
       '      <div class="field"><label for="te-reg-password">Password (min. 8 characters)</label><input id="te-reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required /></div>' +
       '      <p class="te-error" data-auth-error="register" role="alert"></p>' +
       '      <button class="btn btn-primary te-submit" type="submit">Create account</button>' +
@@ -474,9 +487,14 @@
     if (view === "register") {
       var name = (form.querySelector('[name="name"]').value || "").trim();
       var company = (form.querySelector('[name="company"]').value || "").trim();
+      var code = ((form.querySelector('[name="code"]') || {}).value || "").trim();
 
       if (!name) {
         setAuthError(view, "Please enter your name.");
+        return;
+      }
+      if (!/^\d{6}$/.test(code)) {
+        setAuthError(view, "Please enter the 6-digit email verification code.");
         return;
       }
       if (password.length < 8) {
@@ -485,6 +503,7 @@
       }
       payload.name = name;
       payload.company = company;
+      payload.code = code;
     }
 
     var original = submit.textContent;
@@ -586,6 +605,8 @@
           return;
         }
         emailCart();
+      } else if (target.closest("[data-cart-checkout]")) {
+        checkoutCart(target.closest("[data-cart-checkout]"));
       } else if (auth) {
         closeCart();
         openAuth("login");
@@ -732,6 +753,11 @@
       ? '<div class="te-cart-offer"><strong>New buyer sample gift</strong><p>As a registered buyer, you can choose any <strong>6 free sample pieces</strong> on your first request. Samples are free — you only pay shipping. Mention "6 free samples" in your quote request.</p></div>'
       : '<div class="te-cart-offer"><strong>New buyer gift: 6 free samples</strong><p>Register a wholesale account and choose any <strong>6 free sample pieces</strong>. Samples are free — you only pay shipping.</p><button class="btn btn-primary" type="button" data-cart-register>Register to Claim Free Samples</button></div>';
 
+    var product = calcProductTotal(state.cart);
+    var quote = calcShipping(state.cart, (state.ship||{}).zip, (state.ship||{}).remote);
+    var shippingKnown = quote.zone && !quote.unsupported && !quote.missing.length && (state.ship||{}).zip;
+    var grand = product.totalUsd + (shippingKnown ? (quote.freightWithProfitUsd || 0) : 0);
+
     body.innerHTML = '' +
       '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' carton' + (total === 1 ? '' : 's') + '</span></div>' +
       '<div class="te-cart-items">' +
@@ -739,6 +765,8 @@
         var media = item.image
           ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
           : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
+        var meta = CATALOG[item.slug] || {};
+        var line = (typeof meta.cartonUsd === 'number') ? ('<div class="te-cart-price">' + fmtUsd(meta.cartonUsd * item.qty) + ' <span class="te-cart-meta">(' + fmtUsd(meta.cartonUsd) + '/carton)</span></div>') : '<div class="te-cart-price">Price on quote</div>';
 
         return '' +
           '<article class="te-cart-item">' +
@@ -746,6 +774,7 @@
           '  <div class="te-cart-info">' +
           '    <strong>' + esc(item.name) + '</strong>' +
           '    <span class="te-cart-meta">' + esc([item.scale, item.category].filter(Boolean).join(" · ")) + '</span>' +
+          line +
           '    <div class="te-qty" aria-label="Quantity">' +
           '      <button type="button" data-cart-dec="' + esc(item.slug) + '" aria-label="Decrease quantity of ' + esc(item.name) + '">&minus;</button>' +
           '      <span aria-live="polite">' + item.qty + '</span>' +
@@ -761,9 +790,16 @@
       '</div>' +
       offerHtml +
       '<div data-ship-box></div>' +
-      '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item; final pricing is quoted per order.</p>' +
+      '<div class="te-cart-summary">' +
+      '  <div class="te-sum-line"><span>Products</span><strong>' + (product.missing.length ? 'Quote required' : fmtUsd(product.totalUsd)) + '</strong></div>' +
+      '  <div class="te-sum-line"><span>Estimated shipping</span><strong>' + (shippingKnown ? fmtUsd(quote.freightWithProfitUsd) : ((state.ship||{}).zip ? 'To be confirmed' : 'Enter ZIP code')) + '</strong></div>' +
+      '  <div class="te-sum-line total"><span>Estimated total</span><strong>' + (shippingKnown && !product.missing.length ? fmtUsd(grand) : '—') + '</strong></div>' +
+      '</div>' +
+      '<p class="te-pay-note">Checkout is for product + estimated US DDP freight. Final carton count, remote-area surcharge, and shipping address will be confirmed before shipment.</p>' +
+      '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item.</p>' +
       '<div class="te-cart-actions">' +
-      '  <button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote for These Items' : 'Register & Request Quote') + '</button>' +
+      '  <button class="btn btn-primary" type="button" data-cart-checkout>Checkout with Stripe</button>' +
+      '  <button class="btn btn-secondary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote Instead' : 'Register & Request Quote') + '</button>' +
       (state.user ? '' : '  <button class="btn btn-secondary" type="button" data-cart-auth>Already have an account? Sign in</button>') +
       '</div>';
     renderShipping();
@@ -880,6 +916,48 @@
       localStorage.removeItem(CART_KEY);
     }).catch(function () {
       // Leave the guest cart in place so nothing is silently lost.
+    });
+  }
+
+  function checkoutCart(btn) {
+    if (!state.cart.length) return;
+    var ship = state.ship || { zip: "", remote: false };
+    var product = calcProductTotal(state.cart);
+    var quote = calcShipping(state.cart, ship.zip, ship.remote);
+    if (product.missing.length) {
+      toast("Some cart items need manual quote. Please use Request a Quote.", "error");
+      return;
+    }
+    if (!ship.zip || !/^d{5}(-d{4})?$/.test(ship.zip)) {
+      toast("Please enter a US ZIP code to calculate shipping before checkout.", "error");
+      var zipInput = cartEl && cartEl.querySelector('[data-ship-zip]');
+      if (zipInput) zipInput.focus();
+      return;
+    }
+    if (!quote.zone || quote.unsupported || quote.missing.length) {
+      toast("Shipping is not available for this ZIP code. Please request a quote.", "error");
+      return;
+    }
+
+    var original = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Redirecting to Stripe...'; }
+    api('/checkout.php', {
+      method: 'POST',
+      body: JSON.stringify({
+        items: state.cart.map(function (i) { return { slug: i.slug, qty: i.qty }; }),
+        zip: ship.zip,
+        remote: !!ship.remote,
+        email: state.user ? state.user.email : ''
+      })
+    }).then(function (data) {
+      if (data && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      throw new Error((data && data.error) || 'Checkout could not be started.');
+    }).catch(function (err) {
+      toast(err.message || 'Checkout failed.', 'error');
+      if (btn) { btn.disabled = false; btn.textContent = original || 'Checkout with Stripe'; }
     });
   }
 
@@ -1068,6 +1146,37 @@
     return "mailto:thrivingelephant@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
   }
 
+  function sendVerificationCode(form, purpose) {
+    var emailInput = form.querySelector('[name="email"]');
+    var email = ((emailInput && emailInput.value) || "").trim();
+    var note = form.querySelector('[data-code-note]');
+    var btn = form.querySelector('[data-send-code]');
+    if (note) note.textContent = "";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (note) note.textContent = "Enter a valid business email first.";
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+    api("/send_code.php", { method: "POST", body: JSON.stringify({ email: email, purpose: purpose || "register" }) })
+      .then(function (data) {
+        if (note) note.textContent = (data && data.message) || "Verification code sent. Please check your email.";
+        toast("Verification code sent to " + email + ".");
+        var seconds = 60;
+        if (btn) {
+          btn.textContent = "Resend (" + seconds + "s)";
+          var timer = setInterval(function () {
+            seconds -= 1;
+            if (seconds <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = "Send code"; }
+            else btn.textContent = "Resend (" + seconds + "s)";
+          }, 1000);
+        }
+      })
+      .catch(function (err) {
+        if (note) note.textContent = err.message || "Could not send code.";
+        if (btn) { btn.disabled = false; btn.textContent = "Send code"; }
+      });
+  }
+
   function handleAccountPageSubmit(form) {
     var view = form.getAttribute("data-account-form");
     var submit = form.querySelector("[type='submit']");
@@ -1080,9 +1189,11 @@
     if (view === "register") {
       var name = (form.querySelector('[name="name"]').value || "").trim();
       var company = (form.querySelector('[name="company"]').value || "").trim();
+      var code = (form.querySelector('[name="code"]').value || "").trim();
       if (!name) { if (errorEl) errorEl.textContent = "Please enter your name."; return; }
+      if (!/^\d{6}$/.test(code)) { if (errorEl) errorEl.textContent = "Please enter the 6-digit email verification code."; return; }
       if (password.length < 8) { if (errorEl) errorEl.textContent = "Password must be at least 8 characters long."; return; }
-      payload.name = name; payload.company = company;
+      payload.name = name; payload.company = company; payload.code = code;
     }
     var original = submit.textContent;
     submit.disabled = true; submit.textContent = view === "register" ? "Creating account..." : "Signing in...";
@@ -1116,6 +1227,13 @@
       if (pageLogout) {
         event.preventDefault();
         handleLogout();
+        return;
+      }
+      var sendCodeBtn = event.target.closest("[data-send-code]");
+      if (sendCodeBtn) {
+        event.preventDefault();
+        var form = sendCodeBtn.closest("form");
+        if (form) sendVerificationCode(form, sendCodeBtn.getAttribute("data-send-code") || "register");
         return;
       }
       var authTrigger = event.target.closest("[data-auth-open]");
