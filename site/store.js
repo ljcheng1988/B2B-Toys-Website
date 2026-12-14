@@ -79,7 +79,8 @@
     user: null,
     cart: loadGuestCart(),
     syncing: false,
-    ship: loadShip()
+    ship: loadShip(),
+    pendingQuote: false
   };
 
   var authEl = null;
@@ -313,6 +314,7 @@
       '      <span class="eyebrow">Wholesale Account</span>' +
       '      <h2 id="te-auth-title" data-auth-title>Sign in</h2>' +
       '    </div>' +
+      '    <div class="te-auth-offer" data-auth-offer hidden><strong>New buyer gift:</strong> Register now and choose any <strong>6 free sample pieces</strong>. Samples are free — you only pay shipping.</div>' +
       '    <div class="te-tabs" data-auth-tabs>' +
       '      <button type="button" class="te-tab active" data-auth-tab="login">Sign in</button>' +
       '      <button type="button" class="te-tab" data-auth-tab="register">Create account</button>' +
@@ -395,6 +397,9 @@
 
     tabs.hidden = loggedIn;
     title.textContent = loggedIn ? "My account" : view === "register" ? "Create your account" : "Sign in";
+
+    var offer = authEl.querySelector("[data-auth-offer]");
+    if (offer) offer.hidden = loggedIn || view !== "register";
 
     loginForm.hidden = loggedIn || view !== "login";
     registerForm.hidden = loggedIn || view !== "register";
@@ -493,8 +498,17 @@
       renderTopbar();
       renderAccount();
       setAuthView("account");
-      toast(view === "register" ? "Account created. Welcome!" : "Welcome back, " + (state.user.name || "buyer") + "!");
-      return mergeGuestCart().then(loadServerCart);
+      var welcome = view === "register"
+        ? "Account created! You can claim 6 free sample pieces (samples free, shipping only)."
+        : "Welcome back, " + (state.user.name || "buyer") + "!";
+      toast(welcome);
+      return mergeGuestCart().then(loadServerCart).then(function () {
+        if (state.pendingQuote) {
+          state.pendingQuote = false;
+          closeAuth();
+          emailCart();
+        }
+      });
     }).catch(function (error) {
       setAuthError(view, error.message || "Something went wrong.");
     }).then(function () {
@@ -562,10 +576,20 @@
       } else if (remove) {
         updateQty(remove.getAttribute("data-cart-remove"), 0);
       } else if (quote) {
+        if (!state.user) {
+          state.pendingQuote = true;
+          closeCart();
+          openAuth("register");
+          toast("Create an account to claim 6 free samples and send your quote.");
+          return;
+        }
         emailCart();
       } else if (auth) {
         closeCart();
         openAuth("login");
+      } else if (target.closest("[data-cart-register]")) {
+        closeCart();
+        openAuth("register");
       }
     });
 
@@ -727,11 +751,16 @@
         '</article>';
     }).join("");
 
+    var offerHtml = state.user
+      ? '<div class="te-cart-offer"><strong>New buyer sample gift</strong><p>As a registered buyer, you can choose any <strong>6 free sample pieces</strong> on your first request. Samples are free — you only pay shipping. Mention "6 free samples" in your quote request.</p></div>'
+      : '<div class="te-cart-offer"><strong>New buyer gift: 6 free samples</strong><p>Register a wholesale account and choose any <strong>6 free sample pieces</strong>. Samples are free — you only pay shipping.</p><button class="btn btn-primary" type="button" data-cart-register>Register to Claim Free Samples</button></div>';
+
     foot.innerHTML = '' +
+      offerHtml +
       '<div data-ship-box></div>' +
       '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item; final pricing is quoted per order.</p>' +
-      '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>Request a Quote for These Items</button>' +
-      (state.user ? '' : '<button class="btn btn-secondary" type="button" data-cart-auth>Sign in to save this cart</button>');
+      '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote for These Items' : 'Register & Request Quote') + '</button>' +
+      (state.user ? '' : '<button class="btn btn-secondary" type="button" data-cart-auth>Already have an account? Sign in</button>');
     renderShipping();
   }
 
@@ -891,6 +920,10 @@
       body.push("");
     }
 
+    if (state.user) {
+      body.push("New buyer offer: I would like to claim the 6 free sample pieces (samples free, I pay shipping).");
+      body.push("");
+    }
     body.push("Please confirm product pricing, carton quantities, lead time, and final shipping cost for these models.");
 
     window.location.href = "mailto:thrivingelephant@gmail.com?subject=" +
@@ -949,9 +982,10 @@
 
   function init() {
     document.addEventListener("click", function (event) {
-      if (event.target.closest("[data-auth-open]")) {
+      var authTrigger = event.target.closest("[data-auth-open]");
+      if (authTrigger) {
         event.preventDefault();
-        openAuth("login");
+        openAuth(authTrigger.getAttribute("data-auth-tab") || "login");
         return;
       }
 
