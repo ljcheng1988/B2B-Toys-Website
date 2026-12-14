@@ -16,7 +16,7 @@
     "gulf-toyota-pickup": { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup" },
     "diecast-alloy-sedan": { name: "Diecast Alloy Sedan", image: "/images/hero-diecast.svg", scale: "1:18", category: "Car" },
     "diecast-excavator": { name: "Diecast Excavator", image: "/images/construction-series.svg", scale: "1:24", category: "Excavator" },
-    "diecast-fire-truck": { name: "Diecast Fire Truck", image: "/images/emergency-fleet.svg", scale: "1:64", category: "Fire Department" },
+    "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle" },
     "diecast-alloy-tractor": { name: "Diecast Alloy Tractor", image: "/images/sample-tractor.svg", scale: "1:16", category: "Tractor" },
     "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle" },
     "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle" },
