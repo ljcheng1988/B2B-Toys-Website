@@ -20,6 +20,7 @@
     profitRate: 0.30, // applied to freight only
     volumetricDivisor: 5000, // cm
     remoteFeeRmb: 130, // per shipment
+    remoteZipsUrl: "/ups-remote-zips.json",
     tiers: [
       { minKg: 12, maxKg: 44.99, west: 25, central: 26, east: 27 },
       { minKg: 45, maxKg: 99.99, west: 24, central: 25, east: 26 },
@@ -49,6 +50,29 @@
   }
   function saveShip(ship) {
     try { localStorage.setItem(SHIP_KEY, JSON.stringify(ship)); } catch (err) {}
+  }
+
+  var remoteZipSet = null;
+  var remoteZipPromise = null;
+  function loadRemoteZips() {
+    if (remoteZipSet) return Promise.resolve(remoteZipSet);
+    if (remoteZipPromise) return remoteZipPromise;
+    remoteZipPromise = fetch(SHIPPING.remoteZipsUrl, { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("remote zip load failed")); })
+      .then(function (data) {
+        var arr = (data && data.zips) || [];
+        remoteZipSet = {};
+        for (var i = 0; i < arr.length; i++) remoteZipSet[arr[i]] = 1;
+        return remoteZipSet;
+      })
+      .catch(function () { remoteZipPromise = null; return null; });
+    return remoteZipPromise;
+  }
+  function isRemoteZipByList(zip) {
+    var z = String(zip || "").trim();
+    var m = z.match(/^(d{5})/);
+    if (!m || !remoteZipSet) return null; // unknown
+    return !!remoteZipSet[m[1]];
   }
 
   var state = {
@@ -144,7 +168,9 @@
     if (n >= 6 && n <= 9) return "unsupported"; // 006-009 PR/VI
     if (n >= 967 && n <= 969) return "unsupported"; // HI/GU
     if (n >= 995 && n <= 999) return "unsupported"; // AK
-    return false; // remote surcharge flag can be added later; channel note gives 130 RMB/ticket
+    var listed = isRemoteZipByList(z);
+    if (listed === true) return "remote";
+    return false;
   }
 
   function tierForKg(kg) {
@@ -158,7 +184,10 @@
 
   function calcShipping(items, zip, remote) {
     var zone = shippingZone(zip);
-    var unsupported = isRemoteZip(zip) === "unsupported";
+    var remoteStatus = isRemoteZip(zip);
+    var unsupported = remoteStatus === "unsupported";
+    var isRemote = remote || remoteStatus === "remote";
+    var remoteAuto = remoteStatus === "remote";
     var actualKg = 0;
     var volumeKg = 0;
     var cartons = 0;
@@ -175,12 +204,12 @@
       volumeKg += vol * c;
     });
     var chargeKg = Math.max(actualKg, volumeKg);
-    var result = { zone: zone, unsupported: unsupported, actualKg: actualKg, volumeKg: volumeKg, chargeKg: chargeKg, cartons: cartons, missing: missing };
+    var result = { zone: zone, unsupported: unsupported, actualKg: actualKg, volumeKg: volumeKg, chargeKg: chargeKg, cartons: cartons, missing: missing, isRemote: isRemote, remoteAuto: remoteAuto, remoteKnown: remoteStatus !== null && remoteStatus !== false || remoteZipSet != null };
     if (!zone || unsupported || chargeKg <= 0 || missing.length) return result;
     var tier = tierForKg(chargeKg);
     var rateRmb = tier[zone];
     var freightRmb = chargeKg * rateRmb;
-    var remoteRmb = remote ? SHIPPING.remoteFeeRmb : 0;
+    var remoteRmb = isRemote ? SHIPPING.remoteFeeRmb : 0;
     var freightWithProfitRmb = (freightRmb + remoteRmb) * (1 + SHIPPING.profitRate);
     result.rateRmb = rateRmb;
     result.freightRmb = freightRmb;
@@ -568,6 +597,7 @@
     cartEl.hidden = false;
     document.body.classList.add("te-lock");
     renderCart();
+    ensureRemoteZipsLoaded();
     var close = cartEl.querySelector("[data-cart-close]");
     if (close) close.focus({ preventScroll: true });
   }
@@ -599,6 +629,9 @@
     } else {
       var zoneLabel = zone === "west" ? "West (7/8/9)" : zone === "central" ? "Central (4/5/6)" : "East (0/1/2/3)";
       var minNote = quote.chargeKg < 12 ? '<p class="te-ship-note">Channel minimum is 12 kg; freight is calculated at the 12 kg+ tier.</p>' : '';
+      var remoteNote = quote.isRemote
+        ? '<p class="te-ship-note">Remote / extended area detected' + (quote.remoteAuto ? ' by ZIP list' : '') + ': surcharge included (USD ' + fmtUsd((SHIPPING.remoteFeeRmb * (1 + SHIPPING.profitRate)) / SHIPPING.rmbPerUsd) + ').</p>'
+        : (!remoteZipSet && /^d{5}/.test(ship.zip) ? '<p class="te-ship-note">Remote-area ZIP list is loading; if your address is remote/extended, tick the box.</p>' : '');
       html += '' +
         '<div class="te-ship-result">' +
         '  <div class="te-ship-line"><span>Zone</span><strong>' + zoneLabel + '</strong></div>' +
@@ -606,9 +639,10 @@
         '  <div class="te-ship-line"><span>Actual gross weight</span><strong>' + fmtKg(quote.actualKg) + '</strong></div>' +
         '  <div class="te-ship-line"><span>Volume weight (L×W×H/5000)</span><strong>' + fmtKg(quote.volumeKg) + '</strong></div>' +
         '  <div class="te-ship-line"><span>Chargeable weight</span><strong>' + fmtKg(quote.chargeKg) + '</strong></div>' +
+        (quote.isRemote ? '  <div class="te-ship-line"><span>Remote / extended surcharge</span><strong>' + fmtUsd((SHIPPING.remoteFeeRmb * (1 + SHIPPING.profitRate)) / SHIPPING.rmbPerUsd) + '</strong></div>' : '') +
         '  <div class="te-ship-line te-ship-total"><span>Estimated freight</span><strong>' + fmtUsd(quote.freightWithProfitUsd) + '</strong></div>' +
         '</div>' +
-        minNote +
+        minNote + remoteNote +
         '<p class="te-ship-note">Estimate based on ' + fmtKg(quote.chargeKg) + ' chargeable weight (MAX of actual and volume). Final freight is confirmed after address, carton count, and remote-area check.</p>';
     }
     return html;
@@ -629,7 +663,7 @@
       '    <label class="te-ship-label" for="te-ship-zip">Delivery ZIP code</label>' +
       '    <input id="te-ship-zip" class="te-ship-input" data-ship-zip type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 90001" value="' + esc(ship.zip) + '" />' +
       '  </div>' +
-      '  <label class="te-ship-check"><input type="checkbox" data-ship-remote' + (ship.remote ? ' checked' : '') + ' /> <span>Remote area (adds surcharge)</span></label>' +
+      '  <label class="te-ship-check"><input type="checkbox" data-ship-remote' + (ship.remote ? ' checked' : '') + ' /> <span>Remote / extended area (auto-detected when possible; adds surcharge)</span></label>' +
       '  <div data-ship-result>' + shippingResultHtml() + '</div>' +
       '</div>';
     box.innerHTML = html;
@@ -639,6 +673,12 @@
     var box = cartEl ? cartEl.querySelector("[data-ship-result]") : null;
     if (!box) { renderShipping(); return; }
     box.innerHTML = shippingResultHtml();
+  }
+
+  function ensureRemoteZipsLoaded() {
+    loadRemoteZips().then(function () {
+      if (cartEl && !cartEl.hidden) updateShippingResult();
+    });
   }
 
   function renderCart() {
@@ -835,7 +875,7 @@
     var quote = calcShipping(state.cart, ship.zip, ship.remote);
     if (ship.zip) {
       body.push("Delivery ZIP code: " + ship.zip);
-      body.push("Remote area: " + (ship.remote ? "Yes" : "No"));
+      body.push("Remote/extended area: " + (quote.isRemote ? "Yes" : "No") + (quote.remoteAuto ? " (matched ZIP list)" : (ship.remote ? " (manual)" : "")));
       if (quote.zone && !quote.unsupported && !quote.missing.length) {
         var zoneLabel = quote.zone === "west" ? "West" : quote.zone === "central" ? "Central" : "East";
         body.push("Estimated zone: " + zoneLabel);
