@@ -40,6 +40,10 @@ npx wrangler deploy
 - `site/script.js` - category search, category/scale prefill, quote form mailto
 - `site/favicon.svg` - site icon
 
+## Important compliance note
+
+- **No product licenses/authorizations:** All products currently listed on this website are **not licensed/authorized** (no brand/IP authorization). Do not present them as licensed products. Before using branded names, likenesses, logos, or packaging in marketing or sales, confirm licensing/authorization status and obtain written permission where required.
+
 ## Contact details
 
 - Email: `thrivingelephant@gmail.com`
