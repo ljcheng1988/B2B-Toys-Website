@@ -153,7 +153,7 @@
 
   function shippingZone(zip) {
     var z = String(zip || "").trim();
-    if (!/^d{5}(-d{4})?$/.test(z)) return null;
+    if (!/^\d{5}(-\d{4})?$/.test(z)) return null;
     var first = z.charAt(0);
     if ("789".indexOf(first) !== -1) return "west";
     if ("456".indexOf(first) !== -1) return "central";
@@ -163,7 +163,7 @@
 
   function isRemoteZip(zip) {
     var z = String(zip || "").trim();
-    if (!/^d{5}/.test(z)) return false;
+    if (!/^\d{5}/.test(z)) return false;
     var n = parseInt(z.slice(0, 3), 10);
     // Non-contiguous / special ranges excluded by channel; treated as not serviceable.
     if (n >= 6 && n <= 9) return "unsupported"; // 006-009 PR/VI
@@ -655,7 +655,7 @@
       var minNote = quote.chargeKg < 12 ? '<p class="te-ship-note">Channel minimum is 12 kg; freight is calculated at the 12 kg+ tier.</p>' : '';
       var remoteNote = quote.isRemote
         ? '<p class="te-ship-note">Remote / extended area detected' + (quote.remoteAuto ? ' by ZIP list' : '') + ': surcharge included (USD ' + fmtUsd((SHIPPING.remoteFeeRmb * (1 + SHIPPING.profitRate)) / SHIPPING.rmbPerUsd) + ').</p>'
-        : (!remoteZipSet && /^d{5}/.test(ship.zip) ? '<p class="te-ship-note">Remote-area ZIP list is loading; if your address is remote/extended, tick the box.</p>' : '');
+        : (!remoteZipSet && /^\d{5}/.test(ship.zip) ? '<p class="te-ship-note">Remote-area ZIP list is loading; if your address is remote/extended, tick the box.</p>' : '');
       html += '' +
         '<div class="te-ship-result">' +
         '  <div class="te-ship-line"><span>Zone</span><strong>' + zoneLabel + '</strong></div>' +
@@ -728,7 +728,7 @@
       return;
     }
 
-    body.innerHTML = state.cart.map(function (item) {
+    body.innerHTML = '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' carton' + (total === 1 ? '' : 's') + '</span></div>' + state.cart.map(function (item) {
       var media = item.image
         ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
         : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
@@ -746,6 +746,7 @@
         '    </div>' +
         '  </div>' +
         '  <div class="te-cart-side">' +
+        '    <span class="te-cart-qty-label">' + item.qty + ' ctn</span>' +
         '    <button class="te-remove" type="button" data-cart-remove="' + esc(item.slug) + '" aria-label="Remove ' + esc(item.name) + '">Remove</button>' +
         '  </div>' +
         '</article>';
