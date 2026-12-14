@@ -459,6 +459,27 @@ body.te-lock { overflow: hidden; }
 .te-remove:hover { color: #b23a2f; }
 .te-cart-note { margin: 0 0 .25rem; color: var(--muted); font-size: .8rem; }
 .te-cart-quote { width: 100%; }
+
+.te-ship { border: 1px solid var(--border); border-radius: 14px; padding: 1rem; background: #f7fbf9; margin-bottom: .25rem; }
+.te-ship-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
+.te-ship-head strong { font-size: .95rem; color: var(--primary); }
+.te-ship-badge { font-size: .68rem; font-weight: 700; color: #2f6a59; background: #e7f2ed; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+.te-ship-sub { margin: 0 0 .75rem; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+.te-ship-row { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .65rem; }
+.te-ship-label { font-size: .78rem; font-weight: 700; color: var(--text); }
+.te-ship-input { width: 100%; border: 1px solid #cfded8; border-radius: 10px; padding: .7rem .85rem; font: inherit; font-size: .9rem; background: #fff; color: var(--text); }
+.te-ship-input:focus { outline: 2px solid rgba(31, 95, 79, .16); border-color: #7ba89a; }
+.te-ship-check { display: flex; align-items: flex-start; gap: .55rem; font-size: .78rem; color: var(--muted); margin-bottom: .75rem; cursor: pointer; }
+.te-ship-check input { margin-top: .15rem; accent-color: var(--primary); }
+.te-ship-hint, .te-ship-warn, .te-ship-note { margin: 0; font-size: .76rem; line-height: 1.5; }
+.te-ship-hint { color: var(--muted); }
+.te-ship-warn { color: #8a4b12; background: #fff7ec; border: 1px solid #f2dfc2; padding: .65rem .75rem; border-radius: 10px; }
+.te-ship-note { color: var(--muted); margin-top: .65rem; }
+.te-ship-result { border-top: 1px solid var(--border); padding-top: .7rem; display: flex; flex-direction: column; gap: .45rem; }
+.te-ship-line { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; color: var(--muted); }
+.te-ship-line strong { color: var(--text); font-weight: 700; text-align: right; }
+.te-ship-total { margin-top: .2rem; padding-top: .55rem; border-top: 1px dashed #cfe0d9; font-size: .92rem; color: var(--text); }
+.te-ship-total strong { color: var(--primary); font-size: 1.05rem; }
 .te-cart-empty { text-align: center; padding: 3rem 1rem; }
 .te-cart-empty-icon { width: 68px; height: 68px; margin: 0 auto 1rem; display: grid; place-items: center; border-radius: 50%; background: #e8f3f0; color: var(--primary); }
 .te-cart-empty h3 { margin: 0 0 .4rem; }

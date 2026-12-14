@@ -10,23 +10,52 @@
   )).replace(/\/+$/, "");
 
   var CART_KEY = "te_cart_v2";
+  var SHIP_KEY = "te_ship_v1";
   var MAX_QTY = 999;
 
+  // Shipping estimate: US UPS专线-6000 海运快船 (DDP, tax included). Rates RMB/kg.
+  var SHIPPING = {
+    currency: "USD",
+    rmbPerUsd: 7.2, // adjust as needed
+    profitRate: 0.30, // applied to freight only
+    volumetricDivisor: 5000, // cm
+    remoteFeeRmb: 130, // per shipment
+    tiers: [
+      { minKg: 12, maxKg: 44.99, west: 25, central: 26, east: 27 },
+      { minKg: 45, maxKg: 99.99, west: 24, central: 25, east: 26 },
+      { minKg: 100, maxKg: 200.99, west: 22.5, central: 24, east: 25 },
+      { minKg: 201, maxKg: 499.99, west: 18, central: 19, east: 20 },
+      { minKg: 500, maxKg: 999.99, west: 17, central: 18, east: 19 },
+      { minKg: 1000, maxKg: Infinity, west: 18, central: 18, east: 19 }
+    ]
+  };
+
   var CATALOG = {
-    "gulf-toyota-pickup": { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup" },
+    "gulf-toyota-pickup": { name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup", shipping: { pcsPerCarton: 144, grossKg: 20.2, boxCm: [69.5, 48, 46.5] } },
     "diecast-alloy-sedan": { name: "Diecast Alloy Sedan", image: "/images/hero-diecast.svg", scale: "1:18", category: "Car" },
     "diecast-excavator": { name: "Diecast Excavator", image: "/images/construction-series.svg", scale: "1:24", category: "Excavator" },
-    "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle" },
+    "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle", shipping: { pcsPerCarton: 120, grossKg: 30.0, boxCm: [72, 44, 70.5] } },
     "diecast-alloy-tractor": { name: "Diecast Alloy Tractor", image: "/images/sample-tractor.svg", scale: "1:16", category: "Tractor" },
-    "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle" },
-    "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle" },
+    "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", shipping: { pcsPerCarton: 168, grossKg: 22.7, boxCm: [72, 48.5, 56] } },
+    "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", shipping: { pcsPerCarton: 168, grossKg: 23.0, boxCm: [72, 48.5, 56] } },
     "diecast-fighter-aircraft": { name: "Diecast Fighter Aircraft", image: "/images/sample-aircraft.svg", scale: "1:18", category: "Aircraft" }
   };
+
+  function loadShip() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(SHIP_KEY) || "{}") || {};
+      return { zip: String(raw.zip || ""), remote: Boolean(raw.remote) };
+    } catch (err) { return { zip: "", remote: false }; }
+  }
+  function saveShip(ship) {
+    try { localStorage.setItem(SHIP_KEY, JSON.stringify(ship)); } catch (err) {}
+  }
 
   var state = {
     user: null,
     cart: loadGuestCart(),
-    syncing: false
+    syncing: false,
+    ship: loadShip()
   };
 
   var authEl = null;
@@ -96,6 +125,73 @@
       };
     });
   }
+
+  function shippingZone(zip) {
+    var z = String(zip || "").trim();
+    if (!/^d{5}(-d{4})?$/.test(z)) return null;
+    var first = z.charAt(0);
+    if ("789".indexOf(first) !== -1) return "west";
+    if ("456".indexOf(first) !== -1) return "central";
+    if ("0123".indexOf(first) !== -1) return "east";
+    return null;
+  }
+
+  function isRemoteZip(zip) {
+    var z = String(zip || "").trim();
+    if (!/^d{5}/.test(z)) return false;
+    var n = parseInt(z.slice(0, 3), 10);
+    // Non-contiguous / special ranges excluded by channel; treated as not serviceable.
+    if (n >= 6 && n <= 9) return "unsupported"; // 006-009 PR/VI
+    if (n >= 967 && n <= 969) return "unsupported"; // HI/GU
+    if (n >= 995 && n <= 999) return "unsupported"; // AK
+    return false; // remote surcharge flag can be added later; channel note gives 130 RMB/ticket
+  }
+
+  function tierForKg(kg) {
+    var k = Math.max(kg, 12); // channel minimum is 12KG+
+    for (var i = 0; i < SHIPPING.tiers.length; i++) {
+      var t = SHIPPING.tiers[i];
+      if (k >= t.minKg && k <= t.maxKg) return t;
+    }
+    return SHIPPING.tiers[SHIPPING.tiers.length - 1];
+  }
+
+  function calcShipping(items, zip, remote) {
+    var zone = shippingZone(zip);
+    var unsupported = isRemoteZip(zip) === "unsupported";
+    var actualKg = 0;
+    var volumeKg = 0;
+    var cartons = 0;
+    var missing = [];
+    (items || []).forEach(function (item) {
+      var meta = CATALOG[item.slug] || {};
+      var ship = meta.shipping;
+      if (!ship) { missing.push(item.name || item.slug); return; }
+      var c = Math.max(1, parseInt(item.qty, 10) || 1);
+      cartons += c;
+      actualKg += ship.grossKg * c;
+      var box = ship.boxCm || [0,0,0];
+      var vol = (box[0] * box[1] * box[2]) / SHIPPING.volumetricDivisor;
+      volumeKg += vol * c;
+    });
+    var chargeKg = Math.max(actualKg, volumeKg);
+    var result = { zone: zone, unsupported: unsupported, actualKg: actualKg, volumeKg: volumeKg, chargeKg: chargeKg, cartons: cartons, missing: missing };
+    if (!zone || unsupported || chargeKg <= 0 || missing.length) return result;
+    var tier = tierForKg(chargeKg);
+    var rateRmb = tier[zone];
+    var freightRmb = chargeKg * rateRmb;
+    var remoteRmb = remote ? SHIPPING.remoteFeeRmb : 0;
+    var freightWithProfitRmb = (freightRmb + remoteRmb) * (1 + SHIPPING.profitRate);
+    result.rateRmb = rateRmb;
+    result.freightRmb = freightRmb;
+    result.remoteRmb = remoteRmb;
+    result.freightWithProfitUsd = freightWithProfitRmb / SHIPPING.rmbPerUsd;
+    result.perKgUsd = (freightWithProfitRmb / chargeKg) / SHIPPING.rmbPerUsd;
+    return result;
+  }
+
+  function fmtUsd(n) { return "$" + (Math.round(n * 100) / 100).toFixed(2); }
+  function fmtKg(n) { return (Math.round(n * 100) / 100).toFixed(2) + " kg"; }
 
   function productFromElement(el) {
     var slug = el.getAttribute("data-slug") || "";
@@ -443,6 +539,23 @@
         openAuth("login");
       }
     });
+
+    cartEl.addEventListener("input", function (event) {
+      var t = event.target;
+      if (t && t.matches && t.matches("[data-ship-zip]")) {
+        state.ship.zip = t.value.trim();
+        saveShip(state.ship);
+        updateShippingResult();
+      }
+    });
+    cartEl.addEventListener("change", function (event) {
+      var t = event.target;
+      if (t && t.matches && t.matches("[data-ship-remote]")) {
+        state.ship.remote = !!t.checked;
+        saveShip(state.ship);
+        updateShippingResult();
+      }
+    });
   }
 
   function findItem(slug) {
@@ -470,6 +583,62 @@
     var authOpen = authEl && !authEl.hidden;
     var cartOpen = cartEl && !cartEl.hidden;
     if (!authOpen && !cartOpen) document.body.classList.remove("te-lock");
+  }
+
+  function shippingResultHtml() {
+    var ship = state.ship || { zip: "", remote: false };
+    var quote = calcShipping(state.cart, ship.zip, ship.remote);
+    var zone = quote.zone;
+    var html = '';
+    if (quote.missing.length) {
+      html += '<p class="te-ship-warn">Shipping estimate unavailable for: ' + esc(quote.missing.join(", ")) + '. We\'ll confirm freight in your quote.</p>';
+    } else if (!ship.zip) {
+      html += '<p class="te-ship-hint">Enter a US ZIP code to see the estimated freight.</p>';
+    } else if (!zone || quote.unsupported) {
+      html += '<p class="te-ship-warn">This ZIP code is not serviceable by this channel (US mainland 48 states only). Please contact us for options.</p>';
+    } else {
+      var zoneLabel = zone === "west" ? "West (7/8/9)" : zone === "central" ? "Central (4/5/6)" : "East (0/1/2/3)";
+      var minNote = quote.chargeKg < 12 ? '<p class="te-ship-note">Channel minimum is 12 kg; freight is calculated at the 12 kg+ tier.</p>' : '';
+      html += '' +
+        '<div class="te-ship-result">' +
+        '  <div class="te-ship-line"><span>Zone</span><strong>' + zoneLabel + '</strong></div>' +
+        '  <div class="te-ship-line"><span>Cartons</span><strong>' + quote.cartons + '</strong></div>' +
+        '  <div class="te-ship-line"><span>Actual gross weight</span><strong>' + fmtKg(quote.actualKg) + '</strong></div>' +
+        '  <div class="te-ship-line"><span>Volume weight (L×W×H/5000)</span><strong>' + fmtKg(quote.volumeKg) + '</strong></div>' +
+        '  <div class="te-ship-line"><span>Chargeable weight</span><strong>' + fmtKg(quote.chargeKg) + '</strong></div>' +
+        '  <div class="te-ship-line te-ship-total"><span>Estimated freight</span><strong>' + fmtUsd(quote.freightWithProfitUsd) + '</strong></div>' +
+        '</div>' +
+        minNote +
+        '<p class="te-ship-note">Estimate based on ' + fmtKg(quote.chargeKg) + ' chargeable weight (MAX of actual and volume). Final freight is confirmed after address, carton count, and remote-area check.</p>';
+    }
+    return html;
+  }
+
+  function renderShipping() {
+    var box = cartEl ? cartEl.querySelector("[data-ship-box]") : null;
+    if (!box) return;
+    var ship = state.ship || { zip: "", remote: false };
+    var html = '' +
+      '<div class="te-ship">' +
+      '  <div class="te-ship-head">' +
+      '    <strong>Estimate Shipping (USA)</strong>' +
+      '    <span class="te-ship-badge">DDP · Tax included</span>' +
+      '  </div>' +
+      '  <p class="te-ship-sub">UPS ocean express. Enter ZIP code to calculate freight (USD). Profit included; product price quoted separately.</p>' +
+      '  <div class="te-ship-row">' +
+      '    <label class="te-ship-label" for="te-ship-zip">Delivery ZIP code</label>' +
+      '    <input id="te-ship-zip" class="te-ship-input" data-ship-zip type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 90001" value="' + esc(ship.zip) + '" />' +
+      '  </div>' +
+      '  <label class="te-ship-check"><input type="checkbox" data-ship-remote' + (ship.remote ? ' checked' : '') + ' /> <span>Remote area (adds surcharge)</span></label>' +
+      '  <div data-ship-result>' + shippingResultHtml() + '</div>' +
+      '</div>';
+    box.innerHTML = html;
+  }
+
+  function updateShippingResult() {
+    var box = cartEl ? cartEl.querySelector("[data-ship-result]") : null;
+    if (!box) { renderShipping(); return; }
+    box.innerHTML = shippingResultHtml();
   }
 
   function renderCart() {
@@ -519,11 +688,11 @@
     }).join("");
 
     foot.innerHTML = '' +
-      '<p class="te-cart-note">Quantities are pieces. MOQ is 1 carton per item; final pricing is quoted per order.</p>' +
-      (state.user
-        ? '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>Request a Quote for These Items</button>'
-        : '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>Request a Quote for These Items</button>' +
-          '<button class="btn btn-secondary" type="button" data-cart-auth>Sign in to save this cart</button>');
+      '<div data-ship-box></div>' +
+      '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item; final pricing is quoted per order.</p>' +
+      '<button class="btn btn-primary te-cart-quote" type="button" data-cart-quote>Request a Quote for These Items</button>' +
+      (state.user ? '' : '<button class="btn btn-secondary" type="button" data-cart-auth>Sign in to save this cart</button>');
+    renderShipping();
   }
 
   function addToCart(item) {
@@ -546,6 +715,7 @@
 
     renderTopbar();
     renderCart();
+    openCart();
 
     if (state.user) {
       enqueueCart(function () {
@@ -563,7 +733,7 @@
       saveGuestCart(state.cart);
     }
 
-    toast("Added to cart.");
+    toast("Added to cart. Enter ZIP code to estimate freight.");
   }
 
   function updateQty(slug, qty) {
@@ -645,7 +815,7 @@
     var subject = "Cart quotation request - " + state.cart.length + " model" + (state.cart.length === 1 ? "" : "s");
     var lines = state.cart.map(function (item, index) {
       var meta = [item.scale, item.category].filter(Boolean).join(", ");
-      return (index + 1) + ". " + item.name + (meta ? " (" + meta + ")" : "") + " - qty: " + item.qty + " pcs";
+      return (index + 1) + ". " + item.name + (meta ? " (" + meta + ")" : "") + " - qty: " + item.qty + " carton(s)";
     });
 
     var body = [];
@@ -660,7 +830,28 @@
     body.push("Items requested:");
     body = body.concat(lines);
     body.push("");
-    body.push("Please confirm pricing, carton quantities, lead time, and shipping options for these models.");
+
+    var ship = state.ship || { zip: "", remote: false };
+    var quote = calcShipping(state.cart, ship.zip, ship.remote);
+    if (ship.zip) {
+      body.push("Delivery ZIP code: " + ship.zip);
+      body.push("Remote area: " + (ship.remote ? "Yes" : "No"));
+      if (quote.zone && !quote.unsupported && !quote.missing.length) {
+        var zoneLabel = quote.zone === "west" ? "West" : quote.zone === "central" ? "Central" : "East";
+        body.push("Estimated zone: " + zoneLabel);
+        body.push("Actual gross weight: " + fmtKg(quote.actualKg));
+        body.push("Volume weight (L*W*H/5000): " + fmtKg(quote.volumeKg));
+        body.push("Chargeable weight: " + fmtKg(quote.chargeKg));
+        body.push("Estimated freight (DDP, tax included): " + fmtUsd(quote.freightWithProfitUsd));
+      } else if (quote.missing.length) {
+        body.push("Estimated freight: to be confirmed (missing carton data for some items)");
+      } else {
+        body.push("Estimated freight: to be confirmed (ZIP not serviceable by this channel)");
+      }
+      body.push("");
+    }
+
+    body.push("Please confirm product pricing, carton quantities, lead time, and final shipping cost for these models.");
 
     window.location.href = "mailto:thrivingelephant@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
