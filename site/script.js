@@ -51,7 +51,7 @@ const categoryGroupsData = [
 ];
 
 const catalogProducts = [
-  { slug: "gulf-toyota-pickup", name: "1:32 Gulf Toyota Pickup Alloy Pullback Car", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors." },
+  { slug: "gulf-toyota-pickup", name: "1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors. Blue-and-orange racing livery." },
   { slug: "diecast-alloy-sedan", name: "Diecast Alloy Sedan", category: "Car", scale: "1:18", image: "/images/hero-diecast.svg", note: "Opening doors and hood, rubber tires, display-base options." },
   { slug: "diecast-excavator", name: "Diecast Excavator", category: "Excavator", scale: "1:24", image: "/images/construction-series.svg", note: "Working boom and bucket, rotating cab, detailed tracks." },
   { slug: "ducati-pullback-motorcycle", name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", category: "Motorcycle", scale: "1:12", image: "/images/products/ducati-pullback-motorcycle-1.jpg", href: "/products/ducati-pullback-motorcycle.html", note: "Alloy + ABS, pullback forward drive, lights and sound, window box packaging." },
