@@ -61,6 +61,11 @@ const catalogProducts = [
   { slug: "diecast-fighter-aircraft", name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
 ];
 
+// Products imported from the Alibaba seller account (see scripts/import-alibaba-products.js).
+if (Array.isArray(window.TE_ALIBABA_PRODUCTS)) {
+  catalogProducts.push(...window.TE_ALIBABA_PRODUCTS);
+}
+
 const categoryListEl = document.getElementById("category-list");
 const productGridEl = document.getElementById("product-grid");
 const productsTitleEl = document.getElementById("products-title");

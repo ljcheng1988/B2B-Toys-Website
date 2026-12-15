@@ -42,6 +42,13 @@
     "diecast-fighter-aircraft": { name: "Diecast Fighter Aircraft", image: "/images/sample-aircraft.svg", scale: "1:18", category: "Aircraft" }
   };
 
+  // Merge the catalog exported from Alibaba (see scripts/import-alibaba-products.js).
+  if (window.TE_ALIBABA_CATALOG) {
+    Object.keys(window.TE_ALIBABA_CATALOG).forEach(function (slug) {
+      CATALOG[slug] = window.TE_ALIBABA_CATALOG[slug];
+    });
+  }
+
   function loadShip() {
     try {
       var raw = JSON.parse(localStorage.getItem(SHIP_KEY) || "{}") || {};
