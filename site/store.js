@@ -928,9 +928,15 @@
       toast("Some cart items need manual quote. Please use Request a Quote.", "error");
       return;
     }
-    if (!ship.zip || !/^d{5}(-d{4})?$/.test(ship.zip)) {
+    var zipInput = cartEl && cartEl.querySelector('[data-ship-zip]');
+    var zipVal = (ship.zip || (zipInput ? zipInput.value : '') || '').trim();
+    if (zipVal && zipVal !== ship.zip) {
+      state.ship.zip = zipVal;
+      saveShip(state.ship);
+      quote = calcShipping(state.cart, state.ship.zip, state.ship.remote);
+    }
+    if (!zipVal || !/^\d{5}(-\d{4})?$/.test(zipVal)) {
       toast("Please enter a US ZIP code to calculate shipping before checkout.", "error");
-      var zipInput = cartEl && cartEl.querySelector('[data-ship-zip]');
       if (zipInput) zipInput.focus();
       return;
     }

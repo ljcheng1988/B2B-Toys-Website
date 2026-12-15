@@ -558,9 +558,9 @@ body.te-lock { overflow: hidden; }
 .account-cart-row strong { color:var(--primary); white-space:nowrap; }
 
 /* verification code + checkout */
-.te-code-row { display:flex; gap:.65rem; align-items:stretch; }
-.te-code-row input { flex:1; }
-.te-send-code { white-space:nowrap; padding-inline:1rem; }
+.te-code-row { display:flex; gap:.75rem; align-items:stretch; }
+.te-code-row input { flex:1 1 180px; min-width: 140px; font-size: 1rem; letter-spacing: .18em; }
+.te-send-code { white-space:nowrap; padding-inline:1rem; min-width: 132px; }
 .te-code-note { min-height:1.2em; margin:.45rem 0 0; }
 .te-cart-summary { border:1px solid var(--border); border-radius:14px; padding:1rem; background:#fff; display:flex; flex-direction:column; gap:.55rem; }
 .te-sum-line { display:flex; justify-content:space-between; gap:1rem; font-size:.88rem; color:var(--muted); }
