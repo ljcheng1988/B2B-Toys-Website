@@ -579,3 +579,7 @@ body.te-lock { overflow: hidden; }
 .policy-content ul{margin:.4rem 0 1rem 1.2rem}
 .policy-contact{margin-top:2rem;padding:1.2rem 1.25rem;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
 .policy-page .page-hero-small{padding:3.2rem 0 2.2rem}
+.scale-filter{margin-top:.7rem;padding-top:.65rem;border-top:1px solid var(--line)}
+.scale-filter ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scale-link{padding:.35rem .45rem;font-size:.82rem}
+.scale-link .cat-count{min-width:1.2rem;padding:.02rem .3rem}

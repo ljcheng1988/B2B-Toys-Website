@@ -52,11 +52,9 @@ const categoryGroupsData = [
 
 const catalogProducts = [
   { slug: "gulf-toyota-pickup", name: "1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors. Blue-and-orange racing livery." },
-  { slug: "diecast-alloy-sedan", name: "Diecast Alloy Sedan", category: "Car", scale: "1:18", image: "/images/hero-diecast.svg", note: "Opening doors and hood, rubber tires, display-base options." },
   { slug: "ducati-pullback-motorcycle", name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", category: "Motorcycle", scale: "1:12", image: "/images/products/ducati-pullback-motorcycle-1.jpg", href: "/products/ducati-pullback-motorcycle.html", note: "Alloy + ABS, pullback forward drive, lights and sound, window box packaging." },
   { slug: "kawasaki-inertia-motorcycle", name: "1:16 Kawasaki Inertia Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", href: "/products/kawasaki-inertia-motorcycle.html", note: "Alloy + ABS, inertia forward drive, LED lights, 3 colours mixed per carton." },
   { slug: "water-bird-inertia-motorcycle", name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", href: "/products/water-bird-inertia-motorcycle.html", note: "Alloy + ABS, inertia forward drive, LED lights, green / red / blue mixed per carton." },
-  { slug: "diecast-fighter-aircraft", name: "Diecast Fighter Aircraft", category: "Aircraft", scale: "1:18", image: "/images/sample-aircraft.svg", note: "Panel detailing, landing gear, stand-ready packaging." },
 ];
 
 // Products imported from the Alibaba seller account (see scripts/import-alibaba-products.js).
@@ -72,8 +70,23 @@ const catalogCountEl = document.getElementById("category-count");
 const catalogSearchEl = document.getElementById("category-search");
 
 let activeCategory = "All";
+let activeScale = "All";
 
 const countFor = (name) => catalogProducts.filter((p) => p.category === name).length;
+
+const SCALE_ORDER = ["1:64", "1:43", "1:32", "1:24", "1:18", "1:16", "1:14", "1:12", "1:72", "1:60", "1:46", "1:38", "1:36", "1:34", "1:30", "1:16", "1:10", "1:400", "Assorted"];
+const availableScales = () => {
+  const seen = new Set(catalogProducts.map((p) => p.scale).filter(Boolean));
+  return Array.from(seen).sort((a, b) => {
+    const ia = SCALE_ORDER.indexOf(a), ib = SCALE_ORDER.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+};
+const scaleCount = (value) => catalogProducts.filter((p) => p.scale === value).length;
+
 
 const productCard = (p) => {
   const article = document.createElement("article");
@@ -162,6 +175,34 @@ const buildCategoryList = () => {
   allBtn.appendChild(allCount);
   allBtn.addEventListener("click", () => selectCategory("All"));
   if (!term || "all products".includes(term)) categoryListEl.appendChild(allBtn);
+  const scaleFilter = document.createElement("div");
+  scaleFilter.className = "category-list-group scale-filter";
+  const scaleHeading = document.createElement("h3");
+  scaleHeading.textContent = "Scales";
+  scaleFilter.appendChild(scaleHeading);
+  const scaleUl = document.createElement("ul");
+  const scaleOptions = [{ name: "All Scales", value: "All" }].concat(
+    availableScales().map((value) => ({ name: value, value }))
+  );
+  scaleOptions.forEach((opt) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "category-link scale-link" + (activeScale === opt.value ? " active" : "");
+    const label = document.createElement("span");
+    label.textContent = opt.name;
+    const count = document.createElement("span");
+    count.className = "cat-count";
+    count.textContent = opt.value === "All" ? catalogProducts.length : scaleCount(opt.value);
+    btn.appendChild(label);
+    btn.appendChild(count);
+    btn.addEventListener("click", () => selectScale(opt.value));
+    li.appendChild(btn);
+    scaleUl.appendChild(li);
+  });
+  scaleFilter.appendChild(scaleUl);
+  categoryListEl.appendChild(scaleFilter);
+
 
   categoryGroupsData.forEach((group) => {
     const items = group.items.filter((name) => !term || name.toLowerCase().includes(term));
@@ -204,14 +245,15 @@ const buildCategoryList = () => {
 
 const renderProducts = () => {
   if (!productGridEl) return;
-  const list = activeCategory === "All"
-    ? catalogProducts
-    : catalogProducts.filter((p) => p.category === activeCategory);
+  const list = catalogProducts.filter((p) =>
+    (activeCategory === "All" || p.category === activeCategory) &&
+    (activeScale === "All" || p.scale === activeScale)
+  );
 
   productGridEl.innerHTML = "";
   list.forEach((p) => productGridEl.appendChild(productCard(p)));
 
-  if (productsTitleEl) productsTitleEl.textContent = activeCategory === "All" ? "All Products" : activeCategory;
+  if (productsTitleEl) productsTitleEl.textContent = activeScale !== "All" ? (activeScale + " Scale Models") : (activeCategory === "All" ? "All Products" : activeCategory);
   if (catalogCountEl) catalogCountEl.textContent = list.length + (list.length === 1 ? " product" : " products");
 
   if (productsEmptyEl) {
@@ -219,19 +261,34 @@ const renderProducts = () => {
     productsEmptyEl.classList.toggle("hidden", !empty);
     if (empty) {
       const note = productsEmptyEl.querySelector("p");
-      if (note) note.textContent = "No listed products in " + activeCategory + " yet. We can still source this model type - send us your target scale, quantity, and packaging requirements.";
+      if (note) note.textContent = "No listed products in " + (activeScale !== "All" ? activeScale + " scale" : activeCategory) + " yet. We can still source this model type - send us your target scale, quantity, and packaging requirements.";
     }
   }
 };
 
 const selectCategory = (name) => {
   activeCategory = name;
+  activeScale = "All";
   buildCategoryList();
   renderProducts();
   if (window.innerWidth < 900 && productGridEl) {
     productGridEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 };
+
+const selectScale = (scale) => {
+  activeScale = scale;
+  activeCategory = "All";
+  buildCategoryList();
+  renderProducts();
+  if (window.innerWidth < 900 && productGridEl) {
+    productGridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
+
+// Honour ?scale= from the homepage scale cards
+const initialScale = new URLSearchParams(window.location.search).get("scale");
+if (initialScale) activeScale = initialScale;
 
 if (categoryListEl) {
   buildCategoryList();
@@ -244,15 +301,7 @@ document.querySelectorAll(".scale-card").forEach((card) => {
   card.addEventListener("click", () => {
     const scale = card.dataset.scale || "";
     if (!scale) return;
-    if (form && scaleSelect) {
-      setScale(scale);
-      scrollToQuote();
-      const params = new URLSearchParams(window.location.search);
-      params.set("scale", scale);
-      history.replaceState(null, "", `/?${params.toString()}#quote`);
-    } else {
-      window.location.href = `/?scale=${encodeURIComponent(scale)}#quote`;
-    }
+    window.location.href = "/categories.html?scale=" + encodeURIComponent(scale);
   });
 });
 

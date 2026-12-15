@@ -33,11 +33,9 @@
 
   var CATALOG = {
     "gulf-toyota-pickup": { name: "1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)", image: "/images/products/gulf-toyota-pickup-1.jpg", scale: "1:32", category: "Truck / Pickup", unitUsd: 2.33, cartonUsd: 391.44, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 20.2, boxCm: [69.5, 48, 46.5] } },
-    "diecast-alloy-sedan": { name: "Diecast Alloy Sedan", image: "/images/hero-diecast.svg", scale: "1:18", category: "Car" },
     "ducati-pullback-motorcycle": { name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", image: "/images/products/ducati-pullback-motorcycle-1.jpg", scale: "1:12", category: "Motorcycle", unitUsd: 2.54, cartonUsd: 304.80, pcsPerCarton: 120, shipping: { pcsPerCarton: 120, grossKg: 30.0, boxCm: [72, 44, 70.5] } },
     "kawasaki-inertia-motorcycle": { name: "1:16 Kawasaki Inertia Motorcycle with Lights", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", unitUsd: 1.50, cartonUsd: 252.00, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 22.7, boxCm: [72, 48.5, 56] } },
     "water-bird-inertia-motorcycle": { name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", scale: "1:16", category: "Motorcycle", unitUsd: 1.50, cartonUsd: 252.00, pcsPerCarton: 168, shipping: { pcsPerCarton: 168, grossKg: 23.0, boxCm: [72, 48.5, 56] } },
-    "diecast-fighter-aircraft": { name: "Diecast Fighter Aircraft", image: "/images/sample-aircraft.svg", scale: "1:18", category: "Aircraft" }
   };
 
   // Merge the catalog exported from Alibaba (see scripts/import-alibaba-products.js).
