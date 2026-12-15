@@ -773,7 +773,11 @@
           ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
           : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
         var meta = CATALOG[item.slug] || {};
-        var line = (typeof meta.cartonUsd === 'number') ? ('<div class="te-cart-price">' + fmtUsd(meta.cartonUsd * item.qty) + ' <span class="te-cart-meta">(' + fmtUsd(meta.cartonUsd) + '/carton)</span></div>') : '<div class="te-cart-price">Price on quote</div>';
+        var line = (typeof meta.cartonUsd === 'number')
+          ? ('<div class="te-cart-price">' + fmtUsd(meta.cartonUsd * item.qty) + ' <span class="te-cart-meta">(' + fmtUsd(meta.cartonUsd) + '/carton)</span></div>')
+          : (typeof meta.unitUsd === 'number'
+              ? ('<div class="te-cart-price">' + fmtUsd(meta.unitUsd) + ' <span class="te-cart-meta">/ piece · carton price on quote</span></div>')
+              : '<div class="te-cart-price">Price on quote</div>');
 
         return '' +
           '<article class="te-cart-item">' +

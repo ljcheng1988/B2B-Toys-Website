@@ -15,6 +15,8 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const DATA_FILE = path.join(ROOT, "data", "alibaba-die-cast-products.json");
+const TITLES_FILE = path.join(ROOT, "data", "alibaba-title-overrides.json");
+const TITLE_OVERRIDES = JSON.parse(fs.readFileSync(TITLES_FILE, "utf8"));
 const SITE_DIR = path.join(ROOT, "site");
 const IMG_DIR = path.join(SITE_DIR, "images", "products");
 const PRODUCTS_FILE = path.join(SITE_DIR, "alibaba-products.js");
@@ -66,17 +68,17 @@ function scaleFor(p) {
 }
 
 function priceInfo(p) {
+  // List products at the original HIGHEST price from the Alibaba range.
   const raw = String(p.price || "").trim();
   const nums = raw.match(/\d+(?:\.\d+)?/g) || [];
   const fmt = (n) => `$${Number(n).toFixed(2)}`;
-  let label = raw;
-  if (nums.length >= 2) label = `${fmt(nums[0])}-${fmt(nums[1])}`;
-  else if (nums.length === 1) label = fmt(nums[0]);
+  const top = nums.length ? Math.max(...nums.map(Number)) : null;
+  let label = top == null ? raw : fmt(top);
   const unit = raw.match(/\/\s*([A-Za-z]+)/);
-  if (unit) label += ` / ${unit[1]}`;
+  if (unit && top != null) label += ` / ${unit[1]}`;
   return {
     label,
-    minUsd: nums.length ? Number(nums[0]) : null
+    minUsd: top // kept for compatibility; now holds the highest price
   };
 }
 
@@ -138,12 +140,16 @@ async function main() {
   for (const p of raw) {
     const price = priceInfo(p);
     const slug = `alibaba-${p.id}`;
-    const category = categoryFor(p);
+    const id = String(p.id);
+    // Use the curated B2B title when available; never carry the "Waxsam" brand.
+    const subject = String(p.subject || "").replace(/\s+/g, " ").trim();
+    const cleanSubject = subject.replace(/\bwaxsam\b/gi, "").replace(/\s+/g, " ").trim();
+    const category = id === "1600685624876" ? "Motorcycle" : categoryFor(p);
     const scale = scaleFor(p);
     products.push({
       slug,
       id: p.id,
-      name: String(p.subject || "").replace(/\s+/g, " ").trim(),
+      name: TITLE_OVERRIDES[id] || cleanSubject,
       category,
       scale,
       image: "", // filled after download
@@ -157,7 +163,7 @@ async function main() {
       model: p.model || "",
       group: p.group || "",
       status: p.displayStatus === "y" ? "Available" : "On request",
-      alibabaUrl: p.detailUrl || ""
+      alibabaUrl: ""
     });
   }
 
@@ -224,7 +230,7 @@ async function main() {
     <div class="container nav">
       <a class="brand" href="/"><img class="brand-logo" src="/images/logo-mark.png" alt="" /><span>Thriving Elephant</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/">Home</a><a href="/categories.html">Model Categories</a><a href="/#scales">Scales</a><a href="/#showcase">Showcase</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+        <a href="/">Home</a><a href="/categories.html">Model Categories</a><a href="/#scales">Scales</a><a href="/#showcase">Showcase</a><a href="/#about">About</a><a href="/oem-odm.html">OEM/ODM</a><a href="/#contact">Contact</a>
       </nav>
       <a class="btn btn-primary" href="/#quote">Request a Quote</a>
     </div>
@@ -251,7 +257,7 @@ async function main() {
             <a class="btn btn-secondary" id="alibaba-quote" href="/#quote">Request a Quote</a>
             <a class="btn btn-secondary" href="/categories.html">All Models</a>
           </div>
-          <p class="form-note">Prices shown are indicative Alibaba ranges. Add to cart or request a quote for final wholesale pricing, packing, and shipping.</p>
+          <p class="form-note">Prices shown are indicative unit prices. Add to cart or request a quote for final wholesale pricing, packing, and shipping.</p>
         </div>
       </div>
     </section>
@@ -259,7 +265,7 @@ async function main() {
   <footer class="site-footer">
     <div class="container footer-grid">
       <div><h3>Thriving Elephant</h3><p>Factory-direct diecast &amp; alloy toy models for US wholesalers, European importers, and independent retailers.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="/categories.html">Model Categories</a></li><li><a href="/#scales">Scales</a></li><li><a href="/#showcase">Showcase</a></li><li><a href="/#quote">Request a Quote</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="/categories.html">Model Categories</a></li><li><a href="/oem-odm.html">OEM/ODM</a></li><li><a href="/#scales">Scales</a></li><li><a href="/#showcase">Showcase</a></li><li><a href="/#quote">Request a Quote</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:thrivingelephant@gmail.com">thrivingelephant@gmail.com</a></li><li><a href="tel:+16506951997">+1 (650) 695-1997</a></li></ul></div>
     </div>
     <div class="container footer-bottom"><span>&copy; 2026 Thriving Elephant. All rights reserved.</span><span class="footer-policies"><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-of-service.html">Terms of Service</a><a href="/refund-policy.html">Refund Policy</a><a href="/shipping-policy.html">Shipping Policy</a></span></div>
@@ -288,7 +294,7 @@ async function main() {
         ["Model", p.model || "-"],
         ["Scale", p.scale],
         ["Category", p.category],
-        ["Alibaba group", p.group || "-"],
+        ["Series", p.group || "-"],
         ["Indicative price", p.price || "Quote on request"],
         ["MOQ", p.moq ? p.moq + " pcs" : "On request"],
         ["Availability", p.status || "On request"]
