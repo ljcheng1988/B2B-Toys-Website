@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "count": 10,
+  "note": "Certificate metadata from crmweb.alibaba.com/authcenter/cert/filter.json; images extracted from each certificate detail page on i.alibaba.com.",
+  "certificates": [
+    {
+      "certId": "60006715891", "name": "CE", "certNo": "NAP24030319C01E", "expiredDate": "2027-03-25", "description": "Educational toy",
+      "images": ["https://sc02.alicdn.com/kf/Ha6ec07c3e4f14eb09f43c947c0243af16.png", "https://sc02.alicdn.com/kf/He9cfacfd631f44638566f60ee6d4ba3ft.png"]
+    },
+    {
+      "certId": "60007854278", "name": "EN 71", "certNo": "T52410290457XM", "expiredDate": "2029-06-05", "description": "PUZZLE SERIES",
+      "images": ["https://sc02.alicdn.com/kf/H4460edd374c84a23b745a4583612c73fZ.jpg", "https://sc02.alicdn.com/kf/Hedcf468a493748209565d71d564fc92aS.jpg", "https://sc02.alicdn.com/kf/Hc9f96ca185584beca45a1e5eadd65c3cl.jpg", "https://sc02.alicdn.com/kf/H42585baa302e4da5802666176fc981b0L.jpg", "https://sc02.alicdn.com/kf/H01fd7825372d4fe8968dc6254f358a63i.jpg"]
+    },
+    {
+      "certId": "60007849895", "name": "EN 71", "certNo": "T52410290457XM", "expiredDate": "2028-02-22", "description": "PUZZLE SERIES",
+      "images": ["https://sc02.alicdn.com/kf/Hcc67991dcb364c478e4948012446f789n.jpg", "https://sc02.alicdn.com/kf/H8386323534cb46589d78e8cba3b76b1e2.jpg", "https://sc02.alicdn.com/kf/H51900c696844462490dea29a6fa34c17e.jpg", "https://sc02.alicdn.com/kf/Hae0bc602ae2e40c8b2bc9a61e7fcd9f61.jpg", "https://sc02.alicdn.com/kf/Hf3dfa1fe34a741508f4b9d419df6a37d7.jpg"]
+    },
+    {
+      "certId": "60006726666", "name": "RoHS", "certNo": "NAP2407058501EM", "expiredDate": "2027-03-25", "description": "Toy series",
+      "images": ["https://sc02.alicdn.com/kf/H2fb67baf5cb2470a96b3cbb5385cb2ab3.png", "https://sc02.alicdn.com/kf/H95be5256fe1b44d7b85c2df5f0bba812t.png"]
+    },
+    {
+      "certId": "60006751874", "name": "RoHS", "certNo": "NAP24070585C01EM", "expiredDate": "2027-03-25", "description": "Toy series",
+      "images": ["https://sc02.alicdn.com/kf/H0173f7b21e0244a8bb653c28fe4a258cj.png", "https://sc02.alicdn.com/kf/H8d57d04135d641cfbe189d0c94b1de7aR.png"]
+    },
+    {
+      "certId": "60006761404", "name": "RoHS", "certNo": "NAP2407058501EM", "expiredDate": "2027-03-25", "description": "Toys series",
+      "images": ["https://sc02.alicdn.com/kf/H9286df42949e48cbb5df3560ce2933b9M.png", "https://sc02.alicdn.com/kf/Hfe30719283194b178c7021536a9191a9q.png"]
+    },
+    {
+      "certId": "60006725046", "name": "EN 71", "certNo": "NAP2403031901E", "expiredDate": "2027-03-25", "description": "Toy series",
+      "images": ["https://sc02.alicdn.com/kf/H7eed6f0e97f04ae6b5340f9f56767c1dJ.png", "https://sc02.alicdn.com/kf/H255d8bff3b40436589b0b9834049a8f8G.png"]
+    },
+    {
+      "certId": "60006695072", "name": "RoHS", "certNo": "NAP2407058501EM", "expiredDate": "2027-03-05", "description": "Toy series",
+      "images": ["https://sc02.alicdn.com/kf/H4742899c8c194d21be15ae0aea17ce25e.png", "https://sc02.alicdn.com/kf/H9d736d376d604b33a9e7f861e8002f01R.jpg"]
+    },
+    {
+      "certId": "60006725048", "name": "RoHS", "certNo": "YB210312591NW-ROHS-B1", "expiredDate": "2027-03-25", "description": "Table Lamp",
+      "images": ["https://sc02.alicdn.com/kf/Hcfa373fcee824fb6b0085df05d0c9040o.png", "https://sc02.alicdn.com/kf/H68afedfdfb7d4783bcace208cd2d801e0.png"]
+    },
+    {
+      "certId": "60006677422", "name": "EN 71", "certNo": "88240290095R1", "expiredDate": "2027-03-05", "description": "TOY CAR SERIES",
+      "images": ["https://sc02.alicdn.com/kf/H5cce6ce4c2f5418f88c4584c261a236bI.png", "https://sc02.alicdn.com/kf/H8f754af5cbdd4ff68785e322deae7f5dC.png", "https://sc02.alicdn.com/kf/Hfc96893e0e4a4ec286fe8873610db2fcH.jpg"]
+    }
+  ]
+}

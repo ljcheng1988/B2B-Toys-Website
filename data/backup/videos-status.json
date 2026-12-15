@@ -1,0 +1,1255 @@
+{
+  "generatedAt": "2026-12-15T08:47:03.004Z",
+  "status": {
+    "68608999": {
+      "name": "F1.mp4",
+      "status": "downloaded",
+      "bytes": 12817074
+    },
+    "6000340352192": {
+      "name": "视频新产品(手推车).mp4",
+      "status": "downloaded",
+      "bytes": 2271103
+    },
+    "6000348694426": {
+      "name": "WX207136 WX207137.mp4",
+      "status": "downloaded",
+      "bytes": 9566028
+    },
+    "6000340344012": {
+      "name": "视频新品(梳妆台)6566.mp4",
+      "status": "downloaded",
+      "bytes": 1846560
+    },
+    "6000340344253": {
+      "name": "视频新产品(清洁车).mp4",
+      "status": "downloaded",
+      "bytes": 2622672
+    },
+    "6000347102757": {
+      "name": "WX207134 WX207135.mp4",
+      "status": "downloaded",
+      "bytes": 9418424
+    },
+    "6000340334109": {
+      "name": "视频新产品(梳妆台)33.mp4",
+      "status": "downloaded",
+      "bytes": 4519633
+    },
+    "6000340336922": {
+      "name": "视频新产品(书包).mp4",
+      "status": "downloaded",
+      "bytes": 11968395
+    },
+    "6000346012752": {
+      "name": "飞宇FQD61 FQD62 1比64遥控漂移车英文版.mp4",
+      "status": "downloaded",
+      "bytes": 12863088
+    },
+    "6000338982064": {
+      "name": "WX207029.mp4",
+      "status": "downloaded",
+      "bytes": 11929121
+    },
+    "6000338962768": {
+      "name": "WX207003.mp4",
+      "status": "downloaded",
+      "bytes": 9806650
+    },
+    "6000338974286": {
+      "name": "WX207006.mp4",
+      "status": "downloaded",
+      "bytes": 11412977
+    },
+    "6000338968552": {
+      "name": "WX207004.mp4",
+      "status": "downloaded",
+      "bytes": 10795880
+    },
+    "6000338956177": {
+      "name": "WX207002.mp4",
+      "status": "downloaded",
+      "bytes": 9626274
+    },
+    "6000337284491": {
+      "name": "解压包子.mp4",
+      "status": "downloaded",
+      "bytes": 3723315
+    },
+    "6000338954034": {
+      "name": "WX206998.mp4",
+      "status": "downloaded",
+      "bytes": 12496173
+    },
+    "6000338938389": {
+      "name": "WX206994.mp4X",
+      "status": "downloaded",
+      "bytes": 10321778
+    },
+    "6000338938348": {
+      "name": "WX206991.mp4",
+      "status": "downloaded",
+      "bytes": 10174272
+    },
+    "6000338946425": {
+      "name": "WX206996.mp4",
+      "status": "downloaded",
+      "bytes": 12030839
+    },
+    "6000337266486": {
+      "name": "206834",
+      "status": "downloaded",
+      "bytes": 4271322
+    },
+    "6000337264831": {
+      "name": "wx205866",
+      "status": "downloaded",
+      "bytes": 4655333
+    },
+    "6000337108315": {
+      "name": "wx205025/026",
+      "status": "downloaded",
+      "bytes": 6471227
+    },
+    "6000337102723": {
+      "name": "wx205047",
+      "status": "downloaded",
+      "bytes": 5249984
+    },
+    "6000337266756": {
+      "name": "WX206835",
+      "status": "downloaded",
+      "bytes": 12975997
+    },
+    "6000337108239": {
+      "name": "wx205052",
+      "status": "downloaded",
+      "bytes": 7838410
+    },
+    "6000337270303": {
+      "name": "WX203706",
+      "status": "downloaded",
+      "bytes": 13002543
+    },
+    "6000337102205": {
+      "name": "wx205055",
+      "status": "downloaded",
+      "bytes": 6120496
+    },
+    "6000337098418": {
+      "name": "WX205974",
+      "status": "downloaded",
+      "bytes": 4509218
+    },
+    "6000337096666": {
+      "name": "WX205975",
+      "status": "downloaded",
+      "bytes": 6436457
+    },
+    "6000326774590": {
+      "name": "8213.mp4",
+      "status": "downloaded",
+      "bytes": 5657447
+    },
+    "6000326750892": {
+      "name": "LD8336，LD8350.mp4",
+      "status": "downloaded",
+      "bytes": 5324170
+    },
+    "6000326328723": {
+      "name": "20260208_06edc7b1f74bf389_553524928618_398602530652050_publi",
+      "status": "downloaded",
+      "bytes": 4432975
+    },
+    "6000326336029": {
+      "name": "20260209_17df5ef68bc0e129_553674384227_398765665264024_publi",
+      "status": "downloaded",
+      "bytes": 6661607
+    },
+    "6000326334242": {
+      "name": "20260305_0a7169e55da3cbcf_555464113028_408812994465632_publi",
+      "status": "downloaded",
+      "bytes": 6751365
+    },
+    "6000326328506": {
+      "name": "20260208_2c69d9c858c3f6d4_553416057463_401974082974027_publi",
+      "status": "downloaded",
+      "bytes": 4504303
+    },
+    "6000326332187": {
+      "name": "20260208_2b470f40ecba7550_553365422215_401190178452975_publi",
+      "status": "downloaded",
+      "bytes": 4661504
+    },
+    "6000326326384": {
+      "name": "20260208_6eb4b94277fe9167_553314386109_401732164831332_publi",
+      "status": "downloaded",
+      "bytes": 6878018
+    },
+    "6000326326055": {
+      "name": "20260226_e7f298bf7a78cb3a_554369991019_404067972922487_publi",
+      "status": "downloaded",
+      "bytes": 5915598
+    },
+    "6000326324272": {
+      "name": "20260306_46f0bdd15e9c98bb_555372551510_407342388526212_publi",
+      "status": "downloaded",
+      "bytes": 6081219
+    },
+    "6000326324386": {
+      "name": "20260209_3470baabd195f1bc_553646104024_398649581175278_publi",
+      "status": "downloaded",
+      "bytes": 8819052
+    },
+    "6000326322974": {
+      "name": "20260208_0c54129955daeda7_553530232794_400985297490640_publi",
+      "status": "downloaded",
+      "bytes": 10849778
+    },
+    "6000325392536": {
+      "name": "20250303_3b94188b942d7e9d_509813010659_241955593197751_publi",
+      "status": "downloaded",
+      "bytes": 5267977
+    },
+    "6000325394324": {
+      "name": "20250303_0c6fba32272ada7f_509816438586_244361364547911_publi",
+      "status": "downloaded",
+      "bytes": 3979047
+    },
+    "6000325390952": {
+      "name": "20250521_f7fb0532a68e90a4_519913693637_276606005883240_publi",
+      "status": "downloaded",
+      "bytes": 7943017
+    },
+    "6000325384625": {
+      "name": "20250320_0fd9cc43dcfaf0d5_512334189523_250998170064994_publi",
+      "status": "downloaded",
+      "bytes": 5188239
+    },
+    "6000325380342": {
+      "name": "8863魔法画笔和印章 logo.mp4",
+      "status": "downloaded",
+      "bytes": 6509288
+    },
+    "6000325162094": {
+      "name": "56.MOV",
+      "status": "downloaded",
+      "bytes": 6689059
+    },
+    "6000325164598": {
+      "name": "54.MOV",
+      "status": "downloaded",
+      "bytes": 6526437
+    },
+    "6000325152411": {
+      "name": "20251025_4aefde09a5b1685f_539245767623_346224291312487_publi",
+      "status": "downloaded",
+      "bytes": 7849074
+    },
+    "6000324440796": {
+      "name": "QQ视频20251029170748.mp4",
+      "status": "downloaded",
+      "bytes": 6719599
+    },
+    "6000324282555": {
+      "name": "大巴士视频.mp4",
+      "status": "downloaded",
+      "bytes": 3581949
+    },
+    "6000324454851": {
+      "name": "533290335323.mp4",
+      "status": "downloaded",
+      "bytes": 6419783
+    },
+    "6000324904599": {
+      "name": "55AB.MOV",
+      "status": "downloaded",
+      "bytes": 8432737
+    },
+    "6000322992045": {
+      "name": "20240607_12a7dca96c6d6bb9_466620811597_129021894812363_publi",
+      "status": "downloaded",
+      "bytes": 3979740
+    },
+    "6000280266672": {
+      "name": "20240530_20640432d7b8ec82_465136962188_125527356704317_publi",
+      "status": "downloaded",
+      "bytes": 4766041
+    },
+    "6000322954475": {
+      "name": "20240315_671b855b027a0ad4_453542050967_100128904412128_publi",
+      "status": "downloaded",
+      "bytes": 5389034
+    },
+    "6000280200400": {
+      "name": "20231116_4a186f6c935c7e6d_437908342709_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3854571
+    },
+    "6000322952768": {
+      "name": "20250318_c8d605d0de9823a1_512225794429_249057736115256_publi",
+      "status": "downloaded",
+      "bytes": 7647341
+    },
+    "6000322926678": {
+      "name": "Waxsam Toys Workshop and Production",
+      "status": "downloaded",
+      "bytes": 9067199
+    },
+    "6000279938405": {
+      "name": "20240927_a4b865a9f70686cb_484008597369_175062584432229_publi",
+      "status": "downloaded",
+      "bytes": 5761727
+    },
+    "6000279160835": {
+      "name": "279a9d8d56f13a8765c1b5e2a45f23d1.mp4",
+      "status": "downloaded",
+      "bytes": 4240762
+    },
+    "6000279784419": {
+      "name": "20240925_5c1a4d2c4fcaba04_483652369558_173181415205478_publi",
+      "status": "downloaded",
+      "bytes": 4802900
+    },
+    "6000279158628": {
+      "name": "20240823_c53c7347c21b7631_478086089248_158254068582974_publi",
+      "status": "downloaded",
+      "bytes": 3774489
+    },
+    "6000279152379": {
+      "name": "89e30e380f59a3fefaf5f9d3146d3bf2.mp4",
+      "status": "downloaded",
+      "bytes": 3272104
+    },
+    "6000275774597": {
+      "name": "20240809_678b4d8ee6a07e9f_476115138136_153536896174640_publi",
+      "status": "downloaded",
+      "bytes": 4738067
+    },
+    "480892401040": {
+      "name": "20240813_5fb88bc9b5b16caa_476788742309_155668082645141_publi",
+      "status": "downloaded",
+      "bytes": 5467622
+    },
+    "480516778008": {
+      "name": "20240814_f43e831da3826618_476662845925_155596898345086_publi",
+      "status": "downloaded",
+      "bytes": 3689538
+    },
+    "479872594148": {
+      "name": "20240426_66063e5ca1fce207_459461680322_113617739134380_publi",
+      "status": "downloaded",
+      "bytes": 3795087
+    },
+    "477604241561": {
+      "name": "20240416_324dbbf04df1bc15_458327394430_109861505771028_publi",
+      "status": "downloaded",
+      "bytes": 4169988
+    },
+    "476399888081": {
+      "name": "20240416_324dbbf04df1bc15_458327394430_109861505771028_publi",
+      "status": "downloaded",
+      "bytes": 4169988
+    },
+    "476777030474": {
+      "name": "20240420_0ea57b98a8a12e0a_458697873308_111348307830316_publi",
+      "status": "downloaded",
+      "bytes": 3214652
+    },
+    "476500069384": {
+      "name": "20240426_edd9fd65cbe1f552_459459300539_113501184538184_publi",
+      "status": "downloaded",
+      "bytes": 3388313
+    },
+    "476839411009": {
+      "name": "20240510_2b7da46746cbbd56_461723593053_119095771521016_publi",
+      "status": "downloaded",
+      "bytes": 3738455
+    },
+    "466842670862": {
+      "name": "20240322_7bcdf367bccc0574_454519578370_102095146442144_publi",
+      "status": "downloaded",
+      "bytes": 2028620
+    },
+    "476167194808": {
+      "name": "20240326_2c17c89f44250882_455367367082_103526097003158_publi",
+      "status": "downloaded",
+      "bytes": 4022465
+    },
+    "466457260090": {
+      "name": "20240322_9ef0a302a8595f9d_454716207728_102097546333981_publi",
+      "status": "downloaded",
+      "bytes": 3489107
+    },
+    "475724173870": {
+      "name": "20240717_3a6ef9321adf4d36_472744934700_143961184746245_publi",
+      "status": "downloaded",
+      "bytes": 4857420
+    },
+    "475966122062": {
+      "name": "20240718_9060697d82315db5_472659189653_145176902914557_publi",
+      "status": "downloaded",
+      "bytes": 5098566
+    },
+    "466409744571": {
+      "name": "20240323_1e92ec6a51782927_454669262059_101791180238172_publi",
+      "status": "downloaded",
+      "bytes": 3292321
+    },
+    "466591517510": {
+      "name": "20240311_cf3cde380c270557_452974238317_98964103994665_publis",
+      "status": "downloaded",
+      "bytes": 3970680
+    },
+    "466803402346": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 4920967
+    },
+    "461756731746": {
+      "name": "20240223_a9d1dc588ff04161_450615570524_94480803031772_publis",
+      "status": "downloaded",
+      "bytes": 3425459
+    },
+    "460479832025": {
+      "name": "20240301_210e1a910e38b964_451228545278_96083780450389_publis",
+      "status": "downloaded",
+      "bytes": 3204198
+    },
+    "460449712648": {
+      "name": "20240225_3dee95b5f9d4b573_450899862191_94842582782050_publis",
+      "status": "downloaded",
+      "bytes": 3460477
+    },
+    "466347395009": {
+      "name": "20240312_6b508b27b1c59052_452836593121_99475523425269_publis",
+      "status": "downloaded",
+      "bytes": 5253915
+    },
+    "452031728355": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 4091393
+    },
+    "452277289286": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 5596032
+    },
+    "451250030924": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 6036458
+    },
+    "451342491376": {
+      "name": "WX201631.mp4",
+      "status": "downloaded",
+      "bytes": 5506199
+    },
+    "451745751349": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 6405863
+    },
+    "450489485877": {
+      "name": "NR865~2.mp4",
+      "status": "downloaded",
+      "bytes": 1302599
+    },
+    "450264832489": {
+      "name": "NR8610-13A.mp4",
+      "status": "downloaded",
+      "bytes": 1399417
+    },
+    "450596540893": {
+      "name": "WX201629.mp4",
+      "status": "downloaded",
+      "bytes": 6225411
+    },
+    "433976743643": {
+      "name": "20230901_2323687005ff495b_425564981070_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 2672567
+    },
+    "426594247249": {
+      "name": "20230616_a2f18f092670612b_415081129641_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3402021
+    },
+    "433866698311": {
+      "name": "20230713_bb85b4b8fe9f552d_418762337277_mp4_264_hd_aliyun.mp4",
+      "status": "downloaded",
+      "bytes": 4442854
+    },
+    "433076824932": {
+      "name": "20230811_3fa40c1bbbbf8762_423248055583_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3438667
+    },
+    "425940217027": {
+      "name": "hB4h26PWHIjUi5Ehoqy_315742482553_mp4_264_hd.mp4",
+      "status": "downloaded",
+      "bytes": 2363529
+    },
+    "425774782873": {
+      "name": "2767774C-0.mp4",
+      "status": "downloaded",
+      "bytes": 1630799
+    },
+    "424889428179": {
+      "name": "0830.mp4",
+      "status": "downloaded",
+      "bytes": 4249039
+    },
+    "425749846205": {
+      "name": "1OBDmxW65TIwnrjfziJ_331327997626_mp4_264_hd.mp4",
+      "status": "downloaded",
+      "bytes": 2836079
+    },
+    "424888876854": {
+      "name": "20230816_b7f8e01b10b3fe6a_422931728177_mp4_264_ld_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3151595
+    },
+    "425338168548": {
+      "name": "7e42cVfxVooItFZ.mp4",
+      "status": "downloaded",
+      "bytes": 7037032
+    },
+    "424348672177": {
+      "name": "fZiY6tHr3haL6hebRwl__ld.mp4",
+      "status": "downloaded",
+      "bytes": 2168123
+    },
+    "422786700153": {
+      "name": "20230303.mp4",
+      "status": "downloaded",
+      "bytes": 3951431
+    },
+    "425771147031": {
+      "name": "20230306_f1eb71cd6a6c18d4_400927759287_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 6323656
+    },
+    "423676663372": {
+      "name": "20230303_fa4f9a456c1fdf1a_400439907540_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 4753981
+    },
+    "423333312679": {
+      "name": "20230523.mp4",
+      "status": "downloaded",
+      "bytes": 7342260
+    },
+    "423628423055": {
+      "name": "PeJbBzBri2CokamFA6p_284845978163_hd_hq.mp4",
+      "status": "downloaded",
+      "bytes": 2372738
+    },
+    "422775866620": {
+      "name": "2305904C-0.mp4",
+      "status": "downloaded",
+      "bytes": 1173602
+    },
+    "422653488546": {
+      "name": "WX201011.mp4",
+      "status": "downloaded",
+      "bytes": 7088319
+    },
+    "423109395561": {
+      "name": "20230810.mp4",
+      "status": "downloaded",
+      "bytes": 5398063
+    },
+    "422288385841": {
+      "name": "20230324_db1975d984bab9f6_402709329215_mp4_264_hd_taobao(1).",
+      "status": "downloaded",
+      "bytes": 5218981
+    },
+    "424058558561": {
+      "name": "20220810_499211013ba18d9f_372479550653_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 12361718
+    },
+    "421393988863": {
+      "name": "20230611_de430a085d6452bb_414319229601_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3553830
+    },
+    "420451193915": {
+      "name": "11338076A(1)-1.mp4",
+      "status": "downloaded",
+      "bytes": 1356475
+    },
+    "420839585757": {
+      "name": "20230403_122c5178e796e66d_403692092519_mp4_264_hd_taobao-1.m",
+      "status": "downloaded",
+      "bytes": 4353503
+    },
+    "421689836882": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 9381361
+    },
+    "422568981170": {
+      "name": "20230811.mp4",
+      "status": "downloaded",
+      "bytes": 15384335
+    },
+    "421473427940": {
+      "name": "WX200902.mp4",
+      "status": "downloaded",
+      "bytes": 6074832
+    },
+    "420492863455": {
+      "name": "13005594C-0-1.mp4",
+      "status": "downloaded",
+      "bytes": 1028023
+    },
+    "420326426528": {
+      "name": "48ACDE3406108F4CB90602B34A47B03B~1.mp4",
+      "status": "downloaded",
+      "bytes": 4114402
+    },
+    "420156386590": {
+      "name": "2863569C-0.mp4",
+      "status": "downloaded",
+      "bytes": 2497357
+    },
+    "419474900353": {
+      "name": "3038906C-0.mp4",
+      "status": "downloaded",
+      "bytes": 5815329
+    },
+    "420162826117": {
+      "name": "13005651C-0-1.mp4",
+      "status": "downloaded",
+      "bytes": 2344315
+    },
+    "419888895164": {
+      "name": "WX200874.mp4",
+      "status": "downloaded",
+      "bytes": 4533934
+    },
+    "419359500729": {
+      "name": "2919881C-0.mp4",
+      "status": "downloaded",
+      "bytes": 5538559
+    },
+    "419885919163": {
+      "name": "旅行箱演示视频.mp4",
+      "status": "downloaded",
+      "bytes": 2756309
+    },
+    "418011385238": {
+      "name": "20221216_898676967e7f6fa9_391911575374_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 1924092
+    },
+    "419191535557": {
+      "name": "2102013C-0.mp4",
+      "status": "downloaded",
+      "bytes": 2519915
+    },
+    "418708532858": {
+      "name": "3472925C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3705499
+    },
+    "419558474888": {
+      "name": "WX200864.mp4",
+      "status": "downloaded",
+      "bytes": 5596089
+    },
+    "417986245168": {
+      "name": "3231802C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3804927
+    },
+    "418718220340": {
+      "name": "WX200126.mp4",
+      "status": "downloaded",
+      "bytes": 12589530
+    },
+    "416986734690": {
+      "name": "WX200812-1.mp4",
+      "status": "downloaded",
+      "bytes": 8606413
+    },
+    "417729235206": {
+      "name": "WX200817(1).mp4",
+      "status": "downloaded",
+      "bytes": 10916017
+    },
+    "411736804779": {
+      "name": "2.mp4",
+      "status": "downloaded",
+      "bytes": 7995792
+    },
+    "405980438046": {
+      "name": "920A视频.mp4",
+      "status": "downloaded",
+      "bytes": 2138229
+    },
+    "411705916629": {
+      "name": "1).mp4",
+      "status": "downloaded",
+      "bytes": 9432053
+    },
+    "405706646517": {
+      "name": "魔尺视频.mp4",
+      "status": "downloaded",
+      "bytes": 3051860
+    },
+    "402992616253": {
+      "name": "奥兴英文去logoHD.mp4",
+      "status": "downloaded",
+      "bytes": 2350317
+    },
+    "401828770851": {
+      "name": "WeChat_20230315144022.mp4",
+      "status": "downloaded",
+      "bytes": 3511121
+    },
+    "404589657391": {
+      "name": "1.mp4",
+      "status": "downloaded",
+      "bytes": 7272904
+    },
+    "404617144913": {
+      "name": "88653动物拼图视频.mp4",
+      "status": "downloaded",
+      "bytes": 7147478
+    },
+    "398462177897": {
+      "name": "20221110_26aca7f68ed47595_385282864266_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 3234116
+    },
+    "404158548338": {
+      "name": "64AF51B689A6A9FD1DEDE0458F3A081D.mp4",
+      "status": "downloaded",
+      "bytes": 9902447
+    },
+    "396687545624": {
+      "name": "3115833A-1.mp4",
+      "status": "downloaded",
+      "bytes": 2927419
+    },
+    "398678330448": {
+      "name": "Q1299合金咖啡车视频 00_00_00-00_00_43.mp4",
+      "status": "downloaded",
+      "bytes": 5707273
+    },
+    "396285713475": {
+      "name": "3115834A-1.mp4",
+      "status": "downloaded",
+      "bytes": 3084547
+    },
+    "396981367091": {
+      "name": "3115835A-1.mp4",
+      "status": "downloaded",
+      "bytes": 3532103
+    },
+    "397837080899": {
+      "name": "Q1208三角龙视频 00_00_00-00_00_28.mp4",
+      "status": "downloaded",
+      "bytes": 8928441
+    },
+    "396751295793": {
+      "name": "C视频 需要裁42 00_00_00-00_00_42.mp4",
+      "status": "downloaded",
+      "bytes": 3859749
+    },
+    "395932989648": {
+      "name": "需要截短 00_00_00-00_00_44.mp4",
+      "status": "downloaded",
+      "bytes": 4849776
+    },
+    "396734027914": {
+      "name": "产品视频.mp4",
+      "status": "downloaded",
+      "bytes": 4807586
+    },
+    "396244186824": {
+      "name": "产品视频.mp4",
+      "status": "downloaded",
+      "bytes": 3480221
+    },
+    "396629751240": {
+      "name": "丁玉忠的.mp4",
+      "status": "downloaded",
+      "bytes": 1643060
+    },
+    "395798433378": {
+      "name": "产品视频1.mp4",
+      "status": "downloaded",
+      "bytes": 3555178
+    },
+    "395810317868": {
+      "name": "产品视频1 00_00_00-00_00_44.mp4",
+      "status": "downloaded",
+      "bytes": 3144847
+    },
+    "392504317132": {
+      "name": "96200A.mp4",
+      "status": "downloaded",
+      "bytes": 2604394
+    },
+    "392514657863": {
+      "name": "96201A.mp4",
+      "status": "downloaded",
+      "bytes": 3191628
+    },
+    "392774186028": {
+      "name": "96103A.mp4",
+      "status": "downloaded",
+      "bytes": 2601321
+    },
+    "393308167276": {
+      "name": "96106A.mp4",
+      "status": "downloaded",
+      "bytes": 5772804
+    },
+    "392472733878": {
+      "name": "LD22.mp4",
+      "status": "downloaded",
+      "bytes": 6255026
+    },
+    "393213967443": {
+      "name": "96105A.mp4",
+      "status": "downloaded",
+      "bytes": 4994358
+    },
+    "392772554745": {
+      "name": "18AB.mp4",
+      "status": "downloaded",
+      "bytes": 4163889
+    },
+    "391819056175": {
+      "name": "96102A.mp4",
+      "status": "downloaded",
+      "bytes": 2610307
+    },
+    "392799450790": {
+      "name": "LD17 00_00_00-00_00_44.mp4",
+      "status": "downloaded",
+      "bytes": 4927751
+    },
+    "391802644013": {
+      "name": "96101A.mp4",
+      "status": "downloaded",
+      "bytes": 3102017
+    },
+    "392264993180": {
+      "name": "10D.mp4",
+      "status": "downloaded",
+      "bytes": 3566139
+    },
+    "392596338677": {
+      "name": "格式工厂混流 10C 00+10C 00.mp4",
+      "status": "downloaded",
+      "bytes": 4530001
+    },
+    "391617756355": {
+      "name": "96013A.mp4",
+      "status": "downloaded",
+      "bytes": 2564786
+    },
+    "392082213818": {
+      "name": "09B.mp4",
+      "status": "downloaded",
+      "bytes": 4325455
+    },
+    "392073289814": {
+      "name": "96010A.mp4",
+      "status": "downloaded",
+      "bytes": 1210433
+    },
+    "391683044788": {
+      "name": "96016A.mp4",
+      "status": "downloaded",
+      "bytes": 5763447
+    },
+    "392477762433": {
+      "name": "96005A.mp4",
+      "status": "downloaded",
+      "bytes": 3419295
+    },
+    "391875953416": {
+      "name": "96003A.mp4",
+      "status": "downloaded",
+      "bytes": 2512544
+    },
+    "391340416604": {
+      "name": "96002A.mp4",
+      "status": "downloaded",
+      "bytes": 2131821
+    },
+    "392138946820": {
+      "name": "WX071324.mp4",
+      "status": "downloaded",
+      "bytes": 1911796
+    },
+    "389877222553": {
+      "name": "2850059C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3257303
+    },
+    "390110686025": {
+      "name": "12464115A.mp4",
+      "status": "downloaded",
+      "bytes": 4273105
+    },
+    "390008606651": {
+      "name": "12464104A.mp4",
+      "status": "downloaded",
+      "bytes": 7907052
+    },
+    "390144978511": {
+      "name": "12464108A.mp4",
+      "status": "downloaded",
+      "bytes": 8322539
+    },
+    "392502402025": {
+      "name": "09A.mp4",
+      "status": "downloaded",
+      "bytes": 3974024
+    },
+    "388893869014": {
+      "name": "积木-英文视频-无LOGO.mp4",
+      "status": "downloaded",
+      "bytes": 5490992
+    },
+    "388383276714": {
+      "name": "解压球-英文视频-无LOGO-40S.MP4",
+      "status": "downloaded",
+      "bytes": 6630479
+    },
+    "389841358434": {
+      "name": "777-10A.mp4",
+      "status": "downloaded",
+      "bytes": 10571648
+    },
+    "388267020043": {
+      "name": "电动拆装太空运输机-英文-不带logo.mp4",
+      "status": "downloaded",
+      "bytes": 4304243
+    },
+    "388279336902": {
+      "name": "七星瓢虫-英文视频-无LOGO.MP4",
+      "status": "downloaded",
+      "bytes": 6458371
+    },
+    "387707812310": {
+      "name": "石膏彩绘.mp4",
+      "status": "downloaded",
+      "bytes": 4656004
+    },
+    "386809148516": {
+      "name": "2898060C-0 00_00_00-00_00_30.mp4",
+      "status": "downloaded",
+      "bytes": 2929288
+    },
+    "386581521808": {
+      "name": "极速回力轨道车视频.mp4",
+      "status": "downloaded",
+      "bytes": 3449882
+    },
+    "387707556242": {
+      "name": "石膏(英文）.mp4",
+      "status": "downloaded",
+      "bytes": 5572525
+    },
+    "386475907287": {
+      "name": "足球台游戏.mp4",
+      "status": "downloaded",
+      "bytes": 4364311
+    },
+    "383062414425": {
+      "name": "22762136C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3742704
+    },
+    "383885582071": {
+      "name": "航天火箭.mp4",
+      "status": "downloaded",
+      "bytes": 7146692
+    },
+    "382938543458": {
+      "name": "757-1.mp4",
+      "status": "downloaded",
+      "bytes": 4963614
+    },
+    "387467594300": {
+      "name": "M1236杜卡迪摩托车完整版视频 00_00_00-00_00_34.mp4",
+      "status": "downloaded",
+      "bytes": 10680926
+    },
+    "382508319286": {
+      "name": "18810057C-3.mp4",
+      "status": "downloaded",
+      "bytes": 1819877
+    },
+    "381590861441": {
+      "name": "2098758C-0-2.mp4",
+      "status": "downloaded",
+      "bytes": 2408868
+    },
+    "381991833740": {
+      "name": "彩画星球.mp4",
+      "status": "downloaded",
+      "bytes": 7180706
+    },
+    "381589589068": {
+      "name": "2098761C-0-1.mp4",
+      "status": "downloaded",
+      "bytes": 3078832
+    },
+    "382438262664": {
+      "name": "SD555彩画星球.mp4",
+      "status": "downloaded",
+      "bytes": 7439567
+    },
+    "381095288508": {
+      "name": "2101782C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3197513
+    },
+    "379196256743": {
+      "name": "q0hsiVr9Gc5m2P4tKot_260123492207_sd_hq.mp4",
+      "status": "downloaded",
+      "bytes": 2383917
+    },
+    "380960409062": {
+      "name": "20220907_2a34768e7114c7d4_376373394541_mp4_264_hd_taobao.mp4",
+      "status": "downloaded",
+      "bytes": 4495354
+    },
+    "381997333047": {
+      "name": "石膏彩绘.mp4",
+      "status": "downloaded",
+      "bytes": 11563042
+    },
+    "379847315490": {
+      "name": "G0KS4QUM9yorrRTMzMH_272570238387_ld_hq.mp4",
+      "status": "downloaded",
+      "bytes": 4034852
+    },
+    "377432133685": {
+      "name": "POaeXcRZRIjb5XoSuET__sd.mp4",
+      "status": "downloaded",
+      "bytes": 1948164
+    },
+    "379576539850": {
+      "name": "2225076C-0.mp4",
+      "status": "downloaded",
+      "bytes": 4669296
+    },
+    "377520572630": {
+      "name": "2805102C-0.mp4",
+      "status": "downloaded",
+      "bytes": 3597281
+    },
+    "379520082051": {
+      "name": "电动艇.mp4",
+      "status": "downloaded",
+      "bytes": 8265030
+    },
+    "376628966173": {
+      "name": "拖头英文视频.mp4",
+      "status": "downloaded",
+      "bytes": 4283376
+    },
+    "367661790495": {
+      "name": "1 00_00_06-00_00_13.mp4",
+      "status": "downloaded",
+      "bytes": 1017750
+    },
+    "370148997464": {
+      "name": "DTQffEYNByczu4cjVvW_303463406028_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 5725766
+    },
+    "367944358167": {
+      "name": "9IYmdlhwWtaysi8ZCDl_271061603493_hd_hq 00_00_00-00_00_45.mp4",
+      "status": "downloaded",
+      "bytes": 7072901
+    },
+    "368333511452": {
+      "name": "9IYmdlhwWtaysi8ZCDl_271061603493_hd_hq.mp4",
+      "status": "downloaded",
+      "bytes": 7006432
+    },
+    "367091703435": {
+      "name": "kVllnHDgUvN9zVX5ilB__hd.mp4",
+      "status": "downloaded",
+      "bytes": 931264
+    },
+    "376906709385": {
+      "name": "vCTCkeVAAAHrWinxCHJ_301618742779_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 8435703
+    },
+    "360433706895": {
+      "name": "6ufwMq0u9cJ53F73hGC@@hd.mp4",
+      "status": "downloaded",
+      "bytes": 2438464
+    },
+    "353641273153": {
+      "name": "2792611C-0.mp4",
+      "status": "downloaded",
+      "bytes": 1352099
+    },
+    "360660476728": {
+      "name": "RgWcMiUBDTHbVbi4tUd_306487805233_mp4_264_hd.mp4",
+      "status": "downloaded",
+      "bytes": 4691184
+    },
+    "359669036829": {
+      "name": "筑路迷宫.mp4",
+      "status": "downloaded",
+      "bytes": 4197160
+    },
+    "365757619233": {
+      "name": "86B35F0C54715A827F907EC86C65DB1A.mp4",
+      "status": "downloaded",
+      "bytes": 4851910
+    },
+    "353656579848": {
+      "name": "n8p3nTcV0nZ8uva2b28_319392272452_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 3578821
+    },
+    "352745353384": {
+      "name": "SnnpCMKFKWdqNOL09KS_335601864387_mp4_264_hd.taobao.mp4",
+      "status": "downloaded",
+      "bytes": 5613326
+    },
+    "351661501749": {
+      "name": "KnA1uy6M7q7iFHdw5sm_337140583749_mp4_264_hd.aliyun 00_00_00-",
+      "status": "downloaded",
+      "bytes": 2122449
+    },
+    "351774355335": {
+      "name": "wfcJn5vjkK4P3MpuzEn_278306860452_ld_hq.mp4",
+      "status": "downloaded",
+      "bytes": 1272732
+    },
+    "352680707904": {
+      "name": "Xgby0QQHrWhq2DFKKV7_336735094463_mp4_264_sd.aliyun.mp4",
+      "status": "downloaded",
+      "bytes": 6776699
+    },
+    "352416779827": {
+      "name": "ZaAu9S22Vg9oLtGOeai_310899154198_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 4068432
+    },
+    "352602551440": {
+      "name": "Xgby0QQHrWhq2DFKKV7_336735094463_mp4_264_sd.aliyun.mp4",
+      "status": "downloaded",
+      "bytes": 6319604
+    },
+    "352573271225": {
+      "name": "KhjKjzDmfySyINlL9bJ_350845504712_mp4_264_sd_unlimit_taobao.m",
+      "status": "downloaded",
+      "bytes": 4919520
+    },
+    "350928406777": {
+      "name": "526eab82f139619da3939f7b47d7f447.mp4",
+      "status": "downloaded",
+      "bytes": 1954007
+    },
+    "349836158598": {
+      "name": "soft bullet toy gun",
+      "status": "downloaded",
+      "bytes": 1534735
+    },
+    "350209096254": {
+      "name": "p9dC7SF98uFSkZJilaE_328885282810_mp4_264_hd.mp4",
+      "status": "downloaded",
+      "bytes": 3541539
+    },
+    "350076964529": {
+      "name": "Ta8GbTTsGxmjgc0hGs4_300058647357_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 5298137
+    },
+    "350579911026": {
+      "name": "X4IPa5TEqDO54an3nkJ_328407394421_mp4_264_sd.mp4",
+      "status": "downloaded",
+      "bytes": 1891649
+    },
+    "349807718269": {
+      "name": "diecast motorcycle",
+      "status": "downloaded",
+      "bytes": 6525679
+    },
+    "349717999607": {
+      "name": "Drawing Art Paint Brush",
+      "status": "downloaded",
+      "bytes": 5020631
+    },
+    "349806542650": {
+      "name": "M1233拿铁摩托车 00_00_00-00_00_46.mp4",
+      "status": "downloaded",
+      "bytes": 6676863
+    },
+    "342177936334": {
+      "name": "ljLt5AcnL01rbQiWciX__hd.mp4",
+      "status": "downloaded",
+      "bytes": 3377271
+    },
+    "333505921827": {
+      "name": "厨房套装",
+      "status": "downloaded",
+      "bytes": 2947646
+    },
+    "272044421096": {
+      "name": "Soft gun",
+      "status": "downloaded",
+      "bytes": 2142176
+    },
+    "348319561749": {
+      "name": "alarm clock",
+      "status": "downloaded",
+      "bytes": 10240862
+    },
+    "347810864360": {
+      "name": "diecast car",
+      "status": "downloaded",
+      "bytes": 9868528
+    },
+    "265940788637": {
+      "name": "5A-450 视频.mp4",
+      "status": "downloaded",
+      "bytes": 3866793
+    },
+    "270311748159": {
+      "name": "Diecast Motorcycle Toy",
+      "status": "downloaded",
+      "bytes": 5702281
+    },
+    "270947027747": {
+      "name": "Diecast Motorcycle",
+      "status": "downloaded",
+      "bytes": 6409172
+    },
+    "222236201387": {
+      "name": "手偶.mp4",
+      "status": "downloaded",
+      "bytes": 5901722
+    },
+    "222168274403": {
+      "name": "UFO VIDEO.mp4",
+      "status": "downloaded",
+      "bytes": 3679859
+    },
+    "266547563781": {
+      "name": "5A-448视频.mp4",
+      "status": "downloaded",
+      "bytes": 10683377
+    }
+  }
+}

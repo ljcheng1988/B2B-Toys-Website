@@ -30,5 +30,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# large local backup of Alibaba product photos (863 MB - keep on external drive/cloud)
+# large local backups (keep on external drive/cloud, not in git)
 /data/backup/images/
+/data/backup/videos/
+/data/backup/certificates/

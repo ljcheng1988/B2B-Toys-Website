@@ -4,10 +4,12 @@ Backups were taken from the logged-in seller account `waxsam` on **2026-12-15**.
 Keep this folder, the `scripts/` folder, and the site repo together.
 
 The JSON / CSV / XLSX / scripts / this README are committed to the GitHub repo
-`ljcheng1988/B2B-Toys-Website`. The `images/` folder (863 MB) is **excluded from
-git** because of its size — copy that folder separately to an external drive or
-cloud storage. The `images-manifest.json` (committed) lists every file so you can
-verify the copy is complete.
+`ljcheng1988/B2B-Toys-Website`. The large media folders are **excluded from git**
+because of their size — copy them separately to an external drive or cloud:
+
+- `images/` — 1,119 product photos (863 MB), with committed `images-manifest.json`
+- `videos/` — 250 videos (1.23 GB), with committed `alibaba-videos.json` + `videos-status.json`
+- `certificates/` — 27 certificate scans (6 MB), with committed `alibaba-certificates.json`
 
 ## What is already backed up (automated)
 
@@ -17,6 +19,10 @@ verify the copy is complete.
 | `images/` + `images-manifest.json` | Local copy of every product photo (so images survive if the Alibaba CDN links go dead) | **1,119 files, 863 MB** |
 | `alibaba-inquiries-2025-12-16_to_2026-12-15.xlsx` | Raw inquiry export downloaded from Alibaba (all fields, incl. buyer email/company/country/message) | 54 KB |
 | `alibaba-inquiries-2025-12-16_to_2026-12-15.csv` | Same data as CSV, BOM + quoted fields, importable into any CRM / spreadsheet | **312 inquiries** |
+| `alibaba-all-products-2026-12-15.xlsx` | **Excel workbook** of all 1,119 products (12 columns incl. local image path + detail URL) plus a group-count sheet | 1.3 MB |
+| `videos/` + `alibaba-videos.json` + `videos-status.json` | All seller video-bank MP4s (names, sizes, IDs, play URLs) | **250 files, 1.23 GB** |
+| `certificates/` + `alibaba-certificates.json` | Certificate scans from the 证书管理 / 证书详情 pages (CE, EN 71, RoHS; 10 certificates) | **27 files, 6 MB** |
+| `alibaba-product-descriptions.json` | Rich-text descriptions (text + image URLs) from all public product detail pages | see file |
 | `../alibaba-die-cast-products.json` | The 101 die-cast candidates used for the site import (79 of them are live on thrivingelephant.xyz) | 84 KB |
 
 Note: the site itself already serves 79 die-cast products with locally cached photos
@@ -53,10 +59,15 @@ PK 18, IQ 10, PH/BD/CO 9 each.
    export/copy the contacts you care about. Much of this overlaps with the
    inquiry CSV, but confirm nothing is missing.
 
-4. **Image bank / video bank** — `图片银行` and `视频银行` in My Alibaba may hold
-   photos/videos not attached to a live product. The automated image backup above
-   only covers photos referenced by the 1,119 products. Download anything extra
-   from those banks manually.
+4. **Image bank** — `图片银行` may hold photos not attached to a live product.
+   The automated backup covers the 1,119 product photos and all 250 video-bank
+   MP4s, but check the image bank for any extra photos manually.
+
+5. **Description detail images** — the rich-text description JSON contains the
+   URLs of images used inside product descriptions. Those images are separate
+   from the main product photos; if you need them offline, download them from the
+   URLs in `alibaba-product-descriptions.json` (the script can be extended to do
+   this in bulk).
 
 5. **Account settings / email rules / RFQ templates** — export or screenshot any
    configured email accounts, auto-reply templates, RFQ templates, and shipping
