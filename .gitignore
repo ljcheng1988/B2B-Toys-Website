@@ -29,3 +29,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large local backup of Alibaba product photos (863 MB - keep on external drive/cloud)
+/data/backup/images/
