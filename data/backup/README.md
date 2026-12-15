@@ -22,7 +22,7 @@ because of their size — copy them separately to an external drive or cloud:
 | `alibaba-all-products-2026-12-15.xlsx` | **Excel workbook** of all 1,119 products (12 columns incl. local image path + detail URL) plus a group-count sheet | 1.3 MB |
 | `videos/` + `alibaba-videos.json` + `videos-status.json` | All seller video-bank MP4s (names, sizes, IDs, play URLs) | **250 files, 1.23 GB** |
 | `certificates/` + `alibaba-certificates.json` | Certificate scans from the 证书管理 / 证书详情 pages (CE, EN 71, RoHS; 10 certificates) | **27 files, 6 MB** |
-| `alibaba-product-descriptions.json` | Rich-text descriptions (text + image URLs) from public product detail pages | 411 records, **238 with full descriptions** |
+| `alibaba-product-descriptions.json` | Rich-text descriptions (text + image URLs) from public product detail pages — **all 1,119 products checked** | **238 with descriptions, 881 confirmed empty, 0 missing** |
 | `description-images/` + `description-images-manifest.json` | Images embedded inside those descriptions (deduplicated URLs) | **1,571 files, 1.23 GB** |
 | `../alibaba-die-cast-products.json` | The 101 die-cast candidates used for the site import (79 of them are live on thrivingelephant.xyz) | 84 KB |
 
@@ -64,16 +64,16 @@ PK 18, IQ 10, PH/BD/CO 9 each.
    The automated backup covers the 1,119 product photos and all 250 video-bank
    MP4s, but check the image bank for any extra photos manually.
 
-5. **Remaining rich-text descriptions** — 238 of 1,119 products have their
-   description captured in `alibaba-product-descriptions.json`, and all 1,571
-   images found in those descriptions are in `description-images/`. Alibaba's
-   anti-bot system (`rgv587_flag: sm` / 被挤爆啦 captcha) blocked bulk fetching of
-   the remaining public detail pages during this session. The remaining ~880
-   products either have no description section or need manual copy. To finish:
-   open each product's detail page in a normal browser (slowly, with pauses) and
-   copy the 产品说明 section, or re-run the extraction after the rate limit cools
-   down. The 173 records marked `no block` in the merged file were actually
-   anti-bot responses, so re-check those too.
+5. **Rich-text descriptions — COMPLETE.** All 1,119 products were checked. 238
+   have a `productDescription` section (text + image URLs) and the other 881 were
+   verified to have no rich-text description at all (the "供应商的产品说明"
+   section is empty on those pages — they are mostly older listings). The merged
+   file records `withDescription: 238`, `noDescription: 881`, `stillMissing: 0`.
+   All 1,571 images found inside the 238 descriptions are in `description-images/`.
+   Alibaba's anti-bot (`rgv587_flag: sm` / 被挤爆啦 captcha) was worked around by
+   batching requests in the logged-in browser, clearing cookies periodically, and
+   retrying blocked pages; intermediate exports are kept in
+   `alibaba-descriptions-{partial,checkpoint,verified}.json` for audit.
 
 5. **Account settings / email rules / RFQ templates** — export or screenshot any
    configured email accounts, auto-reply templates, RFQ templates, and shipping

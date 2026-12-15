@@ -86,6 +86,38 @@ const availableScales = () => {
   });
 };
 const scaleCount = (value) => catalogProducts.filter((p) => p.scale === value).length;
+// Live site-wide counters + homepage's best-stocked scales
+const scaleCountMap = {};
+catalogProducts.forEach((p) => { if (p.scale) scaleCountMap[p.scale] = (scaleCountMap[p.scale] || 0) + 1; });
+const realScaleCount = Object.keys(scaleCountMap).filter((s) => s !== "Assorted").length;
+document.querySelectorAll('[data-stat="products"]').forEach((el) => { el.textContent = String(catalogProducts.length); });
+document.querySelectorAll('[data-stat="scales"]').forEach((el) => { el.textContent = String(realScaleCount); });
+
+const SCALE_META = {
+  "1:72": ["Detailed Collector", "High-detail aircraft and military models in a compact display size."],
+  "1:10": ["Large Format", "Oversized models with strong shelf impact for specialty displays."],
+  "1:36": ["Mid-Size Assortment", "Versatile trucks and utility models for mixed retail assortments."],
+  "1:14": ["Sport &amp; Racing", "Compact racing and motorcycle models for action-themed sets."],
+  "1:16": ["Large Format", "Bigger models with strong shelf impact for farm, construction and RC-style lines."],
+  "1:46": ["Value Assortment", "Affordable racing and road models for high-volume shelves."]
+};
+const topHomeScales = Object.keys(scaleCountMap)
+  .filter((scale) => scale !== "Assorted")
+  .sort((a, b) => scaleCountMap[b] - scaleCountMap[a] || a.localeCompare(b))
+  .slice(0, 6);
+const homeScaleGrid = document.getElementById("home-scale-cards");
+if (homeScaleGrid) {
+  homeScaleGrid.innerHTML = topHomeScales.map((scale) => {
+    const meta = SCALE_META[scale] || [scale + " Models", "Diecast and alloy models available in " + scale + " scale."];
+    return '<button class="card scale-card" type="button" data-scale="' + scale + '">' +
+      '<span class="scale-value">' + scale + '</span>' +
+      '<span class="scale-title">' + meta[0] + '</span>' +
+      '<span class="scale-desc">' + meta[1] + '</span>' +
+      '<span class="scale-count">' + scaleCountMap[scale] + ' products</span>' +
+      '</button>';
+  }).join("");
+}
+
 
 
 const productCard = (p) => {
@@ -297,12 +329,12 @@ if (categoryListEl) {
 }
 
 // Scale card click -> prefill inquiry
-document.querySelectorAll(".scale-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    const scale = card.dataset.scale || "";
-    if (!scale) return;
-    window.location.href = "/categories.html?scale=" + encodeURIComponent(scale);
-  });
+document.addEventListener("click", (event) => {
+  const card = event.target.closest && event.target.closest(".scale-card");
+  if (!card) return;
+  const scale = card.dataset.scale || "";
+  if (!scale) return;
+  window.location.href = "/categories.html?scale=" + encodeURIComponent(scale);
 });
 
 // Product "Inquire" links -> prefill inquiry
