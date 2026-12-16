@@ -433,3 +433,21 @@ if (typeTarget) {
     setTimeout(tick, 600);
   }
 }
+
+// Floating Welcome Offer message widget (homepage)
+(() => {
+  const widget = document.getElementById("offer-widget");
+  if (!widget) return;
+  const toggle = widget.querySelector(".offer-widget-toggle");
+  const closeBtn = widget.querySelector("[data-offer-close]");
+  const setOpen = (open) => {
+    widget.classList.toggle("open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  };
+  if (toggle) toggle.addEventListener("click", () => setOpen(!widget.classList.contains("open")));
+  if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+  widget.querySelectorAll("[data-auth-open]").forEach((btn) => btn.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+})();
