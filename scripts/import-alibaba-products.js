@@ -289,6 +289,8 @@ async function main() {
         return;
       }
       document.title = p.name + " | Thriving Elephant";
+      var canon = document.getElementById("alibaba-canonical");
+      if (canon) canon.href = "https://thrivingelephant.xyz/products/alibaba?id=" + encodeURIComponent(p.id);
       document.getElementById("alibaba-eyebrow").textContent = p.category + " · " + p.scale;
       document.getElementById("alibaba-title").textContent = p.name;
       document.getElementById("alibaba-summary").textContent = p.note || "Wholesale diecast and alloy model.";
