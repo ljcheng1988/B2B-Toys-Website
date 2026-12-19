@@ -278,9 +278,14 @@ async function main() {
       var p = null;
       for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) { p = list[i]; break; } }
       if (!p) {
+        document.title = "Product not found | Thriving Elephant";
         document.getElementById("alibaba-title").textContent = "Product not found";
-        document.getElementById("alibaba-summary").textContent = "Return to Model Categories to browse the full catalog.";
-        document.getElementById("alibaba-add").hidden = true;
+        document.getElementById("alibaba-summary").textContent = "This product link may be incomplete or the model is no longer listed. Browse the full catalog to find a similar diecast or alloy model.";
+        document.querySelector(".product-detail").classList.add("is-not-found");
+        var robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, follow";
+        document.head.appendChild(robots);
         return;
       }
       document.title = p.name + " | Thriving Elephant";

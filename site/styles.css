@@ -637,3 +637,28 @@ body.te-lock { overflow: hidden; }
   .offer-widget { right: 14px; bottom: 14px; }
   .offer-widget-toggle { width: 52px; height: 52px; }
 }
+
+/* Mobile CRO: keep category entry + inquiry CTA above the fold, compact header */
+.mobile-quick-cta { display: none; }
+@media (max-width: 640px) {
+  .mobile-quick-cta { display: block; padding: .7rem 0 .1rem; }
+  .mobile-quick-cta .container { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .mobile-quick-cta .btn { padding: .72rem .5rem; font-size: .86rem; text-align: center; }
+  .promo-bar { font-size: .8rem; }
+  .promo-bar-inner { padding: .5rem 0; gap: .45rem; }
+  .promo-bar-extra { display: none; }
+  .nav { padding: .65rem 0; gap: .55rem; }
+  .brand { font-size: 1.05rem; gap: .5rem; }
+  .brand-logo { height: 36px; }
+  .nav > .btn-primary { padding: .6rem .9rem; font-size: .8rem; }
+  .nav-links { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: .95rem; font-size: .86rem; padding-bottom: .12rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; }
+}
+
+/* Product detail: clean fallback when ?id is missing or invalid */
+.product-detail.is-not-found { grid-template-columns: 1fr; }
+.product-detail.is-not-found .product-gallery,
+.product-detail.is-not-found .product-info > :not(.hero-actions) { display: none; }
+.product-detail.is-not-found #alibaba-add,
+.product-detail.is-not-found #alibaba-quote { display: none; }
