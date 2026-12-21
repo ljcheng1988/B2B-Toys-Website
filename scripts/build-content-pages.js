@@ -429,8 +429,12 @@ function buildCompareScales(all, stats) {
   ];
   const rows = SCALE_ORDER.filter((s) => stats.byScale[s]).map((scale) => {
     const info = SCALE_INFO[scale] || { label: sizeClass(scale), use: "" };
+    const hub = SCALE_HUB_COPY[scale];
+    const scaleCell = hub
+      ? `<a href="/scales/${hub.slug}">${esc(scale)}</a>`
+      : `<a href="/categories?scale=${encodeURIComponent(scale)}">${esc(scale)}</a>`;
     return `<tr>
-              <td><strong>${esc(scale)}</strong></td>
+              <td><strong>${scaleCell}</strong></td>
               <td>${esc(info.label)}</td>
               <td>${stats.byScale[scale]}</td>
               <td>${esc(typicalForScale(all, scale))}</td>
@@ -487,7 +491,7 @@ ${rows.join("\n")}
             <li><strong>Use large-format models as hero lines:</strong> 1:12 and 1:16 motorcycles and RC-style models create standout displays and gift appeal.</li>
             <li><strong>Check carton data before mixing:</strong> larger scales usually mean fewer pieces per carton; confirm carton quantity and gross weight in your quote.</li>
           </ul>
-          <p>Ready to explore? Start with the <a href="/categories">model catalog</a>, compare <a href="/scales/1-72">1:72 scale models</a> or <a href="/scales/1-16">1:16 scale models</a>, or review <a href="/pricing">wholesale pricing and MOQs</a>.</p>
+          <p>Ready to explore? Start with the <a href="/categories">model catalog</a>, compare <a href="/scales/1-64">1:64 scale models</a>, <a href="/scales/1-72">1:72 scale models</a>, or <a href="/scales/1-16">1:16 scale models</a>, or review <a href="/pricing">wholesale pricing and MOQs</a>.</p>
         </div>
         <div class="card value-card">
           <h2 style="margin-top:0;">Freight &amp; Packing Notes</h2>

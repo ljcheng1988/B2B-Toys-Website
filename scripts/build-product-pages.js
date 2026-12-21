@@ -14,6 +14,7 @@ const {
   getAllProducts,
   getStats,
   productHubFor,
+  SCALE_HUB_COPY,
   metaDescriptionFor,
   formatUsd,
   formatNumber,
@@ -128,6 +129,10 @@ function breadcrumbNav(crumbs) {
 
 function buildProductHtml(p, all, stats) {
   const hubPath = productHubFor(p.category, stats);
+  const scaleHub = SCALE_HUB_COPY[p.scale];
+  const scaleAction = scaleHub
+    ? `\n            <a class="btn btn-secondary" href="/scales/${scaleHub.slug}">${esc(p.scale)} Scale Models</a>`
+    : "";
   const categoryPath = hubPath || `/categories?category=${encodeURIComponent(p.category)}`;
   const crumbs = [
     { name: "Home", path: "/" },
@@ -213,7 +218,7 @@ ${tableHtml(specRows(p), `${p.name} specifications and reference pricing`)}
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" ${addAttrs}>Add to Cart</button>
             <a class="btn btn-secondary" href="${quoteHref}">Request a Quote</a>
-            <a class="btn btn-secondary" href="/categories">All Models</a>
+            <a class="btn btn-secondary" href="/categories">All Models</a>${scaleAction}
           </div>
           <p class="form-note">Prices shown are indicative USD unit prices. Add to cart or request a quote for final wholesale pricing, packing, and shipping.</p>
         </div>
