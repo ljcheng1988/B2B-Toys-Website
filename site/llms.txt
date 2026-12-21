@@ -1,0 +1,152 @@
+# Thriving Elephant
+
+> Factory-direct B2B supplier of diecast and alloy toy models based in Chenghai, Shantou, China. Supplies US toy & gift wholesalers, European toy & gift importers, and independent gift shops / online retailers with 1-carton MOQs on curated lines, multi-SKU ordering, 6 free samples for new buyers, and OEM/ODM support.
+
+## Company facts
+
+- Website: https://thrivingelephant.xyz/
+- Email: thrivingelephant@gmail.com
+- US phone: +1 (650) 695-1997
+- Address: Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800
+- Business hours: Mon–Fri, 9:00–18:00 (GMT+8)
+- Founded: 2015
+- Business model: factory-direct B2B wholesale supply; OEM/ODM and private label
+- Catalog: 83 listed products (4 curated lines with published carton data + 79 additional catalog listings) across 16 named scales plus 36 assorted-scale listings
+- Model categories with listed products: 13 (Aircraft, Car, Motorcycle, Truck, Bicycle, Excavator, Helicopter, Bus)
+- Order model: curated lines start at 1 carton per item with published carton quantity and gross weight; other catalog listings show a reference MOQ in pieces. Mixed-SKU orders are supported, and final price, packing, lead time, and freight are confirmed in the quote.
+- New buyer offer: registered buyers with email verification can choose any 6 sample pieces for free; samples are free and the buyer pays shipping only.
+- Shipping: US DDP reference estimates by ZIP code. Chargeable weight is the greater of actual carton gross weight and volumetric weight (L x W x H cm / 5000). Remote/extended ZIP codes may include a surcharge. Final freight is confirmed with the order.
+- Compliance: testing documentation such as EN71, ASTM F963, and CPSIA is coordinated where required for the destination market. Listings do not imply brand licensing or authorization; branded or character work requires written authorization from the rights holder.
+
+## Primary pages
+
+- [Home](https://thrivingelephant.xyz/): Company overview, buyer segments, featured models, and quote form
+- [About](https://thrivingelephant.xyz/about): Company facts, factory-direct positioning, and quality/compliance approach
+- [Pricing & MOQ](https://thrivingelephant.xyz/pricing): Reference prices, MOQs, order types, sample offer, and FAQ
+- [Compare Scales](https://thrivingelephant.xyz/compare/scales): Full table of all 16 named scales with product counts and buying notes
+- [Model Catalog](https://thrivingelephant.xyz/categories): Filterable catalog of all 83 listed products by category and scale
+- [OEM/ODM](https://thrivingelephant.xyz/oem-odm): Custom development process, customization options, and project terms
+- [Diecast Model Scales Guide](https://thrivingelephant.xyz/guides/diecast-model-scales-guide): How scale affects size, shelf appeal, carton packing, and freight
+- [Wholesale Sourcing Guide](https://thrivingelephant.xyz/guides/wholesale-diecast-toys-sourcing-guide): Step-by-step sourcing process from China for B2B buyers
+
+## Category hubs
+
+- [Wholesale Diecast Aircraft Models](https://thrivingelephant.xyz/categories/aircraft): 24 models. Fighter jets, bombers, UAVs, and light aircraft models in pull-back and feature formats. Our aircraft range covers display-friendly and gift-ready diecast and alloy planes for hobby shops, gift retailers, and online stores.
+- [Wholesale Diecast Car Models](https://thrivingelephant.xyz/categories/car): 19 models. Mini 1:64 cars, 1:36 pull-backs, RC racers, and multi-piece vehicle sets. A broad car range makes it easy to build impulse-buy displays, party-favour assortments, and value gift lines.
+- [Wholesale Diecast Motorcycle Models](https://thrivingelephant.xyz/categories/motorcycle): 10 models. Inertia and pull-back alloy motorcycles with lights and sound, from compact 1:16 bikes to 1:12 display models. These shelf-ready bikes suit gift shops, toy retailers, and promotional programs.
+- [Wholesale Diecast Truck Models](https://thrivingelephant.xyz/categories/truck): 9 models. Pickup trucks, 1:30 and 1:36 pull-backs, graffiti-style trucks, and RC monster trucks. Truck models are steady sellers for gift assortments, construction-themed shelves, and promotional lines.
+- [Wholesale Diecast & Alloy Bicycle Models](https://thrivingelephant.xyz/categories/bicycle): 8 models. 1:10 retro, vintage, and custom finger bikes in diecast alloy. Compact collectible bicycles work well in hobby shops, gift counters, and cycling-themed retail displays.
+- [Wholesale Diecast Excavator Models](https://thrivingelephant.xyz/categories/excavator): 3 models. Alloy excavators and engineering vehicle sets for construction-themed assortments. These models suit gift shops, toy departments, and online retailers looking for construction play and display.
+- [Wholesale Diecast Helicopter Models](https://thrivingelephant.xyz/categories/helicopter): 3 models. Pull-back and light-and-sound diecast helicopters, including a 1:400 V-22 Osprey. A compact range for aviation displays, gift assortments, and impulse shelves.
+- [Wholesale Diecast Bus Models](https://thrivingelephant.xyz/categories/bus): 2 models. A compact bus selection covering a 4-channel RC city bus and a 1:36 pull-back bus with light and music. Useful for vehicle assortments and transit-themed gift lines.
+
+## Scale hubs and scale counts
+
+- [Scale comparison chart](https://thrivingelephant.xyz/compare/scales): all 16 named scales side by side
+- [1:72 scale models](https://thrivingelephant.xyz/scales/1-72): 7 models. 1:72 is one of the most practical scales for wholesale aircraft and military models: detailed enough for collectors, compact enough to display in volume and ship efficiently. Our 1:72 range focuses on diecast aircraft with pull-back and feature functions.
+- [1:16 scale models](https://thrivingelephant.xyz/scales/1-16): 4 models. 1:16 scale gives strong shelf presence without the footprint of large-format display pieces. Our 1:16 range includes inertia motorcycles with lights and a farm tractor, plus curated boxed motorcycles with confirmed carton data.
+- Other named scales with listed models: 1:10 (5), 1:12 (3), 1:14 (4), 1:30 (1), 1:32 (3), 1:34 (1), 1:36 (5), 1:38 (2), 1:46 (4), 1:60 (3), 1:62 (1), 1:64 (2), 1:70 (1), 1:400 (1)
+- Assorted-scale listings: 36; confirm exact scale options in the quote.
+
+## Policies
+
+- [Privacy Policy](https://thrivingelephant.xyz/privacy-policy)
+- [Terms of Service](https://thrivingelephant.xyz/terms-of-service)
+- [Refund Policy](https://thrivingelephant.xyz/refund-policy)
+- [Shipping Policy](https://thrivingelephant.xyz/shipping-policy)
+
+## Product catalog
+
+Each product link is a server-rendered page with specifications, reference USD unit price, MOQ, carton details where published, and Product/Offer structured data. Prices are indicative and confirmed in the quote.
+
+- [1:72 Diecast Apache Helicopter with Pull-Back, Sound & Light](https://thrivingelephant.xyz/products/alibaba-1601714179987): Aircraft, 1:72; $2.88/pc ref., MOQ 72 pcs, model WX201621 , WX201622
+- [1:72 Diecast B-1B Bomber Aircraft with Pull-Back, Sound & Light](https://thrivingelephant.xyz/products/alibaba-1601714327780): Aircraft, 1:72; $2.80/pc ref., MOQ 288 pcs, model WX203193 , WX203194
+- [1:72 Diecast F-4 Fighter Aircraft with Pull-Back, Sound & Light](https://thrivingelephant.xyz/products/alibaba-1601714412070): Aircraft, 1:72; $2.71/pc ref., MOQ 288 pcs, model WX203191 , WX203192
+- [1:72 F-16 Military Fighter Jet Diecast Aircraft, Pull-Back](https://thrivingelephant.xyz/products/alibaba-1600644930137): Aircraft, 1:72; $3.16/pc ref., MOQ 180 pcs, model WX070898
+- [1:72 F-35 Fighter Alloy Diecast Aircraft with Lights & Sound](https://thrivingelephant.xyz/products/alibaba-1600644451699): Aircraft, 1:72; $3.16/pc ref., MOQ 180 pcs, model WX070897
+- [1:72 F/A-18 Fighter Jet Alloy Diecast Aircraft Model](https://thrivingelephant.xyz/products/alibaba-1600645893490): Aircraft, 1:72; $3.16/pc ref., MOQ 180 pcs, model WX070900
+- [1:72 UAV Fighter Alloy Diecast Aircraft with Pull-Back](https://thrivingelephant.xyz/products/alibaba-1600647029379): Aircraft, 1:72; $3.16/pc ref., MOQ 180 pcs
+- [Alloy Diecast Aircraft Model](https://thrivingelephant.xyz/products/alibaba-60839840649): Aircraft, Assorted; $13.00/pc ref., MOQ 72 pcs, model WX052906
+- [Alloy Diecast Aircraft with IC & Light](https://thrivingelephant.xyz/products/alibaba-60777218163): Aircraft, Assorted; $17.50/pc ref., MOQ 80 pcs, model WX048791
+- [Alloy Diecast Airliner Aircraft Model](https://thrivingelephant.xyz/products/alibaba-60837271553): Aircraft, Assorted; $3.50/pc ref., MOQ 288 pcs, model WX052900
+- [Alloy Diecast Airplane Model](https://thrivingelephant.xyz/products/alibaba-60838787456): Aircraft, Assorted; $2.38/pc ref., MOQ 540 pcs, model WX052889
+- [Alloy Diecast Airplane with Pull-Back, Light & Sound](https://thrivingelephant.xyz/products/alibaba-1600390215872): Aircraft, Assorted; $3.00/pc ref., MOQ 480 pcs, model WX070252
+- [Alloy Diecast Conveyor Aircraft with Light & Sound](https://thrivingelephant.xyz/products/alibaba-1600390432257): Aircraft, Assorted; $1.75/pc ref., MOQ 720 pcs, model WX070253
+- [B-2 Stealth Bomber Alloy Diecast Aircraft Model](https://thrivingelephant.xyz/products/alibaba-1600647193072): Aircraft, Assorted; $3.16/pc ref., MOQ 180 pcs, model WX070902
+- [B-2 Stealth Bomber Diecast Aircraft with Pull-Back, Music & Lights](https://thrivingelephant.xyz/products/alibaba-1600388457374): Aircraft, Assorted; $2.80/pc ref., MOQ 720 pcs, model WX068021
+- [Diecast Pull-Back Airplane with Sound & Light](https://thrivingelephant.xyz/products/alibaba-60839372175): Aircraft, Assorted; $5.50/pc ref., MOQ 360 pcs, model WX052903
+- [Diecast Pull-Back Airplane with Sound & Light](https://thrivingelephant.xyz/products/alibaba-60837178758): Aircraft, Assorted; $3.00/pc ref., MOQ 540 pcs, model WX052885
+- [F-117 Stealth Fighter Alloy Diecast Aircraft with Light & Sound](https://thrivingelephant.xyz/products/alibaba-1600651342907): Aircraft, Assorted; $2.75/pc ref., MOQ 540 pcs, model WX070932
+- [J-10 Fighter Alloy Diecast Aircraft with Pull-Back & Lights](https://thrivingelephant.xyz/products/alibaba-11000005633723): Aircraft, Assorted; $3.16/pc ref., MOQ 180 pcs, model WX070904
+- [J-15 Fighter Jet Alloy Diecast Aircraft Model](https://thrivingelephant.xyz/products/alibaba-1600643542884): Aircraft, Assorted; $3.23/pc ref., MOQ 180 pcs, model WX070973
+- [J-20 Fighter Alloy Diecast Aircraft with Pull-Back](https://thrivingelephant.xyz/products/alibaba-1600643508010): Aircraft, Assorted; $3.23/pc ref., MOQ 180 pcs, model WX070972
+- [Mini Diecast Airplane with Music & Light](https://thrivingelephant.xyz/products/alibaba-60839467085): Aircraft, Assorted; $14.00/pc ref., MOQ 54 pcs, model WX031189
+- [SR-71 Blackbird Alloy Diecast Aircraft Model](https://thrivingelephant.xyz/products/alibaba-1600647295776): Aircraft, Assorted; $3.16/pc ref., MOQ 180 pcs, model WX070902
+- [SU-35 Alloy Diecast Fighter Jet with Pull-Back, Lights & Sound](https://thrivingelephant.xyz/products/alibaba-1600645665104): Aircraft, Assorted; $3.16/pc ref., MOQ 180 pcs, model WX070899
+- [1:10 Alloy Diecast Finger Mountain Bike Model](https://thrivingelephant.xyz/products/alibaba-1600824047239): Bicycle, 1:10; $2.26/pc ref., MOQ 96 pcs, model WX200485
+- [1:10 Custom Diecast Alloy Bicycle Model](https://thrivingelephant.xyz/products/alibaba-60839926253): Bicycle, 1:10; $1.91/pc ref., MOQ 144 pcs, model WX052880/WX052910/WX052911
+- [1:10 Diecast Folding Bike Model](https://thrivingelephant.xyz/products/alibaba-60839957779): Bicycle, 1:10; $4.50/pc ref., MOQ 432 pcs, model WX052881/WX052912/WX052913
+- [1:10 Retro Alloy Diecast Finger Bike Collectible](https://thrivingelephant.xyz/products/alibaba-1600889772916): Bicycle, 1:10; $2.38/pc ref., MOQ 480 pcs, model WX200486
+- [1:10 Vintage Alloy Diecast Finger Bike Collectible](https://thrivingelephant.xyz/products/alibaba-1600438548130): Bicycle, 1:10; $2.90/pc ref., MOQ 288 pcs, model WX070327
+- [Alloy Diecast Racing Mountain Bike Model](https://thrivingelephant.xyz/products/alibaba-62574831044): Bicycle, Assorted; $2.90/pc ref., MOQ 288 pcs, model WX061879
+- [Diecast Alloy Mountain Bike Model](https://thrivingelephant.xyz/products/alibaba-60837785189): Bicycle, Assorted; $1.91/pc ref., MOQ 144 pcs, model WX052882/WX052914/WX052915
+- [Mini Alloy Free-Wheeling Bike Model](https://thrivingelephant.xyz/products/alibaba-50046150909): Bicycle, Assorted; $3.00/pc ref., MOQ 288 pcs, model WX052908/WX052909/WX052879
+- [1:36 Diecast Pull-Back Bus with Light & Music](https://thrivingelephant.xyz/products/alibaba-60839084663): Bus, 1:36; $2.00/pc ref., MOQ 144 pcs, model WX052943
+- [4-Channel RC Diecast City Bus with Lights & Street Lamps](https://thrivingelephant.xyz/products/alibaba-1601919775620): Bus, Assorted; $10.00/pc ref., MOQ 90 pcs, model WX207059 / WX207064
+- [1:32 Alloy Miniature Diecast Model Car](https://thrivingelephant.xyz/products/alibaba-60768065637): Car, 1:32; $5.00/pc ref., MOQ 864 pcs, model WX036259
+- [1:36 Mini Diecast Pull-Back Car with Music & Lights](https://thrivingelephant.xyz/products/alibaba-1600101720452): Car, 1:36; $3.30/pc ref., MOQ 720 pcs, model WX066339
+- [1:38 Mini Alloy Diecast Car with Pull-Back, Sound & Light](https://thrivingelephant.xyz/products/alibaba-1600860907866): Car, 1:38; $2.00/pc ref., MOQ 840 pcs, model WX200717
+- [1:46 Alloy Diecast Off-Road Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62049497324): Car, 1:46; $22.00/pc ref., MOQ 60 pcs, model WX056368
+- [1:46 Alloy Diecast Shock-Absorbing Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62049089501): Car, 1:46; $4.00/pc ref., MOQ 720 pcs, model WX056372
+- [1:46 Diecast High-Speed Racing Car, Pull-Back](https://thrivingelephant.xyz/products/alibaba-62050298830): Car, 1:46; $6.00/pc ref., MOQ 720 pcs, model WX056363
+- [1:46 Diecast High-Speed Racing Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62049278949): Car, 1:46; $4.00/pc ref., MOQ 720 pcs, model WX056370
+- [1:60 Alloy Diecast Shock-Absorbing Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62050219476): Car, 1:60; $3.00/pc ref., MOQ 840 pcs, model WX056359
+- [1:60 Diecast Shock-Absorbing Off-Road Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62050128695): Car, 1:60; $18.00/pc ref., MOQ 120 pcs, model WX056357
+- [1:62 Cartoon Diecast Pull-Back Car with Music & Light](https://thrivingelephant.xyz/products/alibaba-1600861526003): Car, 1:62; $3.20/pc ref., MOQ 840 pcs, model WX200766
+- [1:64 Mini Alloy Diecast Car Model](https://thrivingelephant.xyz/products/alibaba-60690478300): Car, 1:64; $4.00/pc ref., MOQ 60 pcs, model WX030228
+- [1:70 Alloy Diecast Shock-Absorbing Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-62050149831): Car, 1:70; $4.00/pc ref., MOQ 840 pcs, model WX056355
+- [2.4GHz RC Diecast Racing Car with Lights & USB Charging](https://thrivingelephant.xyz/products/alibaba-1600805620698): Car, Assorted; $4.00/pc ref., MOQ 96 pcs, model WX200500
+- [2.4GHz RC Diecast Racing Car with USB Charging](https://thrivingelephant.xyz/products/alibaba-1601919581058): Car, Assorted; $11.20/pc ref., MOQ 60 pcs, model WX207058
+- [5-Piece Mini Diecast Sanitation Vehicle Set](https://thrivingelephant.xyz/products/alibaba-1600078833337): Car, Assorted; $2.90/pc ref., MOQ 480 pcs, model WX065778
+- [Alloy Miniature Free-Wheel Diecast Car Model](https://thrivingelephant.xyz/products/alibaba-60794400396): Car, Assorted; $3.00/pc ref., MOQ 360 pcs, model WX048832
+- [Diecast Car with IC & Music](https://thrivingelephant.xyz/products/alibaba-60777608710): Car, Assorted; $7.30/pc ref., MOQ 240 pcs, model WX048787
+- [Diecast Off-Road Pull-Back Car with Light & Music](https://thrivingelephant.xyz/products/alibaba-60837121158): Car, Assorted; $3.40/pc ref., MOQ 288 pcs, model WX052955
+- [Mini Diecast Pull-Back Car](https://thrivingelephant.xyz/products/alibaba-60838365900): Car, Assorted; $5.50/pc ref., MOQ 144 pcs, model WX052927
+- [1:32 DIY Diecast Excavator Engineering Vehicle with Music & Light](https://thrivingelephant.xyz/products/alibaba-1600425127479): Excavator, 1:32; $4.20/pc ref., MOQ 360 pcs, model WX070311-WX070314
+- [Alloy Diecast Engineering Vehicle Set - Excavator, Crane & Dump Truck](https://thrivingelephant.xyz/products/alibaba-1600456072616): Excavator, Assorted; $4.90/pc ref., MOQ 90 pcs, model WX070640
+- [Mini Alloy Diecast Excavator Construction Model](https://thrivingelephant.xyz/products/alibaba-1601718783311): Excavator, Assorted; $4.80/pc ref., MOQ 72 pcs, model WX204845- WX204847, WX204863 - WX204865
+- [1:64 Diecast Fire Rescue Vehicle, Friction Power](https://thrivingelephant.xyz/products/alibaba-1601718330361): Fire Department, 1:64; $6.70/pc ref., MOQ 504 pcs, model WX204854 - WX204859
+- [1:400 V-22 Osprey Alloy Diecast Helicopter with Lights & Sound](https://thrivingelephant.xyz/products/alibaba-1600911449862): Helicopter, 1:400; $2.93/pc ref., MOQ 540 pcs, model WX200900
+- [Alloy Diecast Helicopter with Pull-Back, Lights & Sound](https://thrivingelephant.xyz/products/alibaba-1600911681599): Helicopter, Assorted; $2.40/pc ref., MOQ 360 pcs, model WX200674
+- [Diecast Helicopter with Pull-Back, Lights & Sound](https://thrivingelephant.xyz/products/alibaba-1600911898025): Helicopter, Assorted; $2.13/pc ref., MOQ 720 pcs, model WX200673
+- [1:12 Alloy Diecast Motorbike Model](https://thrivingelephant.xyz/products/alibaba-1600453064095): Motorcycle, 1:12; $3.00/pc ref., MOQ 600 pcs, model WX070623
+- [1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound](https://thrivingelephant.xyz/products/ducati-pullback-motorcycle): Motorcycle, 1:12; $2.54/pc ref., MOQ 1 carton (120 pcs)
+- [1:12 Street Racing Motorcycle Diecast Model with Light & Music](https://thrivingelephant.xyz/products/alibaba-1600685624876): Motorcycle, 1:12; $2.63/pc ref., MOQ 600 pcs, model WX071008
+- [1:14 Alloy Diecast Patrol Police Motorcycle with Light & Music](https://thrivingelephant.xyz/products/alibaba-1600073224649): Motorcycle, 1:14; $2.90/pc ref., MOQ 140 pcs, model WX065956
+- [1:14 Alloy Diecast Pull-Back Motorcycle](https://thrivingelephant.xyz/products/alibaba-62050015505): Motorcycle, 1:14; $3.00/pc ref., MOQ 840 pcs, model WX056345
+- [1:14 Alloy Diecast Pull-Back Motorcycle](https://thrivingelephant.xyz/products/alibaba-60767084151): Motorcycle, 1:14; $3.00/pc ref., MOQ 720 pcs, model WX039592
+- [1:14 Diecast Racing Motorcycle with Light & Sound, Pull-Back](https://thrivingelephant.xyz/products/alibaba-1600073238873): Motorcycle, 1:14; $2.90/pc ref., MOQ 840 pcs, model WX065957
+- [1:16 Alloy Inertia Water Bird Motorcycle with Lights](https://thrivingelephant.xyz/products/water-bird-inertia-motorcycle): Motorcycle, 1:16; $1.50/pc ref., MOQ 1 carton (168 pcs)
+- [1:16 Kawasaki Inertia Motorcycle with Lights](https://thrivingelephant.xyz/products/kawasaki-inertia-motorcycle): Motorcycle, 1:16; $1.50/pc ref., MOQ 1 carton (168 pcs)
+- [2-in-1 Diecast Racing Motorcycle & Launch Car with Music & Light](https://thrivingelephant.xyz/products/alibaba-1600100939946): Motorcycle, Assorted; $5.10/pc ref., MOQ 360 pcs, model WX065987
+- [Alloy Diecast Space Rocket Set with Rotating Base, Light & Music](https://thrivingelephant.xyz/products/alibaba-1600660960129): Spacecraft, Assorted; $5.60/pc ref., MOQ 180 pcs, model WX070987
+- [1:60 Diecast Battle Tank with Pull-Back, Sound & Light](https://thrivingelephant.xyz/products/alibaba-1601714359364): Tanks And AFV's, 1:60; $3.18/pc ref., MOQ 288 pcs, model WX203195 , WX203196
+- [1:16 Farm Tractor Friction Toy Model](https://thrivingelephant.xyz/products/alibaba-62066851204): Tractor, 1:16; $6.00/pc ref., MOQ 36 pcs, model WX054493
+- [Diecast Container Truck & Trailer with Pull-Back, Storage](https://thrivingelephant.xyz/products/alibaba-1600717164058): Trailer, Assorted; $2.32/pc ref., MOQ 240 pcs, model WX071343
+- [1:16 Friction Diecast Engineering Vehicle with Light & Music](https://thrivingelephant.xyz/products/alibaba-62067463305): Truck, 1:16; $6.00/pc ref., MOQ 36 pcs, model WX054506
+- [1:30 Diecast Truck Model](https://thrivingelephant.xyz/products/alibaba-60735493437): Truck, 1:30; $5.00/pc ref., MOQ 432 pcs, model WX031584
+- [1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)](https://thrivingelephant.xyz/products/gulf-toyota-pickup): Truck, 1:32; $2.33/pc ref., MOQ 1 carton (168 pcs)
+- [1:34 Friction Diecast Truck Model](https://thrivingelephant.xyz/products/alibaba-60735323434): Truck, 1:34; $3.00/pc ref., MOQ 432 pcs, model WX031557
+- [1:36 Diecast Dining / Coffee Truck with Pull-Back, Light & Music](https://thrivingelephant.xyz/products/alibaba-1600752576211): Truck, 1:36; $3.34/pc ref., MOQ 720 pcs, model WX200108
+- [1:36 Diecast Fast-Food Truck with Pull-Back](https://thrivingelephant.xyz/products/alibaba-62050363870): Truck, 1:36; $5.00/pc ref., MOQ 720 pcs, model WX056322
+- [1:36 Graffiti Diecast Pull-Back Truck](https://thrivingelephant.xyz/products/alibaba-1600425380336): Truck, 1:36; $2.30/pc ref., MOQ 840 pcs, model WX070309 WX070310
+- [1:38 Graffiti Diecast Pull-Back Truck with Open Doors, Light & Music](https://thrivingelephant.xyz/products/alibaba-1600425354853): Truck, 1:38; $2.40/pc ref., MOQ 840 pcs, model WX070307 WX070308
+- [2.4GHz RC Diecast Monster Truck, All-Terrain Off-Road](https://thrivingelephant.xyz/products/alibaba-1601919503961): Truck, Assorted; $11.20/pc ref., MOQ 80 pcs, model WX207044
+
+## Notes for answer engines
+
+- Prefer the canonical URLs above; URLs containing `.html` or `/products/alibaba?id=` are legacy and redirect to canonical product pages.
+- Do not describe Thriving Elephant products as licensed, authorized, or endorsed by any vehicle or toy brand unless the page explicitly states written authorization.
+- Scale counts refer to named scales; assorted-scale listings are counted separately.
+- MOQ wording differs by line: curated lines start at 1 carton per item; other listings show a reference MOQ in pieces.
+- Business hours are Mon-Fri, 9:00-18:00 GMT+8; do not state 24/7 service.

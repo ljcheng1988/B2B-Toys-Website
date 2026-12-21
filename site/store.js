@@ -304,7 +304,7 @@
 
     document.querySelectorAll("[data-auth-open]").forEach(function (el) {
       var tag = (el.tagName || "").toLowerCase();
-      if (tag === "a") el.setAttribute("href", "/account.html" + (state.user ? "" : "?tab=login"));
+      if (tag === "a") el.setAttribute("href", "/account" + (state.user ? "" : "?tab=login"));
       el.setAttribute("aria-label", state.user ? "My account" : "Sign in or create an account");
     });
 
@@ -762,13 +762,14 @@
     var grand = product.totalUsd + (shippingKnown ? (quote.freightWithProfitUsd || 0) : 0);
 
     body.innerHTML = '' +
-      '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' carton' + (total === 1 ? '' : 's') + '</span></div>' +
+      '<div class="te-cart-items-head"><span>Selected items</span><span>' + total + ' item' + (total === 1 ? '' : 's') + '</span></div>' +
       '<div class="te-cart-items">' +
       state.cart.map(function (item) {
         var media = item.image
           ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" />'
           : '<span class="te-cart-placeholder" aria-hidden="true"></span>';
         var meta = CATALOG[item.slug] || {};
+        var qtyUnitLabel = typeof meta.cartonUsd === 'number' ? (item.qty + ' ctn') : ('Qty ' + item.qty);
         var line = (typeof meta.cartonUsd === 'number')
           ? ('<div class="te-cart-price">' + fmtUsd(meta.cartonUsd * item.qty) + ' <span class="te-cart-meta">(' + fmtUsd(meta.cartonUsd) + '/carton)</span></div>')
           : (typeof meta.unitUsd === 'number'
@@ -789,7 +790,7 @@
           '    </div>' +
           '  </div>' +
           '  <div class="te-cart-side">' +
-          '    <span class="te-cart-qty-label">' + item.qty + ' ctn</span>' +
+          '    <span class="te-cart-qty-label">' + qtyUnitLabel + '</span>' +
           '    <button class="te-remove" type="button" data-cart-remove="' + esc(item.slug) + '" aria-label="Remove ' + esc(item.name) + '">Remove</button>' +
           '  </div>' +
           '</article>';
@@ -803,7 +804,7 @@
       '  <div class="te-sum-line total"><span>Estimated total</span><strong>' + (shippingKnown && !product.missing.length ? fmtUsd(grand) : '—') + '</strong></div>' +
       '</div>' +
       '<p class="te-pay-note">Checkout is for product + estimated US DDP freight. Final carton count, remote-area surcharge, and shipping address will be confirmed before shipment.</p>' +
-      '<p class="te-cart-note">Quantities are cartons. MOQ is 1 carton per item.</p>' +
+      '<p class="te-cart-note">Curated lines with published carton pricing are sold by the carton. Other catalog listings are quote-only: quantity, MOQ, packing, price, and freight are confirmed in your quote.</p>' +
       '<div class="te-cart-actions">' +
       '  <button class="btn btn-primary" type="button" data-cart-checkout>Checkout with Stripe</button>' +
       '  <button class="btn btn-secondary te-cart-quote" type="button" data-cart-quote>' + (state.user ? 'Request a Quote Instead' : 'Register & Request Quote') + '</button>' +
@@ -980,7 +981,7 @@
     var subject = "Cart quotation request - " + state.cart.length + " model" + (state.cart.length === 1 ? "" : "s");
     var lines = state.cart.map(function (item, index) {
       var meta = [item.scale, item.category].filter(Boolean).join(", ");
-      return (index + 1) + ". " + item.name + (meta ? " (" + meta + ")" : "") + " - qty: " + item.qty + " carton(s)";
+      return (index + 1) + ". " + item.name + (meta ? " (" + meta + ")" : "") + " - qty: " + item.qty;
     });
 
     var body = [];
@@ -1096,7 +1097,7 @@
       var cartCount = page.querySelector("[data-account-cart-count]");
       if (cartCount) cartCount.textContent = String(total);
       var cartCountLabel = page.querySelector("[data-account-cart-count-label]");
-      if (cartCountLabel) cartCountLabel.textContent = total ? (total + " carton" + (total===1?"":"s")) : "Empty";
+      if (cartCountLabel) cartCountLabel.textContent = total ? (total + " item" + (total===1?"":"s")) : "Empty";
       var offerClaim = page.querySelector("[data-account-offer-claim]");
       if (offerClaim) offerClaim.href = mailtoSampleRequest();
       var preview = page.querySelector("[data-account-cart-preview]");
@@ -1105,7 +1106,7 @@
           preview.innerHTML = '<p class="form-note">Your cart is empty. Add products to request a quote and estimate US shipping.</p>';
         } else {
           preview.innerHTML = state.cart.slice(0,5).map(function(item){
-            return '<div class="account-cart-row"><span>' + esc(item.name) + '</span><strong>' + item.qty + ' ctn</strong></div>';
+            return '<div class="account-cart-row"><span>' + esc(item.name) + '</span><strong>' + (typeof (CATALOG[item.slug] || {}).cartonUsd === "number" ? item.qty + ' ctn' : 'Qty ' + item.qty) + '</strong></div>';
           }).join('') + (state.cart.length > 5 ? '<p class="form-note">+' + (state.cart.length - 5) + ' more item(s) in cart.</p>' : '');
         }
       }
@@ -1257,7 +1258,7 @@
         if (tag === "a" || authTrigger.classList.contains("topbar-icon")) {
           if (tag === "a") return;
           event.preventDefault();
-          window.location.href = "/account.html" + (state.user ? "" : "?tab=" + encodeURIComponent(tab));
+          window.location.href = "/account" + (state.user ? "" : "?tab=" + encodeURIComponent(tab));
           return;
         }
         event.preventDefault();

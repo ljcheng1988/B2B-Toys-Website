@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+/**
+ * Rebuild all generated SEO/GEO pages and metadata from the catalog:
+ *   - 83 static product detail pages (4 curated + 79 Alibaba listings)
+ *   - about, pricing, compare/scales, 2 guides, 8 category hubs, 2 scale hubs
+ *   - refreshed policy pages in the shared site layout
+ *   - Homepage Organization + WebSite JSON-LD
+ *   - Categories CollectionPage + ItemList JSON-LD
+ *   - legacy /products/alibaba?id= fallback redirect page (noindex)
+ *   - sitemap.xml, robots.txt, llms.txt
+ *
+ * Run after editing scripts/site-data.js or site/alibaba-products.js.
+ */
+const fs = require("fs");
+const path = require("path");
+const {
+  SITE_DIR,
+  ORIGIN,
+  LAST_MODIFIED,
+  getAllProducts,
+  getStats,
+  jsonLdScript,
+  organizationJsonLd,
+  websiteJsonLd,
+  collectionJsonLd,
+} = require("./site-data");
+const { buildProductPages } = require("./build-product-pages");
+const { buildContentPages } = require("./build-content-pages");
+const { generateSitemap } = require("./generate-sitemap");
+const { generateLlmsTxt } = require("./generate-llms");
+
+function injectBetweenMarkers(file, html) {
+  const target = path.join(SITE_DIR, file);
+  const source = fs.readFileSync(target, "utf8");
+  const re = /<!-- JSONLD:START -->[\s\S]*?<!-- JSONLD:END -->/;
+  if (!re.test(source)) throw new Error(`JSONLD markers not found in ${file}`);
+  const next = source.replace(re, () => `<!-- JSONLD:START -->\n  ${html}\n  <!-- JSONLD:END -->`);
+  fs.writeFileSync(target, next, "utf8");
+}
+
+function buildHomeJsonLd() {
+  return [organizationJsonLd(), websiteJsonLd()].map(jsonLdScript).join("\n  ");
+}
+
+function buildCategoriesJsonLd(all) {
+  const schemas = [
+    organizationJsonLd(),
+    ...collectionJsonLd({
+      path: "/categories",
+      name: "Wholesale Diecast & Alloy Model Catalog",
+      description: `Browse ${all.length} diecast and alloy toy models across ${getStats(all).scaleCount} named scales, filterable by model category and scale.`,
+      items: all,
+      crumbs: [
+        { name: "Home", path: "/" },
+        { name: "Model Categories", path: "/categories" },
+      ],
+    }),
+  ];
+  return schemas.map(jsonLdScript).join("\n  ");
+}
+
+function writeLegacyAlibabaFallback() {
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product link updated | Thriving Elephant</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="description" content="This product link has moved to a dedicated Thriving Elephant product page." />
+  <link rel="canonical" id="legacy-canonical" href="${ORIGIN}/categories" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var id = new URLSearchParams(window.location.search).get("id") || "";
+      var valid = /^[0-9]+$/.test(id);
+      var canonical = document.getElementById("legacy-canonical");
+      if (canonical && valid) canonical.href = "${ORIGIN}/products/alibaba-" + id;
+      window.location.replace(valid ? "/products/alibaba-" + id : "/categories");
+    })();
+  </script>
+</head>
+<body>
+  <main class="section">
+    <div class="container">
+      <div class="card value-card" style="max-width: 680px; margin: 4rem auto;">
+        <span class="eyebrow">Product Link Updated</span>
+        <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem);">This model now has its own product page</h1>
+        <p>If you are not redirected automatically, use the links below to find the model or browse the full catalog.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="/categories">Browse All Models</a>
+          <a class="btn btn-secondary" href="/">Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(SITE_DIR, "products", "alibaba.html"), html, "utf8");
+}
+
+function verifyBuiltSite(all) {
+  const missing = [];
+  for (const p of all) {
+    const file = path.join(SITE_DIR, "products", `${p.slug}.html`);
+    if (!fs.existsSync(file)) missing.push(`products/${p.slug}.html`);
+  }
+  const required = [
+    "index.html",
+    "about.html",
+    "pricing.html",
+    "categories.html",
+    "oem-odm.html",
+    "compare/scales.html",
+    "guides/diecast-model-scales-guide.html",
+    "guides/wholesale-diecast-toys-sourcing-guide.html",
+    "privacy-policy.html",
+    "terms-of-service.html",
+    "refund-policy.html",
+    "shipping-policy.html",
+    "sitemap.xml",
+    "robots.txt",
+    "llms.txt",
+    "products/alibaba.html",
+  ];
+  for (const rel of required) {
+    if (!fs.existsSync(path.join(SITE_DIR, rel))) missing.push(rel);
+  }
+  if (missing.length) throw new Error(`Build incomplete; missing:\n${missing.join("\n")}`);
+}
+
+function buildSite() {
+  const { all } = buildProductPages();
+  buildContentPages();
+  writeLegacyAlibabaFallback();
+  injectBetweenMarkers("index.html", buildHomeJsonLd());
+  injectBetweenMarkers("categories.html", buildCategoriesJsonLd(all));
+  const sitemap = generateSitemap();
+  generateLlmsTxt();
+  verifyBuiltSite(all);
+  const stats = getStats(all);
+  console.log(
+    `Built site (${LAST_MODIFIED}): ${stats.total} products, ${stats.scaleCount} named scales, ${sitemap.count} sitemap URLs, llms.txt ready`
+  );
+  return { stats, sitemap };
+}
+
+module.exports = { buildSite };
+
+if (require.main === module) {
+  try {
+    buildSite();
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+}

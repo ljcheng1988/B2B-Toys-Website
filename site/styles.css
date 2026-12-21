@@ -662,3 +662,61 @@ body.te-lock { overflow: hidden; }
 .product-detail.is-not-found .product-info > :not(.hero-actions) { display: none; }
 .product-detail.is-not-found #alibaba-add,
 .product-detail.is-not-found #alibaba-quote { display: none; }
+
+/* ---- SEO/GEO content pages: breadcrumbs, spec tables, guides, hubs, FAQ ---- */
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+.breadcrumb a { color: var(--primary); font-weight: 600; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb .sep { color: #b6c2c7; }
+.breadcrumb [aria-current="page"] { color: var(--muted); }
+.h1-name { display: block; }
+.h1-brand { font-size: clamp(.98rem, 1.7vw, 1.15rem); font-weight: 700; color: var(--primary); margin: -.45rem 0 1rem; letter-spacing: .01em; line-height: 1.4; }
+.subsection-title { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 1.75rem 0 .75rem; }
+.product-info .subsection-title:first-of-type { margin-top: 1.1rem; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.spec-table { width: 100%; border-collapse: collapse; font-size: .94rem; background: var(--surface); }
+.spec-table th, .spec-table td { padding: .8rem .95rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: 0; }
+.spec-table th { color: var(--text); font-weight: 700; background: #f7f6f2; }
+.spec-table td { color: var(--text); }
+.spec-table td a { color: var(--primary); font-weight: 600; }
+.spec-table td a:hover { text-decoration: underline; }
+.card > .spec-table { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.product-info .spec-table { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.product-info .spec-table th { width: 38%; }
+.compare-table thead th { background: #e8f3f0; color: var(--primary-dark); font-size: .8rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.compare-table tbody tr:nth-child(even) { background: #fbfaf7; }
+.compare-table td strong { color: var(--primary-dark); }
+.value-card { padding: 1.5rem; }
+.value-card h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); }
+.value-card p, .value-card li { color: var(--muted); }
+.value-card p a, .value-card li a, .plain-list a, .guide-content p a { color: var(--primary); font-weight: 600; }
+.value-card p a:hover, .plain-list a:hover, .guide-content p a:hover { text-decoration: underline; }
+.plain-list { padding-left: 1.2rem; display: grid; gap: .55rem; color: var(--muted); margin: .5rem 0 1rem; }
+.plain-list li { line-height: 1.6; }
+.plain-list strong { color: var(--text); }
+.faq-card { padding: 1.35rem 1.4rem; }
+.faq-card h3 { margin: 0 0 .55rem; font-size: 1.08rem; }
+.faq-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.guide-content { max-width: 860px; }
+.guide-content h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); margin: 2.3rem 0 .75rem; }
+.guide-content h2:first-child { margin-top: 0; }
+.guide-content p, .guide-content li { color: var(--text); line-height: 1.75; }
+.guide-content p { margin: 0 0 1rem; }
+.guide-content .table-wrap { margin: 1rem 0 1.5rem; }
+.check-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .65rem; }
+.check-list li { display: flex; gap: .65rem; align-items: flex-start; color: var(--muted); line-height: 1.55; }
+.check-list strong { color: var(--text); }
+.check-icon { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #e8f3f0; color: var(--primary); font-size: .78rem; font-weight: 800; display: grid; place-items: center; margin-top: .15rem; }
+.section-head { margin-bottom: 1.5rem; }
+.policy-content { max-width: 920px; }
+.policy-content h2 { color: var(--text); }
+.policy-content a { color: var(--primary); font-weight: 600; }
+@media (max-width: 640px) {
+  .spec-table { font-size: .88rem; }
+  .spec-table th, .spec-table td { padding: .65rem .7rem; }
+  .product-info .spec-table th { width: 42%; }
+  .compare-table { min-width: 640px; }
+  .h1-brand { font-size: .95rem; margin: -.25rem 0 .85rem; }
+  .guide-content h2 { margin-top: 1.8rem; }
+}

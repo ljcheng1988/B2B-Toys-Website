@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /account
-Disallow: /account.html
 
 Sitemap: https://thrivingelephant.xyz/sitemap.xml

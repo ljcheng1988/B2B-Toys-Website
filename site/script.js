@@ -51,11 +51,13 @@ const categoryGroupsData = [
 ];
 
 const catalogProducts = [
-  { slug: "gulf-toyota-pickup", name: "1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup.html", note: "Alloy + ABS, pullback action, lights & music, opening doors. Blue-and-orange racing livery." },
-  { slug: "ducati-pullback-motorcycle", name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", category: "Motorcycle", scale: "1:12", image: "/images/products/ducati-pullback-motorcycle-1.jpg", href: "/products/ducati-pullback-motorcycle.html", note: "Alloy + ABS, pullback forward drive, lights and sound, window box packaging." },
-  { slug: "kawasaki-inertia-motorcycle", name: "1:16 Kawasaki Inertia Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", href: "/products/kawasaki-inertia-motorcycle.html", note: "Alloy + ABS, inertia forward drive, LED lights, 3 colours mixed per carton." },
-  { slug: "water-bird-inertia-motorcycle", name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", href: "/products/water-bird-inertia-motorcycle.html", note: "Alloy + ABS, inertia forward drive, LED lights, green / red / blue mixed per carton." },
+  { slug: "gulf-toyota-pickup", name: "1:32 Alloy Pickup Truck Pullback Car Model (Blue & Orange Livery)", category: "Truck", scale: "1:32", image: "/images/products/gulf-toyota-pickup-1.jpg", href: "/products/gulf-toyota-pickup", note: "Alloy + ABS, pullback action, lights & music, opening doors. Blue-and-orange racing livery." },
+  { slug: "ducati-pullback-motorcycle", name: "1:12 Alloy Ducati Pullback Motorcycle with Lights and Sound", category: "Motorcycle", scale: "1:12", image: "/images/products/ducati-pullback-motorcycle-1.jpg", href: "/products/ducati-pullback-motorcycle", note: "Alloy + ABS, pullback forward drive, lights and sound, window box packaging." },
+  { slug: "kawasaki-inertia-motorcycle", name: "1:16 Kawasaki Inertia Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/kawasaki-inertia-motorcycle-1.jpg", href: "/products/kawasaki-inertia-motorcycle", note: "Alloy + ABS, inertia forward drive, LED lights, 3 colours mixed per carton." },
+  { slug: "water-bird-inertia-motorcycle", name: "1:16 Alloy Inertia Water Bird Motorcycle with Lights", category: "Motorcycle", scale: "1:16", image: "/images/products/water-bird-inertia-motorcycle-1.jpg", href: "/products/water-bird-inertia-motorcycle", note: "Alloy + ABS, inertia forward drive, LED lights, green / red / blue mixed per carton." },
 ];
+
+const CURATED_SLUGS = new Set(catalogProducts.map((p) => p.slug));
 
 // Products imported from the Alibaba seller account (see scripts/import-alibaba-products.js).
 if (Array.isArray(window.TE_ALIBABA_PRODUCTS)) {
@@ -71,10 +73,15 @@ const catalogSearchEl = document.getElementById("category-search");
 
 let activeCategory = "All";
 let activeScale = "All";
+const initialParams = new URLSearchParams(window.location.search);
+const queryCategory = initialParams.get("category");
+const queryScale = initialParams.get("scale");
+if (queryCategory && catalogProducts.some((p) => p.category === queryCategory)) activeCategory = queryCategory;
+if (queryScale && catalogProducts.some((p) => p.scale === queryScale)) activeScale = queryScale;
 
 const countFor = (name) => catalogProducts.filter((p) => p.category === name).length;
 
-const SCALE_ORDER = ["1:64", "1:43", "1:32", "1:24", "1:18", "1:16", "1:14", "1:12", "1:72", "1:60", "1:46", "1:38", "1:36", "1:34", "1:30", "1:16", "1:10", "1:400", "Assorted"];
+const SCALE_ORDER = ["1:10", "1:12", "1:14", "1:16", "1:30", "1:32", "1:34", "1:36", "1:38", "1:46", "1:60", "1:62", "1:64", "1:70", "1:72", "1:400", "Assorted"];
 const availableScales = () => {
   const seen = new Set(catalogProducts.map((p) => p.scale).filter(Boolean));
   return Array.from(seen).sort((a, b) => {
@@ -124,9 +131,12 @@ const productCard = (p) => {
   const article = document.createElement("article");
   article.className = "card product";
 
+  const detailHref = p.href || "";
+  const quoteHref = "/?product=" + encodeURIComponent(p.name + " (" + p.scale + ")") + "&category=" + encodeURIComponent(p.category) + "&scale=" + encodeURIComponent(p.scale) + "#quote";
+
   const visual = document.createElement("a");
   visual.className = "product-visual product-visual-photo";
-  visual.href = p.href || "/#quote";
+  visual.href = detailHref || quoteHref;
   visual.setAttribute("aria-label", p.name);
 
   const tag = document.createElement("span");
@@ -165,10 +175,16 @@ const productCard = (p) => {
   const meta = document.createElement("div");
   meta.className = "product-meta";
   const moq = document.createElement("span");
-  moq.textContent = "MOQ: 1 carton";
+  const isAlibaba = Boolean(p.isAlibaba || (p.slug && !CURATED_SLUGS.has(p.slug)));
+  moq.textContent = isAlibaba && p.moq ? ("MOQ: " + p.moq + " pcs") : "MOQ: 1 carton";
   const link = document.createElement("a");
-  link.href = "/?product=" + encodeURIComponent(p.name + " (" + p.scale + ")") + "&category=" + encodeURIComponent(p.category) + "&scale=" + encodeURIComponent(p.scale) + "#quote";
-  link.textContent = p.href ? "Get pricing" : "Request quote";
+  if (detailHref) {
+    link.href = detailHref;
+    link.textContent = "View details";
+  } else {
+    link.href = quoteHref;
+    link.textContent = "Request quote";
+  }
   meta.appendChild(moq);
   meta.appendChild(link);
   article.appendChild(meta);
@@ -237,7 +253,7 @@ const buildCategoryList = () => {
 
 
   categoryGroupsData.forEach((group) => {
-    const items = group.items.filter((name) => !term || name.toLowerCase().includes(term));
+    const items = group.items.filter((name) => countFor(name) > 0 && (!term || name.toLowerCase().includes(term)));
     if (!items.length) return;
 
     const block = document.createElement("div");
@@ -285,8 +301,15 @@ const renderProducts = () => {
   productGridEl.innerHTML = "";
   list.forEach((p) => productGridEl.appendChild(productCard(p)));
 
-  if (productsTitleEl) productsTitleEl.textContent = activeScale !== "All" ? (activeScale + " Scale Models") : (activeCategory === "All" ? "All Products" : activeCategory);
-  if (catalogCountEl) catalogCountEl.textContent = list.length + (list.length === 1 ? " product" : " products");
+  const filtered = activeCategory !== "All" || activeScale !== "All";
+  if (productsTitleEl) {
+    productsTitleEl.textContent = activeCategory !== "All" && activeScale !== "All"
+      ? (activeCategory + " · " + activeScale + " Scale")
+      : activeScale !== "All"
+      ? (activeScale + " Scale Models")
+      : (activeCategory === "All" ? "All Products" : activeCategory);
+  }
+  if (catalogCountEl) catalogCountEl.textContent = list.length + (list.length === 1 ? " product" : " products") + (filtered ? " matching your filters" : "");
 
   if (productsEmptyEl) {
     const empty = list.length === 0;
@@ -298,11 +321,21 @@ const renderProducts = () => {
   }
 };
 
+const syncFilterUrl = () => {
+  if (!productGridEl) return;
+  const url = new URL(window.location.href);
+  if (activeCategory === "All") url.searchParams.delete("category");
+  else url.searchParams.set("category", activeCategory);
+  if (activeScale === "All") url.searchParams.delete("scale");
+  else url.searchParams.set("scale", activeScale);
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+};
+
 const selectCategory = (name) => {
   activeCategory = name;
-  activeScale = "All";
   buildCategoryList();
   renderProducts();
+  syncFilterUrl();
   if (window.innerWidth < 900 && productGridEl) {
     productGridEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -310,17 +343,13 @@ const selectCategory = (name) => {
 
 const selectScale = (scale) => {
   activeScale = scale;
-  activeCategory = "All";
   buildCategoryList();
   renderProducts();
+  syncFilterUrl();
   if (window.innerWidth < 900 && productGridEl) {
     productGridEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 };
-
-// Honour ?scale= from the homepage scale cards
-const initialScale = new URLSearchParams(window.location.search).get("scale");
-if (initialScale) activeScale = initialScale;
 
 if (categoryListEl) {
   buildCategoryList();
@@ -334,7 +363,7 @@ document.addEventListener("click", (event) => {
   if (!card) return;
   const scale = card.dataset.scale || "";
   if (!scale) return;
-  window.location.href = "/categories.html?scale=" + encodeURIComponent(scale);
+  window.location.href = "/categories?scale=" + encodeURIComponent(scale);
 });
 
 // Product "Inquire" links -> prefill inquiry

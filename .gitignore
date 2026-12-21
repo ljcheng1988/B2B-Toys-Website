@@ -35,3 +35,6 @@ next-env.d.ts
 /data/backup/videos/
 /data/backup/certificates/
 /data/backup/description-images/
+
+# cloudflare wrangler local state
+/.wrangler/
