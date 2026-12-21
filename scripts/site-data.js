@@ -370,7 +370,7 @@ const CATEGORY_HUB_COPY = {
     notes: [
       "Our 1:32 pickup includes opening doors, lights, and music with confirmed carton data.",
       "Value 1:36 and 1:38 trucks come in high-carton quantities for volume programs.",
-      "Ask to mix truck SKUs with excavators and trailers for a construction or utility theme.",
+      "Ask to mix truck SKUs with excavators and trailers for a construction truck model assortment.",
     ],
   },
   Bicycle: {
@@ -443,6 +443,19 @@ const SCALE_HUB_COPY = {
       "Our curated 1:16 Kawasaki and Water Bird motorcycles ship 168 pcs per carton with confirmed carton weights.",
       "The 1:16 farm tractor is an on-request item — confirm availability and packing in your quote.",
       "Pair 1:16 models with 1:12 and 1:14 motorcycles for a tiered motorcycle display.",
+    ],
+  },
+  "1:64": {
+    slug: "1-64",
+    title: "1:64 Diecast Car Wholesale & Miniature Models | Thriving Elephant",
+    h1: "1:64 Diecast Car Wholesale & Miniature Models",
+    blurb:
+      "1:64 is the classic diecast size for cars, rescue vehicles, and impulse-buy assortments: small enough for high-volume displays and counter boxes, detailed enough for collectors. Our 1:64 listings include mini alloy cars and a friction-powered fire rescue vehicle, with reference prices and MOQs on every product page.",
+    notes: [
+      "1:64 works as a volume line for gift shops, counter displays, party-favour assortments, and online single-piece sales.",
+      "MOQs on 1:64 listings are shown in pieces; mix 1:64 cars with fire-rescue and service vehicles to build a themed mini fleet.",
+      "Pair 1:64 with larger 1:32 or 1:36 models so a display covers both impulse-buy and hero pieces.",
+      "Carton quantity, packing, and freight for 1:64 models are confirmed in your quote.",
     ],
   },
 };
