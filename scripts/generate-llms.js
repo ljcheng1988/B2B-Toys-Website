@@ -24,6 +24,10 @@ function generateLlmsTxt() {
   const alibabaCount = all.filter((p) => p.isAlibaba).length;
   const curatedCount = all.length - alibabaCount;
   const namedCounts = SCALE_ORDER.filter((s) => stats.byScale[s]).map((s) => `${s} (${stats.byScale[s]})`);
+  const categoryCounts = Object.entries(stats.byCategory)
+    .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))
+    .map(([name, n]) => `${name} (${n})`)
+    .join(", ");
 
   const lines = [];
   lines.push("# Thriving Elephant");
@@ -42,7 +46,7 @@ function generateLlmsTxt() {
   lines.push("- Founded: 2015");
   lines.push("- Business model: factory-direct B2B wholesale supply; OEM/ODM and private label");
   lines.push(`- Catalog: ${stats.total} listed products (${curatedCount} curated lines with published carton data + ${alibabaCount} additional catalog listings) across ${stats.scaleCount} named scales plus ${stats.assortedCount} assorted-scale listings`);
-  lines.push(`- Model categories with listed products: ${stats.categoryCount} (${stats.hubCategories.join(", ")})`);
+  lines.push(`- Model categories with listed products: ${stats.categoryCount} (${categoryCounts})`);
   lines.push("- Order model: curated lines start at 1 carton per item with published carton quantity and gross weight; other catalog listings show a reference MOQ in pieces. Mixed-SKU orders are supported, and final price, packing, lead time, and freight are confirmed in the quote.");
   lines.push("- New buyer offer: registered buyers with email verification can choose any 6 sample pieces for free; samples are free and the buyer pays shipping only.");
   lines.push("- Shipping: US DDP reference estimates by ZIP code. Chargeable weight is the greater of actual carton gross weight and volumetric weight (L x W x H cm / 5000). Remote/extended ZIP codes may include a surcharge. Final freight is confirmed with the order.");
@@ -56,7 +60,7 @@ function generateLlmsTxt() {
     ["About", "/about", "Company facts, factory-direct positioning, and quality/compliance approach"],
     ["Pricing & MOQ", "/pricing", "Reference prices, MOQs, order types, sample offer, and FAQ"],
     ["Compare Scales", "/compare/scales", "Full table of all 16 named scales with product counts and buying notes"],
-    ["Model Catalog", "/categories", "Filterable catalog of all 83 listed products by category and scale"],
+    ["Model Catalog", "/categories", `Filterable catalog of all ${stats.total} listed products by category and scale`],
     ["OEM/ODM", "/oem-odm", "Custom development process, customization options, and project terms"],
     ["Diecast Model Scales Guide", "/guides/diecast-model-scales-guide", "How scale affects size, shelf appeal, carton packing, and freight"],
     ["Wholesale Sourcing Guide", "/guides/wholesale-diecast-toys-sourcing-guide", "Step-by-step sourcing process from China for B2B buyers"],

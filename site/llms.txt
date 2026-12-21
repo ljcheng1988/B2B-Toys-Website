@@ -12,7 +12,7 @@
 - Founded: 2015
 - Business model: factory-direct B2B wholesale supply; OEM/ODM and private label
 - Catalog: 83 listed products (4 curated lines with published carton data + 79 additional catalog listings) across 16 named scales plus 36 assorted-scale listings
-- Model categories with listed products: 13 (Aircraft, Car, Motorcycle, Truck, Bicycle, Excavator, Helicopter, Bus)
+- Model categories with listed products: 13 (Aircraft (24), Car (19), Motorcycle (10), Truck (9), Bicycle (8), Excavator (3), Helicopter (3), Bus (2), Fire Department (1), Spacecraft (1), Tanks And AFV's (1), Tractor (1), Trailer (1))
 - Order model: curated lines start at 1 carton per item with published carton quantity and gross weight; other catalog listings show a reference MOQ in pieces. Mixed-SKU orders are supported, and final price, packing, lead time, and freight are confirmed in the quote.
 - New buyer offer: registered buyers with email verification can choose any 6 sample pieces for free; samples are free and the buyer pays shipping only.
 - Shipping: US DDP reference estimates by ZIP code. Chargeable weight is the greater of actual carton gross weight and volumetric weight (L x W x H cm / 5000). Remote/extended ZIP codes may include a surcharge. Final freight is confirmed with the order.
