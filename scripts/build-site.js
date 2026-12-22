@@ -17,8 +17,11 @@ const {
   SITE_DIR,
   ORIGIN,
   LAST_MODIFIED,
+  CATEGORY_HUB_COPY,
   getAllProducts,
   getStats,
+  slugify,
+  esc,
   jsonLdScript,
   organizationJsonLd,
   websiteJsonLd,
@@ -35,6 +38,41 @@ function injectBetweenMarkers(file, html) {
   const re = /<!-- JSONLD:START -->[\s\S]*?<!-- JSONLD:END -->/;
   if (!re.test(source)) throw new Error(`JSONLD markers not found in ${file}`);
   const next = source.replace(re, () => `<!-- JSONLD:START -->\n  ${html}\n  <!-- JSONLD:END -->`);
+  fs.writeFileSync(target, next, "utf8");
+}
+
+/**
+ * Homepage first-screen category shortcuts. Five most-stocked categories,
+ * each linking to its hub page (or the filtered catalog), plus a quote CTA.
+ */
+function buildQuickCats(all) {
+  const stats = getStats(all);
+  const top = Object.entries(stats.byCategory)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 5);
+  const cards = top
+    .map(([name, count]) => {
+      const href = CATEGORY_HUB_COPY[name]
+        ? `/categories/${slugify(name)}`
+        : `/categories?category=${encodeURIComponent(name)}`;
+      return `      <a class="quick-cat" href="${href}">${esc(name)}<span class="qc-count">${count}</span></a>`;
+    })
+    .join("\n");
+  return `  <nav class="quick-cats" aria-label="Popular model categories">
+    <div class="container quick-cats-inner">
+      <span class="quick-cats-label">Popular</span>
+${cards}
+      <a class="quick-cat quick-cat-cta" href="/#quote">Request a Quote</a>
+    </div>
+  </nav>`;
+}
+
+function injectQuickCats(file, all) {
+  const target = path.join(SITE_DIR, file);
+  const source = fs.readFileSync(target, "utf8");
+  const re = /<!-- QUICKCATS:START -->[\s\S]*?<!-- QUICKCATS:END -->/;
+  if (!re.test(source)) throw new Error(`QUICKCATS markers not found in ${file}`);
+  const next = source.replace(re, () => `<!-- QUICKCATS:START -->\n${buildQuickCats(all)}\n  <!-- QUICKCATS:END -->`);
   fs.writeFileSync(target, next, "utf8");
 }
 
@@ -136,6 +174,7 @@ function buildSite() {
   buildContentPages();
   writeLegacyAlibabaFallback();
   injectBetweenMarkers("index.html", buildHomeJsonLd());
+  injectQuickCats("index.html", all);
   injectBetweenMarkers("categories.html", buildCategoriesJsonLd(all));
   const sitemap = generateSitemap();
   generateLlmsTxt();

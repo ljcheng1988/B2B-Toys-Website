@@ -224,7 +224,7 @@ p { margin-top: 0; }
 /* ---- Home hero with photo background + animated slogan ---- */
 .hero-home {
   position: relative;
-  padding: 3.75rem 0 4.5rem;
+  padding: 1.5rem 0 4.5rem;
   color: #fff;
   background:
     radial-gradient(130% 150% at 80% 32%, rgba(15, 40, 36, 0.5) 0%, rgba(9, 27, 24, 0.88) 58%, rgba(6, 20, 18, 0.98) 100%),
@@ -232,7 +232,7 @@ p { margin-top: 0; }
     url("/images/products/gulf-toyota-pickup-2.jpg") 74% 50% / cover no-repeat;
 }
 .hero-home .eyebrow { color: #8fe0c9; }
-.hero-home h1 { color: #fff; max-width: 18ch; font-size: clamp(2rem, 5vw, 3.4rem); }
+.hero-home h1 { color: #fff; max-width: 22ch; font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
 .hero-home p { color: rgba(241, 247, 245, 0.86); }
 .hero-home .stat {
   background: rgba(255, 255, 255, 0.08);
@@ -246,6 +246,24 @@ p { margin-top: 0; }
 .hero-home .hero-card { background: rgba(255, 255, 255, 0.97); color: var(--text); }
 .hero-home .hero-card .eyebrow { color: var(--primary); }
 .hero-home .hero-card p { color: var(--muted); }
+
+/* ---- Homepage quick category shortcuts (first screen) ---- */
+.quick-cats { background: #fff; border-bottom: 1px solid var(--border); }
+.quick-cats-inner { display: flex; align-items: center; gap: .5rem; padding: .7rem 0; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+.quick-cats-inner::-webkit-scrollbar { display: none; }
+.quick-cats-label { flex: 0 0 auto; margin-right: .25rem; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.quick-cat { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.quick-cat:hover { border-color: var(--primary); color: var(--primary); }
+.quick-cat .qc-count { font-size: .75rem; font-weight: 700; color: var(--muted); }
+.quick-cat:hover .qc-count { color: var(--primary); }
+.quick-cat-cta { margin-left: auto; background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+.quick-cat-cta:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+@media (max-width: 760px) {
+  .quick-cats-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; padding: .55rem 0; overflow: visible; }
+  .quick-cats-label { display: none; }
+  .quick-cat { justify-content: center; padding: .4rem .35rem; font-size: .76rem; gap: .25rem; }
+  .quick-cat-cta { display: none; }
+}
 
 .slogan-motion { display: inline-grid; white-space: nowrap; vertical-align: baseline; }
 .slogan-motion::before { content: attr(data-words); visibility: hidden; grid-area: 1 / 1; }
@@ -367,11 +385,11 @@ p { margin-top: 0; }
 body.sidebar-locked { overflow: hidden; }
 
 @media (max-width: 960px) {
-  .hero-home { padding: 3rem 0 3.5rem; background-position: center 60%; }
+  .hero-home { padding: 1.5rem 0 3.5rem; background-position: center 60%; }
 }
 @media (max-width: 640px) {
-  .hero-home { padding: 2.5rem 0 3rem; }
-  .hero-home h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
+  .hero-home { padding: 1.25rem 0 3rem; }
+  .hero-home h1 { font-size: clamp(1.75rem, 7.4vw, 2.3rem); }
   .slogan-motion { white-space: normal; }
 }
 
