@@ -41,7 +41,7 @@ p { margin-top: 0; }
 .site-header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); background: rgba(251, 250, 247, .92); border-bottom: 1px solid rgba(221, 227, 230, .7); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
 .brand { display: flex; align-items: center; gap: .75rem; font-weight: 800; font-size: 1.2rem; }
-.brand-logo { height: 44px; width: auto; }
+.brand-logo { height: 66px; width: auto; }
 
 /* ---- Slim contact bar above the main nav ---- */
 .topbar { background: linear-gradient(90deg, #123f36 0%, #174f44 55%, #1f6a5b 100%); color: #fff; }
@@ -667,7 +667,7 @@ body.te-lock { overflow: hidden; }
   .promo-bar-extra { display: none; }
   .nav { padding: .65rem 0; gap: .55rem; }
   .brand { font-size: 1.05rem; gap: .5rem; }
-  .brand-logo { height: 36px; }
+  .brand-logo { height: 54px; }
   .nav > .btn-primary { padding: .6rem .9rem; font-size: .8rem; }
   .nav-links { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: .95rem; font-size: .86rem; padding-bottom: .12rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav-links::-webkit-scrollbar { display: none; }

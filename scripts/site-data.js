@@ -15,9 +15,9 @@ const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE_DIR = path.join(ROOT, "site");
-const ORIGIN = "https://thrivingelephant.xyz";
-const LAST_MODIFIED = "2026-12-21";
+const ORIGIN = "https://thrivingelephant.com";
 const TODAY = new Date().toISOString().slice(0, 10);
+const LAST_MODIFIED = TODAY;
 
 const CONTACT = {
   email: "thrivingelephant@gmail.com",

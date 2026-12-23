@@ -1,13 +1,13 @@
 # Thriving Elephant - Diecast & Alloy Toy Website
 
-A B2B website for `thrivingelephant.xyz`, focused on diecast and alloy toy models for US toy & gift wholesalers, European importers, and independent retailers.
+A B2B website for `thrivingelephant.com`, focused on diecast and alloy toy models for US toy & gift wholesalers, European importers, and independent retailers.
 
 ## Live deployment
 
 The live site is the static build in `site/`, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`, `assets.directory: "./site"`).
 
 - Worker URL: `https://b2b-toys-website.ljforever1314.workers.dev`
-- Custom domain: `thrivingelephant.xyz`
+- Custom domain: `thrivingelephant.com`
 
 Deploy with:
 

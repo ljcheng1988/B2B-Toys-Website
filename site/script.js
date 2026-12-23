@@ -127,6 +127,12 @@ if (homeScaleGrid) {
 
 
 
+const IMG_DIMS = {
+  "/images/products/alibaba-60735493437.jpg": [640, 640],
+  "/images/products/alibaba-1600388457374.jpg": [640, 640],
+  "/images/products/alibaba-1601718783311.jpg": [800, 800],
+  "/images/products/alibaba-1601718330361.jpg": [800, 800]
+};
 const productCard = (p) => {
   const article = document.createElement("article");
   article.className = "card product";
@@ -148,6 +154,8 @@ const productCard = (p) => {
   img.src = p.image;
   img.alt = p.name;
   img.loading = "lazy";
+  const dims = IMG_DIMS[p.image];
+  if (dims) { img.width = dims[0]; img.height = dims[1]; }
   visual.appendChild(img);
   article.appendChild(visual);
 

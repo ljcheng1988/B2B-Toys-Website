@@ -128,7 +128,7 @@ function cookie_domain(): string
 {
     $host = request_host();
 
-    if (preg_match('/(^|\.)thrivingelephant\.xyz$/', $host)) {
+    if (preg_match('/(^|\.)thrivingelephant\.com$/', $host)) {
         return COOKIE_DOMAIN;
     }
 
@@ -280,7 +280,7 @@ function clean_slug(string $slug): string
 
 function send_mail(string $to, string $subject, string $message): bool
 {
-    $from = defined('MAIL_FROM') ? MAIL_FROM : 'no-reply@thrivingelephant.xyz';
+    $from = defined('MAIL_FROM') ? MAIL_FROM : 'no-reply@thrivingelephant.com';
     $fromName = defined('MAIL_FROM_NAME') ? MAIL_FROM_NAME : 'Thriving Elephant';
     $transport = defined('MAIL_TRANSPORT') ? strtolower((string)MAIL_TRANSPORT) : 'mail';
 

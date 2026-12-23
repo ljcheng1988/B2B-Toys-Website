@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /account
 
-Sitemap: https://thrivingelephant.xyz/sitemap.xml
+Sitemap: https://thrivingelephant.com/sitemap.xml

@@ -22,15 +22,15 @@ if (!defined('DB_PASS')) define('DB_PASS', getenv('TE_DB_PASS') ?: '');
 
 if (!defined('SITE_ORIGINS')) {
     define('SITE_ORIGINS', [
-        'https://thrivingelephant.xyz',
-        'https://www.thrivingelephant.xyz',
+        'https://thrivingelephant.com',
+        'https://www.thrivingelephant.com',
         'https://b2b-toys-website.ljforever1314.workers.dev',
     ]);
 }
 
 if (!defined('SESSION_COOKIE')) define('SESSION_COOKIE', 'te_session');
 if (!defined('SESSION_DAYS')) define('SESSION_DAYS', 30);
-if (!defined('COOKIE_DOMAIN')) define('COOKIE_DOMAIN', '.thrivingelephant.xyz');
+if (!defined('COOKIE_DOMAIN')) define('COOKIE_DOMAIN', '.thrivingelephant.com');
 
 if (!defined('STRIPE_SECRET_KEY')) define('STRIPE_SECRET_KEY', getenv('STRIPE_SECRET_KEY') ?: '');
 if (!defined('STRIPE_PAYMENT_LINK')) define('STRIPE_PAYMENT_LINK', getenv('STRIPE_PAYMENT_LINK') ?: '');

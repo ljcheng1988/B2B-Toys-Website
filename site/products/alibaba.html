@@ -6,7 +6,7 @@
   <title>Product link updated | Thriving Elephant</title>
   <meta name="robots" content="noindex, follow" />
   <meta name="description" content="This product link has moved to a dedicated Thriving Elephant product page." />
-  <link rel="canonical" id="legacy-canonical" href="https://thrivingelephant.xyz/categories" />
+  <link rel="canonical" id="legacy-canonical" href="https://thrivingelephant.com/categories" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
   <script>
@@ -14,7 +14,7 @@
       var id = new URLSearchParams(window.location.search).get("id") || "";
       var valid = /^[0-9]+$/.test(id);
       var canonical = document.getElementById("legacy-canonical");
-      if (canonical && valid) canonical.href = "https://thrivingelephant.xyz/products/alibaba-" + id;
+      if (canonical && valid) canonical.href = "https://thrivingelephant.com/products/alibaba-" + id;
       window.location.replace(valid ? "/products/alibaba-" + id : "/categories");
     })();
   </script>

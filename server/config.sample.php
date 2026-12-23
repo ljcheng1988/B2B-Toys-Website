@@ -26,6 +26,6 @@ define('MAIL_FROM_NAME', 'Thriving Elephant');
 
 // Optional: add extra origins (for example a staging domain).
 // define('SITE_ORIGINS', [
-//     'https://thrivingelephant.xyz',
-//     'https://www.thrivingelephant.xyz',
+//     'https://thrivingelephant.com',
+//     'https://www.thrivingelephant.com',
 // ]);

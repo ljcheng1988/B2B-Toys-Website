@@ -38,7 +38,7 @@ $stmt = $pdo->prepare("INSERT INTO verification_codes (email, code_hash, purpose
 $stmt->execute([$email, $hash, $purpose, $expires]);
 
 $subject = 'Your Thriving Elephant verification code';
-$message = "Your verification code is: {$code}\n\nThis code expires in 10 minutes.\n\nIf you did not request this, you can ignore this email.\n\nThriving Elephant\nhttps://thrivingelephant.xyz";
+$message = "Your verification code is: {$code}\n\nThis code expires in 10 minutes.\n\nIf you did not request this, you can ignore this email.\n\nThriving Elephant\nhttps://thrivingelephant.com";
 $sent = send_mail($email, $subject, $message);
 
 json_out([

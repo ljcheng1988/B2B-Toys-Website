@@ -2,7 +2,7 @@
 
 Small stateless PHP API for wholesale registration, login and a saved cart.
 It runs on the Hong Kong VPS behind 宝塔面板 and serves the static site at
-`https://thrivingelephant.xyz` from the `api.thrivingelephant.xyz` subdomain.
+`https://thrivingelephant.com` from the `api.thrivingelephant.com` subdomain.
 
 ## Files
 
@@ -22,19 +22,19 @@ It runs on the Hong Kong VPS behind 宝塔面板 and serves the static site at
 
 ## Deploy on the BT panel (Nginx)
 
-1. **Create the site** for `api.thrivingelephant.xyz` with PHP 8.1+ (no
+1. **Create the site** for `api.thrivingelephant.com` with PHP 8.1+ (no
    rewrite rules needed; every file is a real endpoint).
 2. **Create a MySQL database** (utf8mb4) and a user with full rights on it.
 3. **Import the schema**: Databases → Import, or
    `mysql -u USER -p DB < schema.sql`.
 4. **Upload the files** in this folder to the site root (e.g.
-   `/www/wwwroot/api.thrivingelephant.xyz/`).
+   `/www/wwwroot/api.thrivingelephant.com/`).
 5. **Create `config.local.php`** next to `config.php`, copied from
    `config.sample.php`, with the real DB name/user/password. Keep it out of git.
 6. **Enable HTTPS** for the subdomain: BT → SSL → Let's Encrypt, with the DNS
    record set to **DNS only** in Cloudflare while the certificate is issued.
    (Alternatively issue a Cloudflare Origin certificate and keep the proxy on.)
-7. **Verify**: `https://api.thrivingelephant.xyz/health.php` should return
+7. **Verify**: `https://api.thrivingelephant.com/health.php` should return
    `{"ok":true,...}`.
 
 ## Nginx hardening
@@ -56,13 +56,13 @@ Also deny directory listing (`autoindex off;`, on by default in BT).
 
 | Item | Value |
 | --- | --- |
-| Site root | `/www/wwwroot/api.thrivingelephant.xyz` |
+| Site root | `/www/wwwroot/api.thrivingelephant.com` |
 | PHP | 8.2.36 (`/www/server/php/82/bin/php`), migrated from 7.4.30 |
 | MySQL | 5.6.50 — user names are limited to **16 chars** |
 | Database | `thriving_elephant` (utf8mb4_unicode_ci) |
 | DB user | `te_api` (credentials only in `config.local.php`) |
-| Nginx vhost | `/www/server/panel/vhost/nginx/api.thrivingelephant.xyz.conf` |
-| Certificates | `/www/server/panel/vhost/cert/api.thrivingelephant.xyz/` |
+| Nginx vhost | `/www/server/panel/vhost/nginx/api.thrivingelephant.com.conf` |
+| Certificates | `/www/server/panel/vhost/cert/api.thrivingelephant.com/` |
 | ACME client | `acme.sh` in `/root/.acme.sh` (installed with `email=thrivingelephant@gmail.com`) |
 
 The vhost has two `server {}` blocks: port 80 only keeps the
@@ -83,7 +83,7 @@ after any change made through the panel.
   archived EPEL 7 repository. Originals are backed up in `/root/yum-backup/`.
   Without this, BT cannot install PHP extensions or compile new versions.
 - **Log rotation**: `/etc/logrotate.d/api-thrivingelephant` rotates
-  `/www/wwwlogs/api.thrivingelephant.xyz*.log` daily, keeps 14 compressed
+  `/www/wwwlogs/api.thrivingelephant.com*.log` daily, keeps 14 compressed
   copies, and reloads Nginx with `kill -USR1`; `/www/server/cron/*.log` is
   rotated weekly keeping 4. Run `logrotate -f <file>` to rotate on demand.
 - **Old site removed**: `www.waxsam.com` (WordPress, 3.5 GB) and its database
@@ -104,7 +104,7 @@ after any change made through the panel.
   `password_verify()`.
 - Sessions are 64-hex random tokens; only their SHA-256 hash is stored. The
   cookie is `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, scoped to
-  `.thrivingelephant.xyz` so both the site and the API share it.
+  `.thrivingelephant.com` so both the site and the API share it.
 - CORS allows only the origins in `SITE_ORIGINS` (config.php) and sends
   credentials, so the storefront can call the API with `fetch(...,
   { credentials: "include" })`.

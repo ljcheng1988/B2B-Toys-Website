@@ -92,9 +92,9 @@ if ($zip !== '') {
 $totalUsd = round($productTotal + $shippingUsd, 2);
 if ($totalUsd < 1) fail('Invalid total.');
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? 'https://thrivingelephant.xyz';
-if (!in_array($origin, SITE_ORIGINS, true)) $origin = 'https://thrivingelephant.xyz';
-$success = $origin . '/account.html?checkout=success';
+$origin = $_SERVER['HTTP_ORIGIN'] ?? 'https://thrivingelephant.com';
+if (!in_array($origin, SITE_ORIGINS, true)) $origin = 'https://thrivingelephant.com';
+$success = $origin . '/account?checkout=success';
 $cancel = $origin . '/?checkout=cancel#cart';
 
 // Preferred: create Stripe Checkout Session with secret key
@@ -138,7 +138,7 @@ if (defined('STRIPE_SECRET_KEY') && STRIPE_SECRET_KEY !== '') {
         'custom_text[submit][message]' => 'Wholesale order. Final carton/shipping details will be confirmed by email.',
         'metadata[cartons]' => (string)$cartons,
         'metadata[zip]' => substr($zip,0,10),
-        'metadata[source]' => 'thrivingelephant.xyz',
+        'metadata[source]' => 'thrivingelephant.com',
     ];
     if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $payload['customer_email'] = $email;

@@ -6,7 +6,7 @@
   var API_BASE = (window.TE_API_BASE || (
     host === "localhost" || host === "127.0.0.1"
       ? "http://localhost:8898"
-      : "https://api.thrivingelephant.xyz"
+      : "https://api.thrivingelephant.com"
   )).replace(/\/+$/, "");
 
   var CART_KEY = "te_cart_v2";

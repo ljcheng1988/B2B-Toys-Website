@@ -9,10 +9,12 @@
  *     (legacy dynamic product URL; missing/invalid id -> 301 /categories)
  *  2. /<path>.html                   -> 301 /<path> (clean URL, query kept)
  *  3. /<path>/                       -> 301 /<path> (no trailing slash)
- *  4. www.thrivingelephant.xyz/*     -> 301 https://thrivingelephant.xyz/*
- *  5. everything else                -> static assets in ./site
+ *  4. thrivingelephant.xyz/* and www.thrivingelephant.com/* -> 301 apex
+ *  5. http://...                     -> 301 https://...
+ *  6. everything else                -> static assets in ./site
  */
-const APEX = "https://thrivingelephant.xyz";
+const APEX = "https://thrivingelephant.com";
+const LEGACY_HOSTS = new Set(["thrivingelephant.xyz", "www.thrivingelephant.xyz"]);
 
 function redirect(target) {
   return new Response(null, {
@@ -52,12 +54,17 @@ export default {
       return redirect(APEX + clean + search);
     }
 
-    // 4. www -> apex (path + query preserved)
-    if (host === "www.thrivingelephant.xyz") {
+    // 4. Old .xyz domain (apex or www) and www of the new domain -> apex
+    if (LEGACY_HOSTS.has(host) || host === "www.thrivingelephant.com") {
       return redirect(APEX + path + search);
     }
 
-    // 5. Static assets in ./site
+    // 5. Plain http -> https (Cloudflare may not enforce it on every hostname)
+    if (requestUrl.protocol !== "https:") {
+      return redirect("https://" + requestUrl.host + path + search);
+    }
+
+    // 6. Static assets in ./site (also serves workers.dev previews)
     return env.ASSETS.fetch(request);
   },
 };
