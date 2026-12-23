@@ -269,6 +269,8 @@ p { margin-top: 0; }
 .slogan-motion::before { content: attr(data-words); visibility: hidden; grid-area: 1 / 1; }
 .slogan-motion > * { grid-area: 1 / 1; }
 .slogan-live { display: inline-flex; align-items: baseline; justify-self: start; }
+.hero-home .hero-slogan { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .4rem; margin: -.4rem 0 1.15rem; font-size: clamp(1rem, 1.7vw, 1.18rem); font-weight: 700; line-height: 1.4; color: #ffd479; max-width: 640px; }
+.hero-home .hero-slogan .slogan-text { font-weight: 800; }
 .slogan-text {
   background: linear-gradient(100deg, #ffd479 0%, #f6a35c 30%, #8fe0c9 65%, #ffd479 100%);
   -webkit-background-clip: text;
