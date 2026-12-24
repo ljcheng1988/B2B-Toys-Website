@@ -69,6 +69,17 @@ export default {
     }
 
     // 6. Static assets in ./site (also serves workers.dev previews)
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+
+    // Long browser cache for media (images, fonts). HTML and CSS/JS keep the
+    // default revalidation so a deploy is visible immediately. Cloudflare's
+    // edge cache is unaffected; this only saves repeat visitors round-trips.
+    if (response.status === 200 && request.method === "GET" && /^\/(images|fonts)\//.test(path)) {
+      const headers = new Headers(response.headers);
+      headers.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+      return new Response(response.body, { status: 200, statusText: response.statusText, headers });
+    }
+
+    return response;
   },
 };
