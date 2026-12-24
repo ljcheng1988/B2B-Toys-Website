@@ -5,8 +5,11 @@
  * This Worker only applies the permanent redirects that keep one canonical
  * URL per page, then hands everything else to ASSETS.
  *
- *  1. /products/alibaba?id=<number>  -> 301 /products/alibaba-<number>
- *     (legacy dynamic product URL; missing/invalid id -> 301 /categories)
+ *  1. /products/alibaba[.html]?id=<number> -> 301 /products/alibaba-<number>
+ *     (legacy dynamic product URL; missing/invalid id -> 301 /categories).
+ *     Note: site/products/alibaba.html is a generic noindex redirect stub,
+ *     NOT a duplicate of any single product page (e.g. alibaba-1600388457374).
+ *     Never map no-id requests to one arbitrary SKU.
  *  2. /<path>.html                   -> 301 /<path> (clean URL, query kept)
  *  3. /<path>/                       -> 301 /<path> (no trailing slash)
  *  4. thrivingelephant.xyz/* and www.thrivingelephant.com/* -> 301 apex
@@ -33,7 +36,8 @@ export default {
     const path = requestUrl.pathname;
     const search = requestUrl.search;
 
-    // 1. Legacy Alibaba catalog detail page: /products/alibaba?id=<number>
+    // 1. Legacy Alibaba catalog detail page (also covers /products/alibaba.html?id=)
+    //    Keep ?id= routing intact; no-id / bare .html is a generic stub -> /categories.
     if (/^\/products\/alibaba(?:\.html)?\/?$/i.test(path)) {
       const id = requestUrl.searchParams.get("id") || "";
       if (/^\d+$/.test(id)) return redirect(`${APEX}/products/alibaba-${id}`);

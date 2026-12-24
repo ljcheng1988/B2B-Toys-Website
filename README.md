@@ -17,6 +17,14 @@ npx wrangler deploy
 
 `npm run build` is a no-op so Cloudflare never runs a Next.js/OpenNext build. The Next.js source in `src/` is kept for future development (`npm run build:next`).
 
+## Deploy verification & RUM hygiene
+
+Post-deploy browser checks **must** run against the Worker preview host, not the production domain:
+
+- Preview (RUM-safe): `https://b2b-toys-website.ljforever1314.workers.dev` — different host, so pageviews are not counted under the `thrivingelephant.xyz` / `thrivingelephant.com` Cloudflare Web Analytics `siteTag`.
+- Do **not** browse `thrivingelephant.xyz` or `thrivingelephant.com` in a browser from the TW/HK VPN; those self-visits inflate daily RUM baselines (12-23 deploy verification produced HK 7 PV / 0 visits and TW 8 PV / 8 visits).
+- Production domain checks are limited to HTTP-level `fetch` / `curl` (301 targets, canonical, sitemap, `llms.txt`), which do not execute RUM JavaScript and therefore do not generate pageviews.
+- Run `node scripts/verify-deploy.js` after a deploy: it checks the preview host and performs HTTP-only checks on production.
 ## Catalog structure
 
 - **40 model categories**: Aircraft, Ambulance, ATV, Bicycle, Bus, Car, Cold Planer, Combine, Concrete Mixer, Dozer, Excavator, Fire Department, Forklift, Funny Car & Dragster, Grader, Grain Cart, Helicopter, Limousine, Loader, Military, Mobile Crane, Motorcycle, Muscle & Hot Rod, Pace & Safety Cars, Police Department, Road Roller, RV, Scooter, Scraper, Ships & Boats, Spacecraft, Submarine, Tanks And AFV's, Taxi, Tractor, Trailer, Truck, UTV & SUV, Van, Wagon
