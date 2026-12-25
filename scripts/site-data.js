@@ -757,6 +757,17 @@ function productJsonLd(p) {
     availability,
     itemCondition: "https://schema.org/NewCondition",
     seller: { "@id": `${ORIGIN}/#organization` },
+    // Reflects the published Refund Policy: 7-day window, mail returns, buyer
+    // pays return shipping unless the error or damage is ours.
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "US",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: 7,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnShippingFees",
+      returnPolicyUrl: `${ORIGIN}/refund-policy`,
+    },
   };
   if (p.moqNumber != null) {
     offer.eligibleQuantity = {
@@ -776,6 +787,7 @@ function productJsonLd(p) {
     category: p.category,
     offers: offer,
   };
+  product.brand = { "@type": "Brand", "name": "Thriving Elephant" };
   if (p.model) product.sku = p.model;
   else if (p.id) product.sku = String(p.id);
   else product.sku = p.slug;
