@@ -595,3 +595,20 @@ if (typeTarget) {
     if (event.key === "Escape") setOpen(false);
   });
 })();
+
+// YouTube facade: load the player only after a click
+document.querySelectorAll(".video-facade").forEach((facade) => {
+  const btn = facade.querySelector(".video-play");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const id = facade.dataset.youtubeId;
+    if (!id) return;
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    frame.title = facade.dataset.youtubeTitle || "YouTube video";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    facade.appendChild(frame);
+    btn.remove();
+  });
+});
