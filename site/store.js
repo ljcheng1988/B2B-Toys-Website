@@ -102,6 +102,10 @@
     });
   }
 
+  function track(name, params) {
+    if (typeof window.teTrack === "function") window.teTrack(name, params || {});
+  }
+
   function clampQty(value) {
     var n = parseInt(value, 10);
     if (!isFinite(n) || n < 1) return 1;
@@ -518,6 +522,7 @@
       body: JSON.stringify(payload)
     }).then(function (data) {
       state.user = data.user;
+      if (view === "register") track("sign_up", { method: "auth_modal" });
       form.reset();
       renderTopbar();
       renderAccount();
@@ -965,6 +970,13 @@
       })
     }).then(function (data) {
       if (data && data.url) {
+        try {
+          sessionStorage.setItem("te_pending_purchase", JSON.stringify({
+            value: typeof data.totalUsd === "number" ? data.totalUsd : 0,
+            currency: "USD",
+            items: state.cart.map(function (i) { return { item_id: i.slug, item_name: i.name, quantity: i.qty }; })
+          }));
+        } catch (e) {}
         window.location.href = data.url;
         return;
       }
@@ -1023,6 +1035,7 @@
     }
     body.push("Please confirm product pricing, carton quantities, lead time, and final shipping cost for these models.");
 
+    track("generate_lead", { lead_type: "cart_email", items: state.cart.length });
     window.location.href = "mailto:thrivingelephant@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.join("\n"));
   }
@@ -1214,6 +1227,7 @@
     api(view === "register" ? "/register.php" : "/login.php", { method: "POST", body: JSON.stringify(payload) })
       .then(function (data) {
         state.user = data.user;
+        if (view === "register") track("sign_up", { method: "account_page" });
         form.reset();
         renderTopbar();
         var welcome = view === "register" ? "Account created! You can claim 6 free sample pieces (samples free, shipping only)." : "Welcome back, " + (state.user.name || "buyer") + "!";
@@ -1225,6 +1239,24 @@
       })
       .catch(function (error) { if (errorEl) errorEl.textContent = error.message || "Something went wrong."; })
       .then(function () { submit.disabled = false; submit.textContent = original; });
+  }
+
+  function trackCheckoutSuccess() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      if (params.get("checkout") !== "success") return;
+      var sessionId = params.get("session_id") || "";
+      if (sessionId && sessionStorage.getItem("te_purchase_tracked:" + sessionId)) return;
+      if (sessionId) sessionStorage.setItem("te_purchase_tracked:" + sessionId, "1");
+      var pending = null;
+      try { pending = JSON.parse(sessionStorage.getItem("te_pending_purchase") || "null"); } catch (e) {}
+      sessionStorage.removeItem("te_pending_purchase");
+      var payload = { currency: (pending && pending.currency) || "USD" };
+      if (sessionId) payload.transaction_id = sessionId;
+      if (pending && typeof pending.value === "number" && pending.value > 0) payload.value = pending.value;
+      if (pending && Array.isArray(pending.items)) payload.items = pending.items;
+      track("purchase", payload);
+    } catch (e) {}
   }
 
   /* -------------------------------------------------------------------- init */
@@ -1289,6 +1321,8 @@
     });
 
     renderTopbar();
+
+    trackCheckoutSuccess();
 
     if (!API_BASE) return;
 

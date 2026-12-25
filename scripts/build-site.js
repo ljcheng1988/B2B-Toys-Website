@@ -31,6 +31,7 @@ const { buildProductPages } = require("./build-product-pages");
 const { buildContentPages } = require("./build-content-pages");
 const { generateSitemap } = require("./generate-sitemap");
 const { generateLlmsTxt } = require("./generate-llms");
+const { ga4HeadSnippet } = require("./ga4");
 
 function injectBetweenMarkers(file, html) {
   const target = path.join(SITE_DIR, file);
@@ -118,7 +119,7 @@ function writeLegacyAlibabaFallback() {
       window.location.replace(valid ? "/products/alibaba-" + id : "/categories");
     })();
   </script>
-</head>
+${ga4HeadSnippet() ? "  " + ga4HeadSnippet() + "\n" : ""}</head>
 <body>
   <main class="section">
     <div class="container">

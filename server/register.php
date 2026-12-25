@@ -84,6 +84,20 @@ try {
 
 start_user_session($userId);
 
+// Notify the shop owner about the new registration (never block signup on mail failure).
+try {
+    $notifySubject = 'New buyer registration: ' . $email;
+    $notifyBody = "A new wholesale buyer account was created on thrivingelephant.com\n\n"
+        . "User ID: {$userId}\n"
+        . "Name: {$name}\n"
+        . "Company: " . ($company !== '' ? $company : '(not provided)') . "\n"
+        . "Email: {$email}\n"
+        . "Time (UTC): " . gmdate('Y-m-d H:i:s') . "\n";
+    send_mail('thrivingelephant@gmail.com', $notifySubject, $notifyBody);
+} catch (Throwable $e) {
+    error_log('TE API register notify error: ' . $e->getMessage());
+}
+
 json_out([
     'user' => [
         'id'      => $userId,

@@ -12,6 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { ga4HeadSnippet } = require("./ga4");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE_DIR = path.join(ROOT, "site");
@@ -960,7 +961,7 @@ ${robots ? `  <meta name="robots" content="${esc(robots)}" />\n` : ""}  <link re
   <meta name="twitter:card" content="summary_large_image" />
 ${extraHead ? extraHead + "\n" : ""}  <link rel="stylesheet" href="/styles.css" />
 ${schemas ? "  " + schemas : ""}
-</head>
+${ga4HeadSnippet() ? "  " + ga4HeadSnippet() + "\n" : ""}</head>
 <body${bodyClass ? ` class="${esc(bodyClass)}"` : ""}>
 ${topbarHtml()}
 
