@@ -25,6 +25,7 @@ const {
   breadcrumbJsonLd,
   pageHtml,
 } = require("./site-data");
+const { imgAttrs } = require("./image-dims");
 
 const CURATED_NOTES = {
   "gulf-toyota-pickup":
@@ -98,7 +99,7 @@ function productCardHtml(p) {
   return `        <article class="card product">
           <a class="product-visual product-visual-photo" href="${p.href}">
             <span class="scale-tag">${esc(scaleDisplay(p))}</span>
-            <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" />
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"${imgAttrs(p.image)} decoding="async" />
           </a>
           <span class="badge">${esc(p.category)}</span>
           <h3><a class="product-title-link" href="${p.href}">${esc(p.name)}</a></h3>
@@ -164,14 +165,14 @@ function buildProductHtml(p, all, stats) {
   const gallery = p.images && p.images.length > 1
     ? `        <div class="product-gallery card">
           <div class="gallery-main">
-            <img id="main-image" src="${esc(p.image)}" alt="${esc(p.name)} - front view" />
+            <img id="main-image" src="${esc(p.image)}" alt="${esc(p.name)} - front view"${imgAttrs(p.image)} />
           </div>
           <div class="gallery-thumbs" aria-label="Product images">
 ${p.images
   .map(
     (img, i) =>
       `            <button class="thumb${i === 0 ? " active" : ""}" type="button" data-src="${esc(img)}" data-alt="${esc(p.name)} - view ${i + 1}">
-              <img src="${esc(img)}" alt="${esc(p.name)} - thumbnail ${i + 1}" loading="lazy" />
+              <img src="${esc(img)}" alt="${esc(p.name)} - thumbnail ${i + 1}" loading="lazy"${imgAttrs(img)} decoding="async" />
             </button>`
   )
   .join("\n")}
@@ -179,7 +180,7 @@ ${p.images
         </div>`
     : `        <div class="product-gallery card">
           <div class="gallery-main">
-            <img id="main-image" src="${esc(p.image)}" alt="${esc(p.name)} by Thriving Elephant" />
+            <img id="main-image" src="${esc(p.image)}" alt="${esc(p.name)} by Thriving Elephant"${imgAttrs(p.image)} />
           </div>
         </div>`;
 

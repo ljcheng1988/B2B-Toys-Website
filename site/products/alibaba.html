@@ -18,6 +18,16 @@
       window.location.replace(valid ? "/products/alibaba-" + id : "/categories");
     })();
   </script>
+  <!-- GA4:START -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HK0PYJ6V6G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HK0PYJ6V6G');
+  window.teTrack = function (name, params) { if (typeof gtag === 'function') gtag('event', name, params || {}); };
+</script>
+<!-- GA4:END -->
 </head>
 <body>
   <main class="section">
