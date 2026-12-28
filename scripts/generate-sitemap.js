@@ -66,10 +66,12 @@ function generateSitemap() {
     `</urlset>\n`;
   fs.writeFileSync(path.join(SITE_DIR, "sitemap.xml"), xml, "utf8");
 
+  // /account carries a noindex meta tag. Do not disallow it in robots.txt:
+  // a blocked page cannot be crawled, so Google never sees the noindex and it
+  // can stay in the index as a bare URL. Crawlable + noindex is the fix.
   const robots = [
     "User-agent: *",
     "Allow: /",
-    "Disallow: /account",
     "",
     `Sitemap: ${ORIGIN}/sitemap.xml`,
     "",
