@@ -762,3 +762,37 @@ body.te-lock { overflow: hidden; }
   .hero-home .hero-eyebrows { gap: .4rem; }
   .hero-home .hero-eyebrows .eyebrow { font-size: .72rem; padding: .28rem .6rem; }
 }
+
+/* ---- Home hero: category cards under the CTAs ---- */
+.hero-cat-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: 1rem; max-width: 560px; }
+.hero-cat-card { display: flex; align-items: center; gap: .55rem; min-width: 0; padding: .45rem .6rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.hero-cat-card:hover { background: rgba(255, 255, 255, .16); border-color: rgba(143, 224, 201, .6); transform: translateY(-1px); }
+.hero-cat-card img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.hero-cat-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.hero-cat-name { font-size: .86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-cat-count { font-size: .72rem; color: rgba(241, 247, 245, .72); }
+@media (max-width: 640px) {
+  .hero-cat-cards { gap: .4rem; margin-top: .75rem; }
+  .hero-cat-card { flex-direction: column; align-items: flex-start; gap: .35rem; padding: .4rem; }
+  .hero-cat-card img { width: 100%; height: 44px; }
+  .hero-cat-name { font-size: .78rem; }
+  .hero-cat-count { font-size: .66rem; }
+}
+
+/* ---- Mobile hero CRO: keep the CTAs above the fold ---- */
+@media (max-width: 640px) {
+  /* Fair poster becomes a slim strip on phones */
+  .fair-banner-media { height: 76px; }
+  .fair-banner-cta { bottom: .4rem; right: .5rem; padding: .28rem .6rem; font-size: .66rem; }
+
+  /* CTAs directly under the H1, side by side, before slogan and intro copy */
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-copy > .hero-eyebrows { order: 1; }
+  .hero-copy > h1 { order: 2; }
+  .hero-copy > .hero-actions { order: 3; margin: .25rem 0 .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .hero-copy > .hero-actions .btn { padding: .6rem .5rem; font-size: .85rem; white-space: nowrap; }
+  .hero-copy > .hero-cat-cards { order: 4; }
+  .hero-copy > .hero-slogan { order: 5; }
+  .hero-copy > p:not(.hero-slogan) { order: 6; }
+  .hero-copy > .stats { order: 7; }
+}

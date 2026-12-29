@@ -612,3 +612,16 @@ document.querySelectorAll(".video-facade").forEach((facade) => {
     btn.remove();
   });
 });
+
+// GA4 select_content for catalog, quote and account links (delegated)
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest("a[href]");
+  if (!link || !window.teTrack) return;
+  const href = link.getAttribute("href") || "";
+  if (!/^(\/categories|\/products|\/#quote|\/account)/.test(href)) return;
+  window.teTrack("select_content", {
+    content_type: "link",
+    item_id: href,
+    link_text: (link.textContent || "").trim().replace(/\s+/g, " ").slice(0, 100)
+  });
+});

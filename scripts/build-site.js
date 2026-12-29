@@ -32,6 +32,7 @@ const { buildContentPages } = require("./build-content-pages");
 const { generateSitemap } = require("./generate-sitemap");
 const { generateLlmsTxt } = require("./generate-llms");
 const { ga4HeadSnippet } = require("./ga4");
+const { imgAttrs } = require("./image-dims");
 
 function injectBetweenMarkers(file, html) {
   const target = path.join(SITE_DIR, file);
@@ -74,6 +75,45 @@ function injectQuickCats(file, all) {
   const re = /<!-- QUICKCATS:START -->[\s\S]*?<!-- QUICKCATS:END -->/;
   if (!re.test(source)) throw new Error(`QUICKCATS markers not found in ${file}`);
   const next = source.replace(re, () => `<!-- QUICKCATS:START -->\n${buildQuickCats(all)}\n  <!-- QUICKCATS:END -->`);
+  fs.writeFileSync(target, next, "utf8");
+}
+
+/**
+ * Homepage hero category cards: the three most-stocked categories as image
+ * tiles under the hero CTAs. Counts come from the catalog at build time.
+ */
+const HERO_CAT_IMAGES = {
+  Aircraft: "/images/products/alibaba-1600644930137.jpg",
+  Car: "/images/products/alibaba-1600101720452.jpg",
+  Motorcycle: "/images/products/ducati-pullback-motorcycle-1.jpg",
+};
+
+function buildHeroCats(all) {
+  const stats = getStats(all);
+  const cards = Object.keys(HERO_CAT_IMAGES)
+    .map((name) => {
+      const count = stats.byCategory[name] || 0;
+      const href = CATEGORY_HUB_COPY[name]
+        ? `/categories/${slugify(name)}`
+        : `/categories?category=${encodeURIComponent(name)}`;
+      const img = HERO_CAT_IMAGES[name];
+      return `      <a class="hero-cat-card" href="${href}">
+        <img src="${img}" alt="${esc(name)} diecast models"${imgAttrs(img)} loading="lazy" decoding="async" />
+        <span class="hero-cat-text"><span class="hero-cat-name">${esc(name)}</span><span class="hero-cat-count">${count} models</span></span>
+      </a>`;
+    })
+    .join("\n");
+  return `  <div class="hero-cat-cards" aria-label="Top model categories">
+${cards}
+  </div>`;
+}
+
+function injectHeroCats(file, all) {
+  const target = path.join(SITE_DIR, file);
+  const source = fs.readFileSync(target, "utf8");
+  const re = /<!-- HERO_CATS:START -->[\s\S]*?<!-- HERO_CATS:END -->/;
+  if (!re.test(source)) throw new Error(`HERO_CATS markers not found in ${file}`);
+  const next = source.replace(re, () => `<!-- HERO_CATS:START -->\n${buildHeroCats(all)}\n  <!-- HERO_CATS:END -->`);
   fs.writeFileSync(target, next, "utf8");
 }
 
@@ -176,6 +216,7 @@ function buildSite() {
   writeLegacyAlibabaFallback();
   injectBetweenMarkers("index.html", buildHomeJsonLd());
   injectQuickCats("index.html", all);
+  injectHeroCats("index.html", all);
   injectBetweenMarkers("categories.html", buildCategoriesJsonLd(all));
   const sitemap = generateSitemap();
   generateLlmsTxt();
