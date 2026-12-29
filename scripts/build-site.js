@@ -103,7 +103,7 @@ function buildHeroCats(all) {
       </a>`;
     })
     .join("\n");
-  return `  <div class="hero-cat-cards" aria-label="Top model categories">
+  return `  <div class="container hero-cat-cards" aria-label="Top model categories">
 ${cards}
   </div>`;
 }
