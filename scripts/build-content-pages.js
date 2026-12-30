@@ -165,6 +165,7 @@ ${tableHtml(
           <h3 style="margin-top:1.5rem;">Contact</h3>
           <ul class="plain-list">
             <li>Email: <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
+            <li>WhatsApp: <a href="${CONTACT.whatsapp}" target="_blank" rel="noopener">${CONTACT.whatsappDisplay}</a></li>
             <li>US Phone: <a href="tel:${CONTACT.phoneHref}">${esc(CONTACT.phoneDisplay)}</a></li>
             <li>Address: ${esc(CONTACT.address)}</li>
             <li>Hours: ${esc(CONTACT.hours)}</li>

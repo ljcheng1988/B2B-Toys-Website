@@ -27,6 +27,8 @@ const CONTACT = {
   address: "Lian Dong Road, Chenghai District, Shantou City, Guangdong, China 515800",
   hours: "Mon–Fri, 9:00–18:00 (GMT+8)",
   hoursShort: "Mon–Fri · 9:00–18:00 GMT+8",
+  whatsapp: "https://wa.me/8615815304222?text=Hi%20Thriving%20Elephant%2C%20I%27m%20interested%20in%20your%20products",
+  whatsappDisplay: "+86 158 1530 4222",
 };
 
 const CURATED_PRODUCTS = [

@@ -59,3 +59,25 @@ CREATE TABLE IF NOT EXISTS verification_codes (
   KEY idx_vc_email_purpose (email, purpose, created_at),
   KEY idx_vc_expires (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS quote_requests (
+  id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name        VARCHAR(120) NOT NULL,
+  company     VARCHAR(160) NOT NULL,
+  email       VARCHAR(190) NOT NULL,
+  phone       VARCHAR(60) NOT NULL DEFAULT '',
+  country     VARCHAR(80) NOT NULL DEFAULT '',
+  buyer_type  VARCHAR(80) NOT NULL DEFAULT '',
+  category    VARCHAR(80) NOT NULL DEFAULT '',
+  model_scale VARCHAR(40) NOT NULL DEFAULT '',
+  product     VARCHAR(160) NOT NULL DEFAULT '',
+  quantity    VARCHAR(80) NOT NULL DEFAULT '',
+  timeline    VARCHAR(80) NOT NULL DEFAULT '',
+  message     TEXT NOT NULL,
+  ip          VARCHAR(45) NOT NULL DEFAULT '',
+  user_agent  VARCHAR(255) NOT NULL DEFAULT '',
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_quote_created (created_at),
+  KEY idx_quote_ip (ip, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

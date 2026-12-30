@@ -492,7 +492,8 @@ document.addEventListener("click", (event) => {
   });
 });
 
-// Quote form -> prefilled email
+// Quote form -> API (stored + emailed); mailto fallback if the API is unreachable
+const QUOTE_ENDPOINT = "https://api.thrivingelephant.com/quote.php";
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -514,103 +515,47 @@ form?.addEventListener("submit", (event) => {
     "Project Details:",
     data.message || "",
   ].join("\n");
-
-  if (window.teTrack) {
-    window.teTrack("generate_lead", {
-      lead_type: "quote_form",
-      product_of_interest: data.product || "",
-      category: data.category || "",
-      scale: data.scale || ""
-    });
-  }
-  if (status) {
-    status.textContent = "Your email app should open now. Please send the pre-filled inquiry to complete your request.";
-  }
-  window.location.href = `mailto:thrivingelephant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
-
-// Product detail gallery
-const mainImage = document.getElementById('main-image');
-const thumbs = Array.from(document.querySelectorAll('.thumb[data-src]'));
-thumbs.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const src = btn.dataset.src;
-    const alt = btn.dataset.alt || '';
-    if (mainImage && src) {
-      mainImage.src = src;
-      mainImage.alt = alt;
-    }
-    thumbs.forEach((b) => b.classList.toggle('active', b === btn));
-  });
-});
-
-// Typewriter slogan (homepage)
-const typeTarget = document.querySelector('.slogan-text');
-if (typeTarget) {
-  const host = typeTarget.closest('.slogan-motion');
-  const phrase = (host && host.dataset && host.dataset.words) || 'move your shelves';
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    typeTarget.textContent = phrase;
-  } else {
-    typeTarget.textContent = "";
-    let index = 0;
-    let deleting = false;
-    const tick = () => {
-      if (!deleting) {
-        index += 1;
-        typeTarget.textContent = phrase.slice(0, index);
-        if (index >= phrase.length) {
-          deleting = true;
-          return setTimeout(tick, 1600);
-        }
-        return setTimeout(tick, 85);
-      }
-      index -= 1;
-      typeTarget.textContent = phrase.slice(0, Math.max(index, 0));
-      if (index <= 0) {
-        deleting = false;
-        return setTimeout(tick, 420);
-      }
-      return setTimeout(tick, 45);
-    };
-    setTimeout(tick, 600);
-  }
-}
-
-// Floating Welcome Offer message widget (homepage)
-(() => {
-  const widget = document.getElementById("offer-widget");
-  if (!widget) return;
-  const toggle = widget.querySelector(".offer-widget-toggle");
-  const closeBtn = widget.querySelector("[data-offer-close]");
-  const setOpen = (open) => {
-    widget.classList.toggle("open", open);
-    if (toggle) toggle.setAttribute("aria-expanded", String(open));
+  const mailtoHref = `mailto:thrivingelephant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const setStatus = (text, kind) => {
+    if (!status) return;
+    status.textContent = text;
+    status.classList.remove("is-ok", "is-error");
+    if (kind) status.classList.add(kind);
   };
-  if (toggle) toggle.addEventListener("click", () => setOpen(!widget.classList.contains("open")));
-  if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
-  widget.querySelectorAll("[data-auth-open]").forEach((btn) => btn.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
-})();
 
-// YouTube facade: load the player only after a click
-document.querySelectorAll(".video-facade").forEach((facade) => {
-  const btn = facade.querySelector(".video-play");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    const id = facade.dataset.youtubeId;
-    if (!id) return;
-    const frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-    frame.title = facade.dataset.youtubeTitle || "YouTube video";
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    facade.appendChild(frame);
-    btn.remove();
-  });
+  const submitBtn = form.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+  setStatus("Sending your inquiry...");
+
+  fetch(QUOTE_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+    .then(async (res) => {
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus(payload.error || "We could not send your inquiry. Please check the form and try again.", "is-error");
+        return;
+      }
+      if (window.teTrack) {
+        window.teTrack("generate_lead", {
+          lead_type: "quote_form",
+          product_of_interest: data.product || "",
+          category: data.category || "",
+          scale: data.scale || ""
+        });
+      }
+      form.reset();
+      setStatus("Thank you - your inquiry was received. We reply within one business day (Mon-Fri, 9:00-18:00 GMT+8).", "is-ok");
+    })
+    .catch(() => {
+      setStatus("We could not reach the server. Opening your email app as a fallback...", "is-error");
+      window.location.href = mailtoHref;
+    })
+    .finally(() => {
+      if (submitBtn) submitBtn.disabled = false;
+    });
 });
 
 // GA4 select_content for catalog, quote and account links (delegated)
