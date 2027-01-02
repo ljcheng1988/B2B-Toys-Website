@@ -386,7 +386,9 @@
 
       var tab = target.closest("[data-auth-tab]");
       if (tab) {
-        setAuthView(tab.getAttribute("data-auth-tab"));
+        var tabView = tab.getAttribute("data-auth-tab");
+        setAuthView(tabView);
+        track("account_tab_view", { tab: tabView, surface: "auth_modal" });
         return;
       }
 
@@ -1186,6 +1188,7 @@
     if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
     api("/send_code.php", { method: "POST", body: JSON.stringify({ email: email, purpose: purpose || "register" }) })
       .then(function (data) {
+        track("verification_code_requested", { purpose: purpose || "register" });
         if (note) note.textContent = (data && data.message) || "Verification code sent. Please check your email.";
         toast("Verification code sent to " + email + ".");
         var seconds = 60;
@@ -1263,10 +1266,14 @@
 
   function init() {
     document.addEventListener("click", function (event) {
+      var offerClaim = event.target.closest("[data-account-offer-claim]");
+      if (offerClaim) track("sample_request_click", { surface: "account_page" });
       var pageTab = event.target.closest("[data-account-tab]");
       if (pageTab && event.target.closest("[data-account-page]")) {
         event.preventDefault();
-        setAccountPageTab(pageTab.getAttribute("data-account-tab"));
+        var pageTabView = pageTab.getAttribute("data-account-tab");
+        setAccountPageTab(pageTabView);
+        track("account_tab_view", { tab: pageTabView, surface: "account_page" });
         return;
       }
       var pageLogout = event.target.closest("[data-account-logout]");
